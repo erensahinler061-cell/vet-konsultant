@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Vet Konsültasyon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a2533">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vet Konsültasyon">
+<style>
+:root{--bg:#f3f7f8;--card:#fff;--ink:#12263a;--mute:#5b6f80;--line:#d6e2e7;--pri:#0e7c86;--pri-ink:#fff;--soft:#e3f1f2;--warn:#9a4a06;--warn-bg:#fff3e0;--bar:#cfe3e6;--f:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1820;--card:#13242f;--ink:#e6f0f3;--mute:#93a9b6;--line:#26404f;--pri:#3cbcc6;--pri-ink:#07252a;--soft:#17333c;--warn:#ffb866;--warn-bg:#3a2a14;--bar:#25444f}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--f)}
+h1,h2,h3{margin:0;line-height:1.25;font-weight:700}
+.wrap{max-width:820px;margin:0 auto;padding:14px 16px 100px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--pri);display:grid;place-items:center}
+.logo svg{width:26px;height:26px;stroke:var(--pri-ink);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:20px}.sub{font-size:13px;color:var(--mute)}
+.badge{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--warn-bg);color:var(--warn)}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+h2{font-size:18px;margin-bottom:4px}h3{font-size:15px;margin:16px 0 8px}
+.lead{color:var(--mute);font-size:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-bottom:4px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.btn{border:0;border-radius:12px;padding:11px 16px;font:500 15px var(--f);cursor:pointer;min-height:44px}
+.btn.p{background:var(--pri);color:var(--pri-ink)}.btn.s{background:var(--soft);color:var(--pri)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.link{background:none;border:0;color:var(--pri);font:500 14px var(--f);cursor:pointer;padding:8px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{font-size:24px;display:block}.stat span{font-size:12px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.chip[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+.chip small{opacity:.8}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.pc{display:flex;gap:12px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;color:var(--ink);font:inherit}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--pri);display:grid;place-items:center;font-size:22px}
+.pc b{font-size:16px}.pc .sub{display:block}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--pri);margin-top:6px}
+.pill.u{background:var(--warn-bg);color:var(--warn)}
+.phead{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.steps{display:flex;gap:6px;margin:10px 0 14px}
+.steps button{flex:1;border:0;background:var(--bar);color:var(--mute);border-radius:10px;padding:9px 4px;font:500 13px var(--f);cursor:pointer}
+.steps .on{background:var(--pri);color:var(--pri-ink)}.steps .done{background:var(--soft);color:var(--pri)}
+.cs{display:none}.cs.on{display:block}
+.sum{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.alert{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.mods{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.mods button{flex:1;min-width:76px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 6px;font:500 14px var(--f);cursor:pointer}
+.mods button.on{border-color:var(--pri);background:var(--soft);color:var(--pri)}
+.files{list-style:none;padding:0;margin:8px 0 0}
+.files li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border:1px dashed var(--line);border-radius:10px;margin-bottom:6px;font-size:14px;overflow-wrap:anywhere}
+.files button{border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer}
+.load{text-align:center;padding:30px 0}
+.load svg{width:100%;max-width:320px;height:70px}
+.load path{fill:none;stroke:var(--pri);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.4s linear infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.load path{animation:none;stroke-dashoffset:0}}
+.dx{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.dx.top{border:2px solid var(--pri)}
+.dxh{display:flex;justify-content:space-between;gap:10px}.pct{font-weight:700;color:var(--pri)}
+.meter{height:8px;background:var(--bar);border-radius:99px;margin:8px 0;overflow:hidden}.meter i{display:block;height:100%;background:var(--pri)}
+.tag{font-size:12px;color:var(--mute)}
+details summary{cursor:pointer;font-size:14px;color:var(--pri);min-height:32px}
+details ul{margin:6px 0 0;padding-left:20px;font-size:14px}
+.visit{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.visit p{margin:6px 0;font-size:14px}
+.note{font-size:12px;color:var(--mute);margin-top:12px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}
+.bar[hidden]{display:none}
+.bar div{max-width:820px;margin:0 auto;display:flex;gap:10px}.bar .btn{flex:1}
+.tab{border:0;background:none;color:var(--mute);font:500 15px var(--f);flex:1;min-height:46px;border-radius:12px;cursor:pointer}
+.tab.on{background:var(--soft);color:var(--pri)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%}
+.toast.on{opacity:1}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+@media (max-width:480px){.grid{grid-template-columns:1fr}}
+@media print{.bar,.top,.steps,.row,.link{display:none!important}body{background:#fff;color:#000}}
+
+.wrap{max-width:1040px}.bar div{max-width:1040px}
+#login{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 15% 10%,#14808a,transparent 55%),#0a2533;overflow:auto}
+#login[hidden],#app[hidden]{display:none}
+.lg{width:100%;max-width:400px;background:var(--card);border-radius:20px;padding:28px 26px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.lgl{text-align:center;margin-bottom:20px}.lgl h1{font-size:22px;margin:12px 0 4px}
+.logo.big{width:60px;height:60px;border-radius:18px;margin:0 auto}.logo.big svg{width:38px;height:38px}
+.logo.sm{width:32px;height:32px;border-radius:10px}.logo.sm svg{width:20px;height:20px}
+.pw{position:relative}.pw input{padding-right:76px}.pw .link{position:absolute;right:6px;top:2px;min-height:40px}
+.lerr{color:var(--warn);font-size:14px;min-height:22px;margin:8px 0 4px}
+#side{display:none;flex-direction:column;gap:2px;background:#0a2533;color:#d6e7ec;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.sbb{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}.sbb b{display:block;font-size:16px;color:#fff}.sbb span{font-size:12px;color:#8fb0ba}
+.sbl{font-size:12px;color:#7f9faa;padding:14px 10px 6px}
+#side .nv{display:flex;gap:10px;align-items:center;border:0;background:none;color:#d6e7ec;font:500 15px var(--f);padding:11px 12px;border-radius:10px;cursor:pointer;text-align:left;width:100%}
+#side .nv:hover{background:#12384a}#side .nv.on{background:var(--pri);color:#fff}
+.ic{width:20px;text-align:center}
+.sbf{margin-top:auto;padding-top:14px;border-top:1px solid #1b4558}
+.usr{display:flex;gap:10px;align-items:center;padding:8px}.usr b{display:block;color:#fff;font-size:14px}.usr span{font-size:12px;color:#8fb0ba}
+.sbf small{display:block;font-size:11px;color:#7f9faa;padding:8px 10px}
+.avs{width:34px;height:34px;border-radius:50%;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.tb{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.tbl{display:flex;gap:10px;align-items:center}.tbl h2{margin:0;font-size:17px}.tbr{display:flex;gap:10px;align-items:center}
+#tabs .nv{border:0;background:none;color:var(--mute);font:500 12px var(--f);flex:1;min-height:50px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#tabs .nv.on{background:var(--soft);color:var(--pri)}
+.hero{background:linear-gradient(120deg,#0a2533,#0e7c86);color:#fff;border-radius:16px;padding:20px;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.hero h2{font-size:22px}.hero p{margin:4px 0 0;opacity:.85;font-size:14px}.hs{background:rgba(255,255,255,.14);border-radius:10px;padding:8px 12px;font-size:13px}
+.stats5{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.cols{display:grid;gap:12px;grid-template-columns:1fr}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:8px;font:inherit;cursor:pointer}
+.card .li{background:var(--bg)}.li b{display:block}.li .sub{display:block}
+.bl{display:grid;grid-template-columns:minmax(80px,1.4fr) 2fr 24px;gap:8px;align-items:center;font-size:14px;margin-bottom:4px}.bl .meter{margin:0}.bl b{text-align:right}
+@media (min-width:900px){#app:not([hidden]){display:grid;grid-template-columns:250px 1fr}#side{display:flex}#tabs{display:none}.bar{left:250px}.cols{grid-template-columns:3fr 2fr}.tbl .logo,.mo{display:none}.wrap{padding:20px 28px 100px}}
+@media print{#side,.tb{display:none!important}#app{display:block!important}}
+
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+input[type=checkbox]{width:auto;min-height:0}input[type=range]{padding:0;min-height:28px;border:0;background:none}
+#tabs>div{overflow-x:auto}#tabs .nv{min-width:62px}
+.th{display:block;width:72px;height:54px;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#07090c;cursor:pointer;flex:none}
+.th svg,.th img{width:100%;height:100%;object-fit:cover;display:block}
+.ph0{display:grid;place-items:center;height:100%;color:#9fc;font-size:11px}
+.th.big{width:100%;height:auto;aspect-ratio:300/220;margin-bottom:10px}
+.ths{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.thc{display:flex;flex-direction:column;align-items:center;gap:2px}.thc small{font-size:11px;color:var(--mute)}
+.lib{display:flex;gap:10px;overflow-x:auto;margin:6px 0 14px;padding-bottom:4px}
+.lb{flex:none;width:112px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px;cursor:pointer;color:var(--ink);text-align:left;font:inherit}
+.lb .tb2{display:block;aspect-ratio:300/220;border-radius:6px;overflow:hidden}.lb .tb2 svg{width:100%;height:100%;display:block}.lb small{display:block;font-size:11px;margin-top:4px;line-height:1.25}
+.fl{display:flex;align-items:center;gap:10px}
+.atl{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.ac h3{margin:8px 0 4px}.ac p{margin:4px 0}
+.vwo{position:fixed;inset:0;z-index:60;background:rgba(5,12,18,.82);display:grid;place-items:center;padding:12px}.vwo[hidden]{display:none}
+.vwb{background:var(--card);border-radius:16px;max-width:760px;width:100%;max-height:96vh;overflow:auto;padding:14px}
+.vwh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vwi{overflow:auto;background:#000;border-radius:10px;margin:10px 0;max-height:56vh}.vwi svg,.vwi img{display:block;width:100%;height:auto}
+.vwc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;font-size:13px}
+.vwc label{display:flex;flex-direction:column;gap:2px;margin:0}.vwc .ck{flex-direction:row;align-items:center;gap:6px}
+.ann{display:none}.vwo.sa .ann{display:inline}
+.ph{display:none}@media print{.ph{display:block;margin-bottom:10px}}
+.lgr{font-size:13px;padding:5px 0;border-bottom:1px solid var(--line)}
+.uact{display:flex;gap:2px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.mc{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--bg);display:flex;flex-direction:column;gap:3px}
+.mc .th.big{margin-bottom:4px}.mc small{display:block}.mt{font-size:14px;line-height:1.3}
+.th.nf{display:grid;place-items:center;cursor:default}
+
+.aibox{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:10px}.aibox.err{background:var(--warn-bg);color:var(--warn)}.aibox p{margin:6px 0}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--pri);border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--mute);font-size:14px;margin:10px 0}.drop.on{border-color:var(--pri);background:var(--soft)}
+summary{cursor:pointer}
+.tb{padding-top:calc(10px + env(safe-area-inset-top,0px))}#login{padding-top:calc(20px + env(safe-area-inset-top,0px))}
+</style>
+</head>
+<body>
+<div id="login"><div class="lg">
+ <div class="lgl"><div class="logo big"><svg viewBox="0 0 24 24"><path d="M2 12h4l2-5 3 10 3-8 2 3h6"/></svg></div><h1>Vet Konsültasyon</h1><p class="sub">Yapay Zeka Konsültasyon Sistemi</p></div>
+ <form id="lf" autocomplete="off">
+  <label for="lu">Kullanıcı adı</label><input id="lu" autocomplete="username" required>
+  <label for="lp" style="margin-top:12px">Şifre</label>
+  <div class="pw"><input id="lp" type="password" autocomplete="current-password" required><button type="button" id="lt" class="link">Göster</button></div>
+  <div id="lerr" class="lerr" role="alert"></div>
+  <button class="btn p" id="lb" type="submit" style="width:100%">Sisteme giriş yap</button>
+ </form>
+ <p class="note" style="text-align:center">Yetkili klinik personeli içindir. Prototip sürüm.</p>
+</div></div>
+<div id="app" hidden>
+<aside id="side">
+ <div class="sbb"><div class="logo"><svg viewBox="0 0 24 24"><path d="M2 12h4l2-5 3 10 3-8 2 3h6"/></svg></div><div><b>Vet Konsültasyon</b><span>Yapay zeka sistemi</span></div></div>
+ <div class="sbl">Ana menü</div>
+ <button class="nv" data-v="dash" type="button"><span class="ic">▦</span>Genel Bakış</button>
+ <button class="nv" data-v="list" type="button"><span class="ic">☷</span>Hastalar</button>
+ <button class="nv" data-v="new" type="button"><span class="ic">＋</span>Yeni Hasta Kaydı</button>
+ <div class="sbl">Klinik araçlar</div>
+ <button class="nv" data-v="hist" type="button"><span class="ic">✚</span>Konsültasyonlar</button>
+ <button class="nv" data-v="arch" type="button"><span class="ic">▣</span>Görüntüleme Arşivi</button>
+ <button class="nv" data-v="atlas" type="button"><span class="ic">▤</span>Görüntü Atlası</button>
+ <div class="sbl">Sistem</div>
+ <button class="nv" data-v="acc" type="button"><span class="ic">⚙</span>Hesap ve Kullanıcılar</button>
+ <div class="sbf"><div class="usr"><span class="avs" data-av>A</span><div><b id="un">Yönetici</b><span id="ur">admin</span></div></div>
+ <button class="nv" id="lo" type="button"><span class="ic">⏻</span>Çıkış yap</button><small>Yapay Zeka Konsültasyon Sistemi v8.0</small></div>
+</aside>
+<div class="content">
+<header class="tb"><div class="tbl"><div class="logo sm"><svg viewBox="0 0 24 24"><path d="M2 12h4l2-5 3 10 3-8 2 3h6"/></svg></div><div><h2 id="ptitle">Genel Bakış</h2><div class="sub">Yapay Zeka Konsültasyon Sistemi</div></div></div>
+<div class="tbr"><span class="sub" id="clock"></span><span class="avs" data-av>A</span><button class="link mo" id="lo2" type="button">Çıkış</button></div></header>
+<main class="wrap">
+<section class="view on" id="v-dash"></section>
+
+
+<section class="view" id="v-list">
+ <div class="stats" id="stats"></div>
+ <input id="q" type="search" placeholder="Hasta, sahip veya protokol no ara" aria-label="Ara" style="margin-bottom:10px">
+ <div class="chips" id="flt"></div>
+ <div class="plist" id="plist"></div>
+ <div class="row"><button class="link" id="reset" type="button">Demo verisini sıfırla</button></div>
+</section>
+
+<section class="view" id="v-new">
+ <div class="card"><h2>Yeni hasta kaydı</h2><p class="lead">Kayıtlar bu tarayıcıda saklanır.</p>
+ <div class="grid">
+  <div><label for="n-name">Hasta adı</label><input id="n-name"></div>
+  <div><label for="n-owner">Sahip adı</label><input id="n-owner"></div>
+  <div><label for="n-proto">Protokol no</label><input id="n-proto" readonly></div>
+  <div><label for="n-species">Tür</label><select id="n-species"><option value="">Seçin</option><option>Köpek</option><option>Kedi</option></select></div>
+  <div><label for="n-breed">Irk</label><input id="n-breed" list="breeds"><datalist id="breeds"></datalist></div>
+  <div><label for="n-age">Yaş (yıl)</label><input id="n-age" type="number" min="0" max="30" step="0.1" inputmode="decimal"></div>
+  <div><label for="n-weight">Kilo (kg)</label><input id="n-weight" type="number" min="0" step="0.1" inputmode="decimal"></div>
+  <div><label for="n-sex">Cinsiyet</label><select id="n-sex"><option>Dişi</option><option>Erkek</option></select></div>
+  <div class="full"><label for="n-neut">Üreme durumu</label><select id="n-neut"><option value="0">Kısırlaştırılmamış</option><option value="1">Kısırlaştırılmış</option></select></div>
+ </div>
+ <div class="row"><button class="btn s" id="n-save" type="button">Kaydet</button><button class="btn p" id="n-go" type="button">Kaydet ve konsültasyon başlat</button></div></div>
+</section>
+
+<section class="view" id="v-detail"></section>
+
+<section class="view" id="v-consult">
+ <button class="link" id="c-cancel" type="button">← Hasta kartına dön</button>
+ <div class="sum" id="cinfo"></div>
+ <nav class="steps" id="steps"></nav>
+ <div class="card cs on" id="cs0"><h2>Klinik bulgular</h2><p class="lead">Muayenede gördüğünüz bulguları seçin.</p><div class="chips" id="sym"></div>
+ <h3>Vital bulgular</h3><div class="grid"><div><label for="v-temp">Vücut ısısı (°C)</label><input id="v-temp" type="number" step="0.1" inputmode="decimal"></div><div><label for="v-pulse">Nabız (/dk)</label><input id="v-pulse" type="number" inputmode="numeric"></div><div><label for="v-resp">Solunum (/dk)</label><input id="v-resp" type="number" inputmode="numeric"></div><div><label for="v-crt">Kapiller dolum zamanı (sn)</label><input id="v-crt" type="number" step="0.5" inputmode="decimal"></div><div class="full"><label for="v-mm">Mukoza rengi</label><select id="v-mm"><option>Pembe</option><option>Soluk</option><option>Sarı</option><option>Hiperemik</option><option>Siyanotik</option></select></div></div>
+ <label for="notes" style="margin-top:12px">Ek anamnez</label><textarea id="notes" rows="2" placeholder="Süre, beslenme, aşı durumu, önceki tedaviler"></textarea></div>
+ <div class="card cs" id="cs1"><h2>Laboratuvar</h2><p class="lead">Boş bıraktığınız değerler dikkate alınmaz.</p><div class="grid" id="labs"></div></div>
+ <div class="card cs" id="cs2"><h2>Görüntüleme ve EKG</h2><p class="lead">Yöntemi seçin, bulguları işaretleyin ve raporu ekleyin.</p>
+  <div class="mods" id="mods"></div>
+  <div id="mpanel"></div><input id="file" type="file" multiple hidden></div>
+ <div class="card cs" id="cs3"></div>
+</section>
+<section class="view" id="v-hist"></section><section class="view" id="v-arch"></section><section class="view" id="v-atlas"></section><section class="view" id="v-acc"></section>
+</main>
+</div>
+
+<div class="bar" id="tabs"><div><button class="nv on" data-v="dash" type="button"><span class="ic">▦</span>Genel</button><button class="nv" data-v="list" type="button"><span class="ic">☷</span>Hastalar</button><button class="nv" data-v="new" type="button"><span class="ic">＋</span>Yeni kayıt</button><button class="nv" data-v="hist" type="button"><span class="ic">✚</span>Konsültasyon</button><button class="nv" data-v="arch" type="button"><span class="ic">▣</span>Arşiv</button><button class="nv" data-v="atlas" type="button"><span class="ic">▤</span>Atlas</button><button class="nv" data-v="acc" type="button"><span class="ic">⚙</span>Hesap</button></div></div>
+<div class="bar" id="wnav" hidden><div><button class="btn s" id="wb" type="button">Geri</button><button class="btn p" id="wn" type="button">İleri</button></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="vwo" id="vw" hidden><div class="vwb"><div class="vwh"><b id="vwt"></b><button class="link" id="vwx" type="button">Kapat ✕</button></div><div class="vwi"><div id="vwz"></div></div>
+<div class="vwc"><label>Parlaklık<input type="range" id="vb" min="40" max="200" value="100"></label><label>Kontrast<input type="range" id="vc" min="40" max="250" value="100"></label><label>Yakınlaştırma<input type="range" id="vz" min="1" max="3" step="0.1" value="1"></label><label class="ck"><input type="checkbox" id="vinv">Ters çevir</label><label class="ck" id="vannl"><input type="checkbox" id="vann">Bulgu işareti</label></div><p class="lead" id="vwn" style="margin:10px 0 0"></p><div class="row" style="margin-top:6px"><button class="btn p" id="vai" type="button">Yapay zekaya analiz ettir</button></div><div id="vres" aria-live="polite"></div></div></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SYM=["Kusma","İshal","İştahsızlık","Letarji","Ateş","Öksürük","Nefes darlığı","Topallama","Aşırı su içme / idrar","Kilo kaybı","Sarılık","Nöbet","Karın ağrısı","Burun akıntısı","Egzersiz intoleransı","Huzursuzluk","Yürüme güçlüğü / ataksi"];
+const LAB={crea:{n:"Kreatinin",u:"mg/dL",hi:1.6},bun:{n:"BUN",u:"mg/dL",hi:30},glu:{n:"Glukoz",u:"mg/dL",hi:140,lo:60},alt:{n:"ALT",u:"U/L",hi:100},wbc:{n:"Lökosit",u:"x10³/µL",hi:17,lo:6}};
+const MODS={"Röntgen":{r:["Toraks","Abdomen","Ekstremite / eklem","Omurga"],f:["Kardiyomegali","Plevral efüzyon","Pulmoner infiltrat","Hepatomegali","Eklem dejeneratif değişiklik","Barsak gaz/sıvı artışı","Yabancı cisim","Uterus genişlemesi"]},
+"MR":{r:["Beyin","Omurilik"],f:["Beyin lezyonu","Disk hernisi","Hidrosefali"]},
+"BT":{r:["Toraks","Abdomen","Kafa"],f:["Pulmoner infiltrat","Hepatomegali","Beyin lezyonu"]},
+"EKG":{r:null,f:["EKG: aritmi","Taşikardi"]},
+"USG":{r:["Abdomen","Kalp (eko)","Mesane / üriner"],f:["Uterus genişlemesi","Hepatomegali","Barsak gaz/sıvı artışı","Pankreas hiperekojenite","Kardiyomegali"]}};
+const BREEDS={Köpek:["Labrador Retriever","Golden Retriever","Alman Çoban Köpeği","Kangal","Cocker Spaniel","Yorkshire Terrier","Dobermann","Melez"],Kedi:["Tekir","Van Kedisi","Ankara Kedisi","British Shorthair","Scottish Fold","Siyam","Persian","Melez"]};
+const DB=[
+{n:"Parvovirüs enteriti",sp:["Köpek"],sym:{"Kusma":3,"İshal":3,"Letarji":2,"İştahsızlık":2,"Ateş":1},lab:[["wbc","lo",3]],img:["Barsak gaz/sıvı artışı"],mult:s=>s.age<1?1.6:.3,tests:["Hızlı CPV antijen testi","Tam kan sayımı takibi","Elektrolit paneli"],urgent:1},
+{n:"Diabetes mellitus",sp:["Köpek","Kedi"],sym:{"Aşırı su içme / idrar":3,"Kilo kaybı":2,"İştahsızlık":1,"Letarji":1,"Kusma":1},lab:[["glu","hi",4]],tests:["İdrar analizi (glukozüri, keton)","Fruktozamin","Kan gazı ile ketoasidoz değerlendirmesi"]},
+{n:"Kronik böbrek hastalığı",sp:["Köpek","Kedi"],sym:{"Aşırı su içme / idrar":3,"Kilo kaybı":2,"Kusma":2,"İştahsızlık":2,"Letarji":1},lab:[["crea","hi",4],["bun","hi",3]],mult:s=>s.age>=7?1.4:.7,tests:["SDMA","İdrar dansitesi ve UPC","Kan basıncı ölçümü","Böbrek USG"]},
+{n:"Akut pankreatit",sp:["Köpek","Kedi"],sym:{"Kusma":3,"Karın ağrısı":3,"İştahsızlık":2,"Letarji":2,"İshal":1,"Ateş":1},lab:[["wbc","hi",1]],img:["Pankreas hiperekojenite"],tests:["cPLI / fPLI","Abdominal USG","Lipaz ve amilaz"]},
+{n:"Piyometra",sp:["Köpek","Kedi"],sym:{"Aşırı su içme / idrar":2,"Kusma":2,"Letarji":2,"Ateş":1,"İştahsızlık":2,"Karın ağrısı":1},lab:[["wbc","hi",3]],img:["Uterus genişlemesi"],mult:s=>(s.sex==="Dişi"&&!s.neut)?(s.age>=5?2:1.5):0,tests:["Abdominal USG","Vajinal sitoloji","Böbrek ve karaciğer paneli","Acil cerrahi (OHE) değerlendirmesi"],urgent:1},
+{n:"Kalp yetmezliği / dilate kardiyomiyopati",sp:["Köpek","Kedi"],sym:{"Öksürük":2,"Nefes darlığı":3,"Egzersiz intoleransı":3,"Letarji":1},img:["Kardiyomegali","Plevral efüzyon","EKG: aritmi","Taşikardi"],mult:s=>s.age>=5?1.2:.8,tests:["Ekokardiyografi","NT-proBNP","3 yönlü toraks grafisi","Uzun şerit EKG"],urgent:1},
+{n:"Pnömoni / alt solunum yolu enfeksiyonu",sp:["Köpek","Kedi"],sym:{"Öksürük":3,"Ateş":2,"Nefes darlığı":2,"Burun akıntısı":2,"Letarji":1,"İştahsızlık":1},lab:[["wbc","hi",2]],img:["Pulmoner infiltrat"],tests:["Toraks grafisi","Trakeal yıkama ve kültür","Kan gazı / SpO₂"]},
+{n:"Hepatobiliyer hastalık",sp:["Köpek","Kedi"],sym:{"Sarılık":4,"Kusma":2,"İştahsızlık":2,"Letarji":2,"Karın ağrısı":1,"Kilo kaybı":1},lab:[["alt","hi",4]],img:["Hepatomegali"],tests:["Safra asitleri","Karaciğer USG","Koagülasyon profili"]},
+{n:"Osteoartrit / çapraz bağ hasarı",sp:["Köpek"],sym:{"Topallama":5,"Egzersiz intoleransı":1},img:["Eklem dejeneratif değişiklik"],mult:s=>s.age>=5?1.3:.9,tests:["Ortopedik muayene (çekmece testi)","Diz ve kalça grafisi","Eklem sıvısı analizi"]},
+{n:"İntervertebral disk hastalığı",sp:["Köpek"],sym:{"Yürüme güçlüğü / ataksi":4,"Topallama":1,"Karın ağrısı":1},img:["Disk hernisi"],mult:s=>s.age>=3?1.2:.8,tests:["Nörolojik muayene","MR veya BT","Omurga grafisi"],urgent:1},
+{n:"Epilepsi / yapısal beyin hastalığı",sp:["Köpek","Kedi"],sym:{"Nöbet":6,"Yürüme güçlüğü / ataksi":1},lab:[["glu","lo",2]],img:["Beyin lezyonu","Hidrosefali"],mult:s=>(s.age>=1&&s.age<=5)?1.3:.9,tests:["Biyokimya ve safra asitleri","MR ve BOS analizi","Kan basıncı"],urgent:1},
+{n:"Gastrointestinal yabancı cisim",sp:["Köpek","Kedi"],sym:{"Kusma":3,"Karın ağrısı":2,"İştahsızlık":2,"Letarji":1},img:["Yabancı cisim","Barsak gaz/sıvı artışı"],tests:["Abdominal grafi ve USG","Kontrastlı çalışma","Cerrahi konsültasyon"],urgent:1},
+{n:"Hipertiroidizm",sp:["Kedi"],sym:{"Kilo kaybı":3,"Aşırı su içme / idrar":2,"Kusma":1,"Huzursuzluk":3},mult:s=>s.age>=8?1.8:.3,tests:["Total T4 / serbest T4","Kan basıncı","Ekokardiyografi"]}];
+
+function rank(s){const fi=Object.values(s.img).flat(),out=[];
+DB.forEach(d=>{let raw=0;const why=[];
+s.sym.forEach(k=>{if(d.sym[k]){raw+=d.sym[k];why.push(k)}});
+(d.lab||[]).forEach(([k,dir,w])=>{const v=s.labs[k];if(v==null)return;const L=LAB[k];if(dir==="hi"&&v>L.hi){raw+=w;why.push(L.n+" yüksek ("+v+")")}if(dir==="lo"&&v<L.lo){raw+=w;why.push(L.n+" düşük ("+v+")")}});
+(d.img||[]).forEach(k=>{if(fi.includes(k)){raw+=3;why.push(k)}});
+if(!d.sp.includes(s.species))raw*=.1;else if(d.sp.length===1)why.push(s.species+" türüne özgü");
+if(d.mult)raw*=d.mult(s);
+if(raw>.9)out.push({d,raw,why})});
+out.sort((a,b)=>b.raw-a.raw);const top=out.slice(0,5),t=top.reduce((a,x)=>a+x.raw,0);top.forEach(x=>x.p=Math.round(x.raw/t*100));return top}
+
+/* kayıt */
+const KEY="vetkonsult.v4";let P=[],cur=null,C=null,flt="Hepsi";
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){toast("Tarayıcı depolaması dolu, bazı görüntüler kaydedilemedi.")}};
+function mk(date,p,sym,labs,img){const r=rank({species:p.species,age:p.age,sex:p.sex,neut:p.neut,sym,labs:labs||{},img:img||{}});return{date,sym,labs:labs||{},img:img||{},files:[],dx:r.map(x=>({n:x.d.n,p:x.p})),urgent:!!(r[0]&&r[0].d.urgent)}}
+function seed(){const a=(name,owner,proto,species,breed,age,weight,sex,neut)=>({id:proto,name,owner,proto,species,breed,age,weight,sex,neut,visits:[]});
+const d=a("Duman","Ayşe Demir","VK-1042","Köpek","Labrador Retriever",9,28,"Dişi",false);
+d.visits.push(mk("2026-12-08",d,["Aşırı su içme / idrar","Kusma","Letarji","Ateş","İştahsızlık"],{wbc:24,crea:1.9,bun:38},{USG:["Uterus genişlemesi"]}));
+const p=a("Pamuk","Mehmet Kaya","VK-1038","Kedi","Van Kedisi",12,3.4,"Dişi",true);
+p.visits.push(mk("2026-10-15",p,["Kusma","İştahsızlık"],{}),mk("2026-11-27",p,["Kilo kaybı","Huzursuzluk","Aşırı su içme / idrar","Kusma"],{crea:1.5,bun:28}));
+const k=a("Karabaş","Hasan Yıldız","VK-1031","Köpek","Kangal",6,48,"Erkek",false);
+k.visits.push(mk("2026-11-20",k,["Topallama","Egzersiz intoleransı"],{},{"Röntgen":["Eklem dejeneratif değişiklik"]}));
+const m=a("Minnoş","Elif Şahin","VK-1050","Kedi","British Shorthair",7,5.1,"Erkek",true);
+m.visits.push(mk("2026-12-02",m,["Öksürük","Nefes darlığı","Egzersiz intoleransı"],{},{"Röntgen":["Kardiyomegali"],EKG:["EKG: aritmi"]}));
+const c=a("Çomar","Can Aydın","VK-1055","Köpek","Golden Retriever",.3,6.5,"Erkek",false);
+c.visits.push(mk("2026-12-10",c,["Kusma","İshal","Letarji","İştahsızlık","Ateş"],{wbc:3.8}));
+d.visits[0].files=[{m:"USG",n:"Abdomen USG, uterus",sample:"us-ut"}];k.visits[0].files=[{m:"Röntgen",n:"Diz eklemi, lateral",sample:"xr-osteo"}];m.visits[0].files=[{m:"Röntgen",n:"Toraks, VD",sample:"xr-cardio"},{m:"EKG",n:"Derivasyon II",sample:"ecg-a"}];
+d.media=[{date:"2026-12-08",m:"Röntgen",n:"Abdomen lateral, piyometra",r:"Abdomen",sample:"xr-pyo",f:["Uterus genişlemesi"]}];p.media=[{date:"2026-11-27",m:"EKG",n:"Derivasyon II, sinüs taşikardisi",r:"",sample:"ecg-t",f:["Taşikardi"]}];
+return [d,p,k,m,c]}
+function init(){try{const v=localStorage.getItem(KEY);if(v)P=JSON.parse(v)}catch(e){}if(!P.length){P=seed();store()}}
+
+/* yardımcılar */
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2400)};
+const fmtAge=a=>!a?"yaş belirtilmemiş":a<1?Math.round(a*12)+" aylık":a+" yaşında";
+const fmtDate=i=>new Date(i+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+const emoji=s=>s==="Kedi"?"🐈":"🐕";
+const info=p=>`${p.species}, ${p.breed||"ırk belirtilmedi"}, ${fmtAge(p.age)}, ${p.neut?"kısırlaştırılmış ":"intakt "}${p.sex.toLowerCase()}${p.weight?", "+p.weight+" kg":""}`;
+const PT={dash:"Genel Bakış",list:"Hastalar",new:"Yeni Hasta Kaydı",detail:"Hasta Kartı",consult:"Yapay Zeka Konsültasyonu",hist:"Konsültasyonlar",arch:"Görüntüleme Arşivi",atlas:"Görüntü Atlası",acc:"Hesap ve Kullanıcılar"};
+function show(v){document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
+$("#wnav").hidden=v!=="consult";$("#tabs").hidden=v==="consult";
+const hl=v==="detail"?"list":v;document.querySelectorAll(".nv[data-v]").forEach(t=>t.classList.toggle("on",t.dataset.v===hl));
+$("#ptitle").textContent=PT[v];window.scrollTo({top:0})}
+function chip(box,label,on,fn){const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=label;b.setAttribute("aria-pressed",on);b.onclick=()=>b.setAttribute("aria-pressed",fn());box.appendChild(b)}
+const tog=(set,k)=>()=>{set.has(k)?set.delete(k):set.add(k);return set.has(k)};
+const GO={dash:()=>{renderDash();show("dash")},list:()=>{renderList();show("list")},new:()=>openNew(),hist:()=>{$("#v-hist").innerHTML="";renderHist();show("hist")},arch:()=>{$("#v-arch").innerHTML="";renderArch();show("arch")},atlas:()=>{renderAtlas();show("atlas")},acc:()=>{renderAcc();show("acc")}};
+document.querySelectorAll(".nv[data-v]").forEach(t=>t.onclick=()=>GO[t.dataset.v]());
+
+/* hasta listesi */
+function renderList(){const q=$("#q").value.toLowerCase();
+const nv=P.reduce((a,p)=>a+p.visits.length,0),ur=P.filter(p=>p.visits.length&&p.visits[p.visits.length-1].urgent).length;
+$("#stats").innerHTML=`<div class="stat"><b>${P.length}</b><span>Kayıtlı hasta</span></div><div class="stat"><b>${nv}</b><span>Konsültasyon</span></div><div class="stat"><b>${ur}</b><span>Acil işaretli</span></div>`;
+const fb=$("#flt");fb.innerHTML="";["Hepsi","Köpek","Kedi"].forEach(f=>chip(fb,f,flt===f,()=>{flt=f;renderList();return true}));
+const rows=P.filter(p=>(flt==="Hepsi"||p.species===flt)&&(p.name+p.owner+p.proto+p.breed).toLowerCase().includes(q))
+.sort((a,b)=>((b.visits.slice(-1)[0]||{}).date||"").localeCompare((a.visits.slice(-1)[0]||{}).date||""));
+const box=$("#plist");
+if(!rows.length){box.innerHTML='<div class="empty">Eşleşen hasta yok. Yeni hasta kaydı oluşturabilirsiniz.</div>';return}
+box.innerHTML=rows.map(p=>{const v=p.visits[p.visits.length-1];
+return `<button class="pc" data-id="${esc(p.id)}" type="button"><div class="av">${emoji(p.species)}</div><div><b>${esc(p.name)}</b><span class="sub">${esc(p.owner)}, ${esc(p.proto)}</span><span class="sub">${esc(p.breed||p.species)}, ${fmtAge(p.age)}</span>${v?`<span class="pill ${v.urgent?"u":""}">${esc(v.dx[0]?v.dx[0].n:"Tanı yok")}, ${fmtDate(v.date)}</span>`:'<span class="pill">Henüz konsültasyon yok</span>'}</div></button>`}).join("");
+box.querySelectorAll(".pc").forEach(b=>b.onclick=()=>openPatient(b.dataset.id))}
+$("#q").oninput=renderList;
+$("#reset").onclick=()=>{if(confirm("Tüm kayıtlar silinip demo verisi yeniden yüklensin mi?")){P=seed();store();renderList();toast("Demo verisi yüklendi.")}};
+
+/* yeni hasta */
+$("#n-species").onchange=e=>{$("#breeds").innerHTML=(BREEDS[e.target.value]||[]).map(b=>`<option value="${b}">`).join("")};
+function openNew(){document.querySelectorAll("#v-new input:not([readonly]),#v-new select").forEach(e=>{e.value=e.tagName==="SELECT"?e.options[0].value:""});
+const n=Math.max(1000,...P.map(p=>parseInt(p.proto.replace(/\D/g,""))||0))+1;$("#n-proto").value="VK-"+n;show("new")}
+function savePatient(){const g=id=>$("#n-"+id).value.trim();
+if(!g("name")||!g("species")){toast("Hasta adı ve türü zorunlu.");return null}
+const p={id:g("proto"),name:g("name"),owner:g("owner")||"Belirtilmedi",proto:g("proto"),species:g("species"),breed:g("breed"),age:parseFloat(g("age"))||0,weight:g("weight"),sex:g("sex"),neut:g("neut")==="1",visits:[]};
+P.push(p);store();return p}
+$("#n-save").onclick=()=>{const p=savePatient();if(p){toast("Hasta kaydedildi.");openPatient(p.id)}};
+$("#n-go").onclick=()=>{const p=savePatient();if(p)startConsult(p.id)};
+
+/* hasta kartı */
+function openPatient(id){cur=P.find(p=>p.id===id);if(!cur)return;const p=cur,v=$("#v-detail");
+const vs=[...p.visits].reverse();
+v.innerHTML=`<button class="link" id="d-back" type="button">← Hastalar</button>
+<div class="card"><div class="phead"><div class="av">${emoji(p.species)}</div><div><h2>${esc(p.name)}</h2><div class="sub">Sahip: ${esc(p.owner)}, protokol ${esc(p.proto)}</div></div></div>
+<p class="lead" style="margin:8px 0 0">${esc(info(p))}</p>
+<div class="row"><button class="btn p" id="d-new" type="button">Yeni konsültasyon</button><button class="btn s" id="d-del" type="button">Kaydı sil</button></div></div>
+<div class="card" id="pmc"><h2>Görüntüleme ve EKG arşivi</h2><p class="lead">Bu hastaya ait tüm röntgen, MR, BT, EKG ve USG kayıtları. Büyütmek için görüntüye dokunun.</p><div class="chips" id="mfc"></div><div class="mg" id="mgl"></div>
+<details class="visit" style="margin-top:12px"><summary><b>Yeni görüntü, röntgen veya EKG ekle</b></summary><div id="amf" style="margin-top:12px"></div></details></div>
+<h3>Önceki konsültasyonlar</h3>${vs.length?vs.map(visitHtml).join(""):'<div class="empty">Bu hasta için henüz konsültasyon yok.</div>'}`;
+$("#d-back").onclick=()=>{renderList();show("list")};$("#d-new").onclick=()=>startConsult(p.id);initMedia(p);
+$("#d-del").onclick=()=>{if(!can("del")){toast("Silme yetkiniz yok.");return}if(confirm(p.name+" kaydı silinsin mi?")){P=P.filter(x=>x!==p);store();renderList();show("list");toast("Kayıt silindi.")}};show("detail")}
+function visitHtml(v){const im=Object.entries(v.img).filter(([,a])=>a.length).map(([m,a])=>`<b>${esc(m)}:</b> ${esc(a.join(", "))}`);
+const lb=Object.entries(v.labs).map(([k,x])=>`${LAB[k].n} ${x}`);
+return `<details class="visit"><summary><b>${fmtDate(v.date)}</b> ${v.dx[0]?"– "+esc(v.dx[0].n)+" %"+v.dx[0].p:""}${v.urgent?' <span class="pill u">Acil</span>':""}</summary>
+<p><b>Bulgular:</b> ${esc(v.sym.join(", ")||"Yok")}</p>${lb.length?`<p><b>Tahlil:</b> ${esc(lb.join(", "))}</p>`:""}${im.map(x=>`<p>${x}</p>`).join("")}
+${v.files.length?`<div class="ths">${v.files.map(f=>`<div class="thc">${thumb(f)}<small>${esc(f.m)}</small></div>`).join("")}</div>`:""}
+${extra(v)}<p><b>Tanı sıralaması:</b></p><ul>${v.dx.map((x,i)=>`<li>${esc(x.n)} (%${x.p})${i?"":", ön tanı"}</li>`).join("")}</ul></details>`}
+
+/* konsültasyon */
+const STEPS=["Bulgular","Laboratuvar","Görüntüleme","Sonuç"];
+function startConsult(id){if(!can("consult")){toast("Asistan rolü konsültasyon başlatamaz.");return}cur=P.find(p=>p.id===id);C={step:0,sym:new Set(),labs:{},img:{},files:[],mod:"Röntgen",reg:{}};
+Object.keys(MODS).forEach(m=>C.img[m]=new Set());
+$("#cinfo").innerHTML="<b></b><br><span></span>";$("#cinfo b").textContent=cur.name+" ("+cur.owner+")";$("#cinfo span").textContent=info(cur);
+const sb=$("#sym");sb.innerHTML="";SYM.forEach(s=>chip(sb,s,false,tog(C.sym,s)));
+$("#labs").innerHTML=Object.entries(LAB).map(([k,l])=>`<div><label for="l-${k}">${l.n} (${l.u})</label><input id="l-${k}" type="number" step="any" inputmode="decimal"></div>`).join("");
+["#v-temp","#v-pulse","#v-resp","#v-crt","#notes"].forEach(i=>$(i).value="");$("#v-mm").value="Pembe";drawMods();show("consult");cgo(0)}
+function cgo(i){if(i>0&&i>C.step&&!C.sym.size){toast("En az bir klinik bulgu seçin.");return}
+C.step=i;document.querySelectorAll(".cs").forEach((e,j)=>e.classList.toggle("on",j===i));
+$("#steps").innerHTML=STEPS.map((s,j)=>`<button type="button" class="${j===i?"on":j<i?"done":""}" data-i="${j}">${s}</button>`).join("");
+$("#steps").querySelectorAll("button").forEach(b=>b.onclick=()=>{const j=+b.dataset.i;if(j<3)cgo(j);else if(C.step<3)cgo(3)});
+$("#wb").style.visibility=i===0||i===3?"hidden":"visible";$("#wn").textContent=i===2?"Analiz et":i===3?"Hasta kartına dön":"İleri";
+if(i===3)analyze();window.scrollTo({top:0})}
+$("#wn").onclick=()=>{if(C.step===3)openPatient(cur.id);else cgo(C.step+1)};$("#wb").onclick=()=>cgo(C.step-1);
+$("#c-cancel").onclick=()=>openPatient(cur.id);
+
+function drawMods(){const mb=$("#mods");mb.innerHTML="";
+Object.keys(MODS).forEach(m=>{const n=C.img[m].size+C.files.filter(f=>f.m===m).length;const b=document.createElement("button");b.type="button";b.className=m===C.mod?"on":"";b.textContent=m+(n?" ("+n+")":"");b.onclick=()=>{C.mod=m;drawMods()};mb.appendChild(b)});
+const M=MODS[C.mod],pn=$("#mpanel");
+pn.innerHTML=(M.r?`<label for="reg">Bölge</label><select id="reg" style="margin-bottom:12px">${M.r.map(r=>`<option${C.reg[C.mod]===r?" selected":""}>${r}</option>`).join("")}</select>`:"")+`<label>Bulgular</label><div class="chips" id="fch"></div><label>Örnek görüntü kütüphanesi (eklemek için dokunun)</label><div class="lib" id="lib"></div><button class="btn s" id="addf" type="button">${C.mod} dosyası yükle</button> <button class="btn s" id="devb" type="button">${C.mod} cihazından al</button><div id="devst"></div><ul class="files" id="flist"></ul>`;
+if(M.r){C.reg[C.mod]=C.reg[C.mod]||M.r[0];$("#reg").onchange=e=>C.reg[C.mod]=e.target.value}
+M.f.forEach(f=>chip($("#fch"),f,C.img[C.mod].has(f),()=>{const r=tog(C.img[C.mod],f)();drawMods();return r}));
+LIB.filter(x=>x.m===C.mod).forEach(x=>{const b=document.createElement("button");b.type="button";b.className="lb";b.innerHTML=`<span class="tb2">${x.fn()}</span><small></small>`;b.querySelector("small").textContent=x.ti;
+b.onclick=()=>{C.files.push({m:C.mod,n:x.ti,r:C.reg[C.mod]||"",sample:x.id});x.f.forEach(k=>C.img[C.mod].add(k));drawMods();toast("Örnek görüntü vakaya eklendi.")};$("#lib").appendChild(b)});
+$("#addf").onclick=()=>$("#file").click();$("#devb").onclick=()=>deviceScan($("#devst"),C.mod);
+const ul=$("#flist");C.files.forEach((f,i)=>{if(f.m!==C.mod)return;const li=document.createElement("li");li.innerHTML=`<span class="fl">${thumb(f)}<span class="fn"></span></span>`;li.querySelector(".fn").textContent=(f.r?f.r+": ":"")+f.n;const x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","Dosyayı kaldır");x.onclick=()=>{C.files.splice(i,1);drawMods()};li.append(x);ul.append(li)})}
+$("#file").onchange=e=>{[...e.target.files].forEach(f=>{const rec={m:C.mod,n:f.name,r:C.reg[C.mod]||""};C.files.push(rec);if(f.type.startsWith("image/")){const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);rec.img=cv.toDataURL("image/jpeg",.72);drawMods()};im.src=rd.result};rd.readAsDataURL(f)}});e.target.value="";drawMods()};
+
+function analyze(){const el=$("#cs3");
+el.innerHTML=`<div class="load"><svg viewBox="0 0 320 70"><path d="M0 38h70l12-24 18 50 18-38 12 12h190"/></svg><h2 id="stage">Veriler işleniyor</h2><p class="lead">${C.files.length?C.files.length+" dosya okunuyor":"Klinik bulgular değerlendiriliyor"}</p></div>`;
+const msgs=["Veriler işleniyor","Önceki kayıtlar karşılaştırılıyor","Ayırıcı tanılar sıralanıyor"];let i=0;
+const iv=setInterval(()=>{i++;if(i<msgs.length)$("#stage").textContent=msgs[i]},800);
+setTimeout(()=>{clearInterval(iv);if(C.step===3)finish()},2600)}
+
+function finish(){const labs={};Object.keys(LAB).forEach(k=>{const v=$("#l-"+k).value;if(v!=="")labs[k]=parseFloat(v)});
+const img={};Object.keys(MODS).forEach(m=>img[m]=[...C.img[m]]);
+const vit={temp:$("#v-temp").value,pulse:$("#v-pulse").value,resp:$("#v-resp").value,crt:$("#v-crt").value,mm:$("#v-mm").value},anam=$("#notes").value.trim();
+const sy=[...C.sym];if(parseFloat(vit.temp)>=39.5&&!sy.includes("Ateş"))sy.push("Ateş");if(vit.mm==="Sarı"&&!sy.includes("Sarılık"))sy.push("Sarılık");
+const s={species:cur.species,age:cur.age,sex:cur.sex,neut:cur.neut,sym:sy,labs,img};const r=rank(s);
+const prev=cur.visits[cur.visits.length-1];
+const visit={date:new Date().toISOString().slice(0,10),sym:s.sym,labs,img,files:C.files.map(f=>({m:f.m,n:f.n,r:f.r,sample:f.sample,img:f.img})),by:ME.name,vit,anam,dx:r.map(x=>({n:x.d.n,p:x.p})),urgent:!!(r[0]&&r[0].d.urgent)};
+if(C.saved)cur.visits.pop();C.saved=true;cur.visits.push(visit);store();logEv("Konsültasyon: "+cur.name);
+const abn=Object.entries(labs).filter(([k,v])=>(LAB[k].hi&&v>LAB[k].hi)||(LAB[k].lo&&v<LAB[k].lo)).map(([k,v])=>LAB[k].n+(v>LAB[k].hi?" ↑ ":" ↓ ")+v);
+const urgent=visit.urgent||s.sym.some(k=>["Nöbet","Nefes darlığı","Sarılık"].includes(k));
+const fnd=Object.entries(img).filter(([,a])=>a.length).map(([m,a])=>m+": "+a.join(", "));
+let h=`<div class="ph"><b>Vet Konsültasyon</b><br>Yapay Zeka Konsültasyon Raporu, ${fmtDate(visit.date)}, Hekim: ${esc(ME.name)}</div><h2>Olası tanılar</h2><p class="lead">Bulgulara göre sıralanmış ön tanı ve ayırıcı tanılar. Konsültasyon hasta kartına kaydedildi.</p><div class="sum" id="rsum"></div>`;
+if(urgent)h+=`<div class="alert"><b>Acil değerlendirme önerilir.</b> Bulgular hızlı müdahale gerektirebilecek bir tabloyla uyumlu.</div>`;
+if(!r.length)h+=`<p class="lead">Bu veri setiyle güvenilir bir eşleşme bulunamadı. Daha fazla bulgu veya tetkik ekleyin.</p>`;
+r.forEach((x,i)=>{h+=`<div class="dx ${i?"":"top"}"><div class="dxh"><b class="n"></b><span class="pct">%${x.p}</span></div><div class="tag">${i?"Ayırıcı tanı":"Ön tanı"}</div><div class="meter"><i style="width:${x.p}%"></i></div>
+<details ${i?"":"open"}><summary>Gerekçe ve önerilen tetkikler</summary><ul>${x.why.map(()=>'<li class="w"></li>').join("")}</ul><p class="tag" style="margin:10px 0 2px">Önerilen ileri tetkikler</p><ul>${x.d.tests.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details></div>`});
+h+=`<h3>Nihai tanı ve klinik not</h3><label for="fd">Nihai tanı</label><select id="fd"><option value="">Seçilmedi</option>${r.map(x=>`<option>${esc(x.d.n)}</option>`).join("")}<option>Diğer</option></select><label for="cn" style="margin-top:10px">Klinik not</label><textarea id="cn" rows="3" placeholder="Tedavi planı, kontrol tarihi, sahibine verilen bilgi"></textarea><div class="row"><button class="btn p" id="cns" type="button">Notu kaydet</button><button class="btn s" id="prn" type="button">Raporu yazdır</button></div><p class="note">Bu bir ödev prototipidir. Sonuçlar basitleştirilmiş kurallarla üretilen örnek verilerdir; gerçek bir yapay zeka modeli veya klinik doğrulama içermez. Nihai tanı hekime aittir.</p>`;
+$("#cs3").innerHTML=h;
+$("#rsum").textContent=`${cur.name}: ${info(cur)}. Bulgular: ${s.sym.join(", ").toLowerCase()}.${abn.length?" Anormal tahlil: "+abn.join(", ")+".":""}${fnd.length?" Görüntüleme: "+fnd.join("; ")+".":""}${prev&&prev.dx[0]?" Önceki konsültasyonda ön tanı: "+prev.dx[0].n+" ("+fmtDate(prev.date)+").":""}`;
+document.querySelectorAll("#cs3 .dx").forEach((c,i)=>{c.querySelector(".n").textContent=r[i].d.n;c.querySelectorAll(".w").forEach((l,j)=>l.textContent=r[i].why[j])});
+$("#prn").onclick=()=>window.print();$("#cns").onclick=()=>{visit.final=$("#fd").value;visit.note=$("#cn").value.trim();store();toast("Not kaydedildi.")}}
+
+
+/* panel, geçmiş, arşiv */
+const allV=()=>{const a=[];P.forEach(p=>p.visits.forEach(v=>a.push({p,v})));return a.sort((x,y)=>y.v.date.localeCompare(x.v.date))};
+const dxn=v=>v.dx[0]?v.dx[0].n:"Tanı yok";
+function quick(box){box.innerHTML=`<h3 style="margin-top:0">Yapay zeka konsültasyonu başlat</h3><label>Hasta seçin</label><select class="qs">${P.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.species)}, ${esc(p.owner)})</option>`).join("")}</select><div class="row"><button class="btn p qg" type="button">Konsültasyonu başlat</button><button class="btn s qn" type="button">Yeni hasta kaydı</button><button class="btn s qi" type="button">Görüntü / röntgen ekle</button></div>`;
+box.querySelector(".qg").onclick=()=>{const v=box.querySelector(".qs").value;if(v)startConsult(v);else toast("Önce bir hasta kaydı oluşturun.")};box.querySelector(".qn").onclick=()=>openNew();box.querySelector(".qi").onclick=()=>{GO.arch();$("#aform").open=true}}
+const bars=e=>{const m=Math.max(1,...e.map(x=>x[1]));return e.length?e.map(([k,n])=>`<div class="bl"><span>${esc(k)}</span><div class="meter"><i style="width:${n/m*100}%"></i></div><b>${n}</b></div>`).join(""):'<div class="empty">Veri yok</div>'};
+const liRow=(p,v)=>`<button class="li" data-id="${esc(p.id)}" type="button"><div><b>${esc(p.name)}</b><span class="sub">${esc(p.species)}, ${esc(p.owner)}, ${fmtDate(v.date)}</span></div><span class="pill ${v.urgent?"u":""}">${esc(dxn(v))}${v.dx[0]?" %"+v.dx[0].p:""}</span></button>`;
+const bindLi=sel=>document.querySelectorAll(sel+" .li").forEach(b=>b.onclick=e=>{if(!e.target.closest(".th"))openPatient(b.dataset.id)});
+function renderDash(){const V=allV(),today=new Date().toISOString().slice(0,10);
+const nt=V.filter(x=>x.v.date===today).length,ur=P.filter(p=>p.visits.length&&p.visits[p.visits.length-1].urgent);
+const ni=V.reduce((a,x)=>a+Object.values(x.v.img).flat().length+x.v.files.length,0)+P.reduce((a,p)=>a+(p.media||[]).length,0);
+const dx={},sp={};V.forEach(x=>{if(x.v.dx[0])dx[x.v.dx[0].n]=(dx[x.v.dx[0].n]||0)+1});P.forEach(p=>sp[p.species]=(sp[p.species]||0)+1);
+$("#v-dash").innerHTML=`<div class="hero"><div><h2>Hoş geldiniz, ${esc(ME.name)}</h2><p>${new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</p></div><div class="hs">Yapay zeka modülü: <b>Aktif (demo)</b></div></div>
+${bkAlert()}<div class="stats5">${[[P.length,"Kayıtlı hasta"],[V.length,"Toplam konsültasyon"],[nt,"Bugünkü konsültasyon"],[ur.length,"Acil takip"],[ni,"Görüntüleme kaydı"]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("")}</div>
+<div class="cols"><div><div class="card" id="dq"></div><div class="card"><h3 style="margin-top:0">Son konsültasyonlar</h3>${V.slice(0,5).map(x=>liRow(x.p,x.v)).join("")||'<div class="empty">Henüz kayıt yok</div>'}</div></div>
+<div><div class="card"><h3 style="margin-top:0">Acil takip listesi</h3>${ur.map(p=>liRow(p,p.visits[p.visits.length-1])).join("")||'<div class="empty">Acil işaretli hasta yok</div>'}</div>
+<div class="card"><h3 style="margin-top:0">En sık ön tanılar</h3>${bars(Object.entries(dx).sort((a,b)=>b[1]-a[1]).slice(0,5))}</div>
+<div class="card"><h3 style="margin-top:0">Tür dağılımı</h3>${bars(Object.entries(sp))}</div><div class="card"><h3 style="margin-top:0">Görüntü atlasından örnekler</h3><div class="ths" id="da"></div><button class="link" id="dal" type="button">Atlası aç →</button></div></div></div>`;
+quick($("#dq"));bindLi("#v-dash");$("#da").innerHTML=[LIB[1],LIB[7],LIB[9],LIB[11]].map(x=>`<div class="thc">${thumb({m:x.m,n:x.ti,sample:x.id})}<small>${esc(x.m)}</small></div>`).join("");$("#dal").onclick=()=>GO.atlas();if($("#bka"))$("#bka").onclick=()=>GO.acc()}
+function renderHist(){const box=$("#v-hist");
+if(!$("#hq")){box.innerHTML='<div class="card" id="hqk"></div><input id="hq" type="search" placeholder="Hasta, sahip veya tanı ara" aria-label="Ara" style="margin-bottom:10px"><div id="hl"></div>';quick($("#hqk"));$("#hq").oninput=renderHist}
+const q=$("#hq").value.toLowerCase(),V=allV().filter(x=>(x.p.name+x.p.owner+x.p.proto+dxn(x.v)).toLowerCase().includes(q));
+$("#hl").innerHTML=V.length?V.map(x=>liRow(x.p,x.v)).join(""):'<div class="empty">Eşleşen konsültasyon yok.</div>';bindLi("#hl")}
+let af="Hepsi";
+function renderArch(){const R=[];P.forEach(p=>(p.media||[]).forEach(f=>R.push({x:{p,v:{date:f.date}},m:f.m,t:"Dosya: "+f.n,f})));allV().forEach(x=>{Object.entries(x.v.img).forEach(([m,a])=>{if(a.length)R.push({x,m,t:"Bulgu: "+a.join(", ")})});x.v.files.forEach(f=>R.push({x,m:f.m,t:"Dosya: "+f.n,f}))});
+const cnt={};R.forEach(r=>cnt[r.m]=(cnt[r.m]||0)+1);
+if(!$("#aboxf")){$("#v-arch").innerHTML='<details class="card" id="aform"><summary><b>Sisteme görüntü / röntgen ekle</b></summary><div id="aboxf" style="margin-top:12px"></div></details><div class="chips" id="af"></div><div id="al"></div>';addForm($("#aboxf"),null,()=>renderArch())}else{$("#af").innerHTML="";$("#al").innerHTML=""}
+["Hepsi",...Object.keys(MODS)].forEach(m=>chip($("#af"),m+" ("+(m==="Hepsi"?R.length:cnt[m]||0)+")",af===m,()=>{af=m;renderArch();return true}));
+const rows=R.filter(r=>af==="Hepsi"||r.m===af);
+$("#al").innerHTML=rows.length?rows.map(r=>`<div class="li" data-id="${esc(r.x.p.id)}"><div class="fl">${r.f?thumb(r.f):""}<div><b>${esc(r.m)}, ${esc(r.x.p.name)}</b><span class="sub">${esc(r.t)}</span></div></div><span class="sub">${fmtDate(r.x.v.date)}</span></div>`).join(""):'<div class="empty">Bu yöntem için kayıt yok.</div>';bindLi("#al")}
+
+/* örnek görüntü üreticileri (şematik illüstrasyon) */
+let UID=0;
+const SV=(b,d="")=>{const u=++UID;return `<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" role="img"><defs><filter id="n$U" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/></filter><filter id="b$U"><feGaussianBlur stdDeviation="2.4"/></filter><filter id="B$U" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>${d}</defs><rect width="300" height="220" fill="#06080b"/>${b}<rect width="300" height="220" filter="url(#n$U)" opacity=".2" style="mix-blend-mode:overlay"/></svg>`.replace(/\$U/g,u)};
+const AN=(cx,cy,r,lx,ly,t,a="start")=>`<g class="ann"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#ffd166" stroke-width="1.6"/><line x1="${cx}" y1="${cy+r}" x2="${lx}" y2="${ly-9}" stroke="#ffd166" stroke-width="1"/><text x="${lx}" y="${ly}" fill="#ffd166" font-size="10" font-family="sans-serif" text-anchor="${a}">${t}</text></g>`;
+function xrT(t){const c=t==="c",e=t==="e",i=t==="i";
+let r='<rect x="38" y="0" width="224" height="220" rx="46" fill="#3b454f" filter="url(#b$U)"/><ellipse cx="98" cy="102" rx="52" ry="84" fill="#10151a" filter="url(#b$U)"/><ellipse cx="202" cy="102" rx="52" ry="84" fill="#10151a" filter="url(#b$U)"/>';
+r+='<path d="M120 100 L70 70 M118 120 L62 120 M120 135 L72 165 M165 100 L225 70 M168 120 L238 120 M165 135 L228 165" stroke="#2a343e" stroke-width="2" fill="none" filter="url(#b$U)"/>';
+for(let k=0;k<9;k++){const y=22+k*19;r+=`<path d="M150 ${y} Q96 ${y-14} 44 ${y+16} M150 ${y} Q204 ${y-14} 256 ${y+16}" stroke="#b9c1c8" stroke-opacity=".5" stroke-width="3" fill="none"/>`}
+r+='<rect x="145" y="0" width="10" height="220" fill="#c9d0d6" opacity=".55"/>';
+for(let k=0;k<16;k++)r+=`<rect x="145" y="${k*14+6}" width="10" height="1.4" fill="#10151a" opacity=".7"/>`;
+r+='<ellipse cx="150" cy="226" rx="132" ry="46" fill="#5a656f" filter="url(#b$U)"/>';
+r+=`<ellipse cx="138" cy="118" rx="${c?70:40}" ry="${c?72:54}" fill="#6e7a85" filter="url(#b$U)"/>`;
+if(e)r+='<ellipse cx="96" cy="170" rx="54" ry="34" fill="#8e99a3" filter="url(#b$U)"/><ellipse cx="204" cy="170" rx="54" ry="34" fill="#8e99a3" filter="url(#b$U)"/><path d="M60 140 Q75 150 96 150 M240 140 Q225 150 204 150" stroke="#cfd6dc" stroke-width="1.5" fill="none" opacity=".7"/>';
+if(i)r+='<circle cx="82" cy="140" r="26" fill="#9aa5af" opacity=".7" filter="url(#B$U)"/><circle cx="100" cy="165" r="22" fill="#9aa5af" opacity=".75" filter="url(#B$U)"/><circle cx="70" cy="165" r="14" fill="#aab4bd" opacity=".7" filter="url(#B$U)"/>';
+if(c)r+=AN(138,118,44,235,30,"Kardiyomegali","end");
+if(e)r+=AN(96,170,32,150,210,"Plevral efüzyon","middle");
+if(i)r+=AN(85,150,34,150,24,"Alveoler infiltrat","start");
+return SV(r)}
+function xrA(){let r='<rect x="14" y="36" width="272" height="150" rx="40" fill="#3a444e" filter="url(#b$U)"/>';
+for(let k=0;k<12;k++)r+=`<rect x="${70+k*14}" y="40" width="11" height="9" rx="2" fill="#c8cfd5" opacity=".7"/>`;
+for(let k=0;k<4;k++)r+=`<path d="M${24+k*12} 46 Q${42+k*12} 100 ${28+k*12} 150" stroke="#b9c1c8" stroke-opacity=".35" stroke-width="3" fill="none"/>`;
+r+='<ellipse cx="262" cy="120" rx="22" ry="44" fill="#a8b0b8" opacity=".5" filter="url(#b$U)"/><path d="M44 70 Q70 60 96 84 Q80 120 50 110Z" fill="#6a7681" filter="url(#b$U)"/>';
+r+='<ellipse cx="118" cy="158" rx="26" ry="13" fill="#586470" filter="url(#b$U)"/><ellipse cx="122" cy="156" rx="10" ry="5" fill="#1b2128"/><ellipse cx="190" cy="160" rx="22" ry="11" fill="#586470" filter="url(#b$U)"/><ellipse cx="236" cy="152" rx="12" ry="10" fill="#7d8993" filter="url(#b$U)"/>';
+r+='<path d="M84 110 C120 150 168 120 214 140" stroke="#a9b3bc" stroke-width="24" stroke-linecap="round" fill="none" opacity=".92" filter="url(#b$U)"/><path d="M84 110 C130 88 190 108 226 112" stroke="#98a2ab" stroke-width="18" stroke-linecap="round" fill="none" opacity=".85" filter="url(#b$U)"/>';
+return SV(r+AN(150,128,36,150,212,"Uterus genişlemesi (tübüler yapı)","middle"))}
+function xrK(){let r='<ellipse cx="150" cy="110" rx="125" ry="105" fill="#2b343c" filter="url(#b$U)"/><ellipse cx="196" cy="120" rx="22" ry="26" fill="#6a7681" opacity=".6" filter="url(#b$U)"/>';
+r+='<path d="M104 0 L166 0 L176 62 Q172 112 140 108 Q104 110 98 60Z" fill="#cfd6dc" stroke="#e8edf0" stroke-width="2"/><path d="M118 0 L152 0 L156 60 Q140 96 124 62Z" fill="#7f8a94" opacity=".7"/>';
+r+='<path d="M96 128 Q140 118 184 130 L192 220 L108 220Z" fill="#cfd6dc" stroke="#e8edf0" stroke-width="2"/><path d="M122 150 L170 152 L172 220 L124 220Z" fill="#7f8a94" opacity=".6"/><ellipse cx="206" cy="88" rx="11" ry="19" fill="#d8dee3"/>';
+r+='<path d="M100 116 Q140 124 182 118" stroke="#10151a" stroke-width="3" fill="none" opacity=".6"/><path d="M104 112 Q140 120 180 114" stroke="#f3f6f8" stroke-width="3" fill="none"/>';
+r+='<path d="M176 60 l10 -6 l4 12z M98 118 l-9 6 l10 4z M184 130 l9 5 l-6 8z M214 74 l8 -6 l2 10z" fill="#eef2f4"/>';
+return SV(r+AN(186,128,24,292,205,"Osteofitler, subkondral skleroz","end"))}
+function mrB(l){let r='<ellipse cx="150" cy="112" rx="108" ry="94" fill="#20262c" stroke="#c9d0d6" stroke-width="7"/><ellipse cx="150" cy="112" rx="94" ry="80" fill="none" stroke="#050607" stroke-width="7"/><ellipse cx="150" cy="112" rx="86" ry="72" fill="#6c747c" filter="url(#b$U)"/>';
+for(let k=0;k<18;k++){const a=k*.35;r+=`<path d="M${150+82*Math.cos(a)} ${112+68*Math.sin(a)} L${150+42*Math.cos(a+.1)} ${112+34*Math.sin(a+.1)}" stroke="#3b4248" stroke-width="2" opacity=".55"/>`}
+r+='<path d="M150 42 V182" stroke="#2a3036" stroke-width="1.5"/><path d="M138 98 Q128 112 138 128 Q146 118 146 104Z M162 98 Q172 112 162 128 Q154 118 154 104Z" fill="#e6ebef" filter="url(#b$U)"/>';
+if(l)r+='<circle cx="196" cy="100" r="30" fill="#aeb6bd" opacity=".6" filter="url(#B$U)"/><ellipse cx="196" cy="100" rx="15" ry="13" fill="#f4f7f9" filter="url(#b$U)"/>'+AN(196,100,24,150,212,"T2 hiperintens lezyon, perilezyonel ödem","middle");
+return SV(r)}
+function usg(){const d='<clipPath id="c$U"><path d="M150 8 L18 206 A196 196 0 0 0 282 206Z"/></clipPath><radialGradient id="g$U" cx="50%" cy="10%" r="90%"><stop offset="0" stop-color="#6b7279"/><stop offset="1" stop-color="#14171a"/></radialGradient>';
+let r='<g clip-path="url(#c$U)"><rect width="300" height="220" fill="url(#g$U)"/><rect width="300" height="220" filter="url(#n$U)" opacity=".7" style="mix-blend-mode:overlay"/><rect x="86" y="132" width="60" height="70" fill="#9aa1a7" opacity=".18" filter="url(#B$U)"/>';
+r+='<ellipse cx="116" cy="108" rx="32" ry="24" fill="#020304"/><ellipse cx="116" cy="108" rx="32" ry="24" fill="none" stroke="#b0b6bb" stroke-width="2" filter="url(#b$U)"/><ellipse cx="186" cy="136" rx="28" ry="19" fill="#020304"/><ellipse cx="186" cy="136" rx="28" ry="19" fill="none" stroke="#b0b6bb" stroke-width="2" filter="url(#b$U)"/>';
+r+='<circle cx="110" cy="104" r="2" fill="#8a9096"/><circle cx="122" cy="113" r="2.5" fill="#8a9096"/><circle cx="118" cy="100" r="1.8" fill="#8a9096"/><circle cx="182" cy="134" r="2" fill="#8a9096"/><circle cx="192" cy="140" r="2.4" fill="#8a9096"/></g>';
+for(let k=0;k<6;k++)r+=`<line x1="288" y1="${30+k*30}" x2="296" y2="${30+k*30}" stroke="#9aa1a7"/>`;
+return SV(r+AN(116,108,30,150,214,"Sıvı dolu uterus, ekojenik debris","middle"),d)}
+function ekg(t){const u=++UID;let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const bt=[];let x=.2;while(x<3.1){bt.push(x);x+=t==="n"?.6:t==="t"?.31:.26+rnd()*.6}
+const af=t==="a",g=(x,c,w,a)=>a*Math.exp(-Math.pow((x-c)/w,2));let pts="";
+for(let i=0;i<=750;i++){const tm=i*.004;let y=0;for(const b of bt){const d=tm-b;if(d<-.05||d>.5)continue;y+=(af?0:g(d,0,.022,5))+g(d,.09,.008,-7)+g(d,.11,.009,52)+g(d,.13,.01,-12)+g(d,.27,.04,t==="t"?6:12)}
+if(af)y+=2.2*Math.sin(tm*190)+1.5*Math.sin(tm*97+1);pts+=`${(24+tm*91).toFixed(1)},${(118-y).toFixed(1)} `}
+const hr={n:"HR ≈ 100/dk, düzenli",t:"HR ≈ 190/dk, düzenli",a:"HR düzensiz"}[t],an={a:"R-R aralıkları düzensiz, P dalgası yok",t:"Sinüs taşikardisi, dar QRS"}[t];
+return `<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" role="img"><defs><pattern id="s${u}" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5 0H0V5" fill="none" stroke="#f0b8b8" stroke-width=".4"/></pattern><pattern id="l${u}" width="25" height="25" patternUnits="userSpaceOnUse"><rect width="25" height="25" fill="url(#s${u})"/><path d="M25 0H0V25" fill="none" stroke="#e08a8a" stroke-width=".8"/></pattern></defs><rect width="300" height="220" fill="#fff6f4"/><rect width="300" height="220" fill="url(#l${u})"/><path d="M2 118h3v-25h9v25h5" fill="none" stroke="#161616" stroke-width="1.3"/><polyline points="${pts}" fill="none" stroke="#161616" stroke-width="1.4" stroke-linejoin="round"/><text x="6" y="204" font-size="8" fill="#6b3a3a" font-family="sans-serif">Derivasyon II   25 mm/s   10 mm/mV</text><text x="6" y="214" font-size="8" fill="#6b3a3a" font-family="sans-serif">${hr}</text>${an?`<g class="ann"><rect x="30" y="12" width="240" height="20" rx="4" fill="#b3261e"/><text x="150" y="26" text-anchor="middle" fill="#fff" font-size="11" font-family="sans-serif">${an}</text></g>`:""}</svg>`}
+const LIB=[
+{id:"xr-n",m:"Röntgen",ti:"Toraks VD, normal",f:[],fn:()=>xrT("n"),no:"Kalp gölgesi normal sınırlarda, akciğer alanları temiz, plevral aralık normal. Karşılaştırma için referans görüntü."},
+{id:"xr-cardio",m:"Röntgen",ti:"Toraks VD, kardiyomegali",f:["Kardiyomegali"],fn:()=>xrT("c"),no:"Kalp gölgesi belirgin genişlemiş (VHS artmış). Kalp yetmezliği veya kardiyomiyopati düşündürür, ekokardiyografi önerilir."},
+{id:"xr-eff",m:"Röntgen",ti:"Toraks VD, plevral efüzyon",f:["Plevral efüzyon"],fn:()=>xrT("e"),no:"Akciğer loblarında geri çekilme, plevral fissür çizgileri ve alt alanlarda sıvı dansitesi. Torasentez ve sıvı analizi düşünülür."},
+{id:"xr-inf",m:"Röntgen",ti:"Toraks VD, alveoler infiltrat",f:["Pulmoner infiltrat"],fn:()=>xrT("i"),no:"Kaudal akciğer alanında yamalı alveoler dansite artışı. Pnömoni, ödem veya kanama ayırıcı tanıda yer alır."},
+{id:"xr-pyo",m:"Röntgen",ti:"Abdomen lateral, piyometra",f:["Uterus genişlemesi"],fn:xrA,no:"Kaudal abdomende tübüler, sıvı dansitesinde genişlemiş uterus boynuzları. Acil cerrahi değerlendirme gerekebilir."},
+{id:"xr-osteo",m:"Röntgen",ti:"Diz eklemi lateral, osteoartrit",f:["Eklem dejeneratif değişiklik"],fn:xrK,no:"Osteofit oluşumu, subkondral skleroz ve eklem efüzyonuna bağlı yumuşak doku genişlemesi."},
+{id:"mr-n",m:"MR",ti:"Beyin aksiyel T2, normal",f:[],fn:()=>mrB(0),no:"Simetrik hemisferler, normal ventrikül boyutu, orta hat yapıları yerinde."},
+{id:"mr-les",m:"MR",ti:"Beyin aksiyel T2, fokal lezyon",f:["Beyin lezyonu"],fn:()=>mrB(1),no:"Sağ hemisferde T2 hiperintens fokal lezyon ve çevresinde ödem. Neoplazi, enfarkt veya inflamatuvar süreç ayırıcı tanıdadır."},
+{id:"ecg-n",m:"EKG",ti:"Derivasyon II, normal sinüs ritmi",f:[],fn:()=>ekg("n"),no:"Düzenli R-R aralığı, her QRS öncesinde P dalgası, normal T dalgası."},
+{id:"ecg-a",m:"EKG",ti:"Derivasyon II, atriyal fibrilasyon",f:["EKG: aritmi"],fn:()=>ekg("a"),no:"Düzensiz R-R aralıkları, P dalgası yok ve fibrilasyon dalgalanmalı taban çizgisi. Büyük ırklarda dilate kardiyomiyopati ile sık görülür."},
+{id:"ecg-t",m:"EKG",ti:"Derivasyon II, sinüs taşikardisi",f:["Taşikardi"],fn:()=>ekg("t"),no:"Düzenli ve hızlı ritim, dar QRS kompleksleri. Ağrı, ateş, hipovolemi veya kalp yetmezliğinde görülebilir."},
+{id:"us-ut",m:"USG",ti:"Abdomen, sıvı dolu uterus",f:["Uterus genişlemesi"],fn:usg,no:"Anekoik sıvı ile dolu uterus kesitleri, ekojenik debris ve distal akustik güçlenme. Piyometra ile uyumludur."}];
+
+/* görüntü gösterimi */
+const VW=[];
+function imgHtml(f){if(f.sample){const x=LIB.find(l=>l.id===f.sample);if(x)return x.fn()}if(f.img)return `<img src="${f.img}" alt="">`;return `<span class="ph0">${esc(f.m)}</span>`}
+const thumb=f=>`<button class="th" type="button" data-k="${VW.push(f)-1}" aria-label="Görüntüle">${imgHtml(f)}</button>`;
+function openViewer(f){const o=$("#vw"),x=f.sample?LIB.find(l=>l.id===f.sample):null;o.classList.remove("sa");$("#vwt").textContent=f.n;
+$("#vwz").innerHTML=x?x.fn():f.img?`<img src="${f.img}" alt="">`:'<p style="color:#ccc;padding:30px;text-align:center">Bu dosya türü için önizleme yok.</p>';
+$("#vwn").textContent=x?x.no:"Yüklenen görüntü";VCUR=f;$("#vres").innerHTML="";$("#vai").disabled=false;$("#vannl").style.display=x&&x.f.length?"flex":"none";
+$("#vb").value=100;$("#vc").value=100;$("#vz").value=1;$("#vinv").checked=false;$("#vann").checked=false;vwApply();o.hidden=false}
+function vwApply(){const z=$("#vwz");z.style.filter=`brightness(${$("#vb").value}%) contrast(${$("#vc").value}%) invert(${$("#vinv").checked?1:0})`;z.style.width=($("#vz").value*100)+"%";$("#vw").classList.toggle("sa",$("#vann").checked)}
+["vb","vc","vz","vinv","vann"].forEach(i=>{$("#"+i).oninput=vwApply;$("#"+i).onchange=vwApply});
+$("#vwx").onclick=()=>$("#vw").hidden=true;$("#vw").onclick=e=>{if(e.target.id==="vw")e.target.hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#vw").hidden=true});
+document.addEventListener("click",e=>{const b=e.target.closest(".th");if(b&&VW[b.dataset.k])openViewer(VW[b.dataset.k])});
+const extra=v=>{const t=v.vit?[v.vit.temp&&"Ateş "+v.vit.temp+" °C",v.vit.pulse&&"Nabız "+v.vit.pulse+"/dk",v.vit.resp&&"Solunum "+v.vit.resp+"/dk",v.vit.crt&&"KDZ "+v.vit.crt+" sn",v.vit.mm&&"Mukoza "+v.vit.mm.toLowerCase()].filter(Boolean).join(", "):"";
+return (t?`<p><b>Vital bulgular:</b> ${esc(t)}</p>`:"")+(v.anam?`<p><b>Anamnez:</b> ${esc(v.anam)}</p>`:"")+(v.final?`<p><b>Nihai tanı:</b> ${esc(v.final)}</p>`:"")+(v.note?`<p><b>Klinik not:</b> ${esc(v.note)}</p>`:"")+(v.by?`<p class="tag">Hekim: ${esc(v.by)}</p>`:"")};
+let lf="Hepsi";
+function renderAtlas(){const b=$("#v-atlas");b.innerHTML='<p class="lead">Şematik örnek görüntüler: tanı kriterlerini göstermek için hazırlanmış illüstrasyonlardır, gerçek hasta görüntüsü değildir. Büyütmek için görüntüye dokunun.</p><div class="chips" id="lfc"></div><div class="atl" id="lg"></div>';
+["Hepsi",...Object.keys(MODS)].forEach(m=>chip($("#lfc"),m,lf===m,()=>{lf=m;renderAtlas();return true}));
+$("#lg").innerHTML=LIB.filter(x=>lf==="Hepsi"||x.m===lf).map(x=>{const dd=DB.filter(d=>(d.img||[]).some(i=>x.f.includes(i))).map(d=>d.n);
+return `<div class="card ac"><button class="th big" type="button" data-k="${VW.push({m:x.m,n:x.ti,sample:x.id})-1}">${x.fn()}</button><span class="pill ${x.f.length?"u":""}">${x.f.length?"Patolojik":"Normal"}</span> <span class="sub" style="display:inline">${esc(x.m)}</span><h3>${esc(x.ti)}</h3><p class="sub">${esc(x.no)}</p>${dd.length?`<p class="sub"><b>İlişkili tanılar:</b> ${esc(dd.join(", "))}</p>`:""}</div>`}).join("")}
+
+
+/* hasta profilindeki görüntü arşivi */
+let mf="Hepsi";
+function mediaOf(p){const out=[];
+p.visits.forEach(v=>{v.files.forEach(f=>out.push({...f,date:v.date,fd:v.img[f.m]||[]}));
+Object.entries(v.img).forEach(([m,a])=>{if(a.length&&!v.files.some(f=>f.m===m))out.push({m,n:m+" bulguları",date:v.date,fd:a,nofile:true})})});
+(p.media||[]).forEach((f,i)=>out.push({...f,fd:f.f||[],mi:i}));
+return out.sort((a,b)=>b.date.localeCompare(a.date))}
+function drawMedia(p){const all=mediaOf(p),cnt={};all.forEach(x=>cnt[x.m]=(cnt[x.m]||0)+1);
+const fc=$("#mfc");fc.innerHTML="";["Hepsi",...Object.keys(MODS)].forEach(m=>chip(fc,m+" ("+(m==="Hepsi"?all.length:cnt[m]||0)+")",mf===m,()=>{mf=m;drawMedia(p);return true}));
+const rows=all.filter(x=>mf==="Hepsi"||x.m===mf);
+$("#mgl").innerHTML=rows.length?rows.map(x=>`<div class="mc">${x.nofile?`<div class="th big nf"><span class="ph0">${esc(x.m)}</span></div>`:`<button class="th big" type="button" data-k="${VW.push({m:x.m,n:x.n,sample:x.sample,img:x.img})-1}">${imgHtml(x)}</button>`}<div><span class="pill">${esc(x.m)}</span> <small class="tag" style="display:inline">${fmtDate(x.date)}</small></div><b class="mt">${esc(x.n)}</b>${x.r?`<small class="tag">Bölge: ${esc(x.r)}</small>`:""}${x.fd&&x.fd.length?`<small class="tag">Bulgu: ${esc(x.fd.join(", "))}</small>`:""}${x.note?`<small class="tag">Not: ${esc(x.note)}</small>`:""}${x.nofile?"":`<button class="link" data-ai="${VW.length-1}" type="button">Yapay zekaya analiz ettir</button>`}${x.mi!=null?`<button class="link" data-mi="${x.mi}" type="button">Sil</button>`:""}</div>`).join(""):'<div class="empty" style="grid-column:1/-1">Bu yöntem için kayıt yok. Aşağıdan ekleyebilirsiniz.</div>';
+$("#mgl").querySelectorAll("[data-mi]").forEach(b=>b.onclick=()=>{if(confirm("Bu görüntü kaydı silinsin mi?")){p.media.splice(+b.dataset.mi,1);store();drawMedia(p)}})}
+/* görüntü ekleme formu, cihaz ve yapay zeka analizi */
+function shrink(f,cb){if(!f.type||!f.type.startsWith("image/"))return cb(null);const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);cb(cv.toDataURL("image/jpeg",.72))};im.onerror=()=>cb(null);im.src=rd.result};rd.onerror=()=>cb(null);rd.readAsDataURL(f)}
+function deviceScan(st,m){logEv("Cihaz bağlantısı denendi: "+m);st.innerHTML=`<div class="aibox"><span class="spin"></span> ${esc(m)} cihazı aranıyor…</div>`;
+setTimeout(()=>{st.innerHTML=`<div class="aibox err"><b>Bağlı cihaz bulunamadı.</b><br>${esc(m)} cihazının bilgisayara bağlı ve açık olduğundan emin olun. Sürücü ve DICOM bağlantı ayarlarını kontrol edip tekrar deneyin.</div>`},1600)}
+function addForm(root,fixed,done){const today=new Date().toISOString().slice(0,10);let stage=[];const sel=new Set();
+root.innerHTML=`${fixed?"":`<label>Hasta</label><select class="f-p" style="margin-bottom:12px">${P.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.species)}, ${esc(p.owner)})</option>`).join("")}</select>`}
+<div class="grid"><div><label>Yöntem</label><select class="f-m">${Object.keys(MODS).map(m=>`<option>${m}</option>`).join("")}</select></div><div class="f-rw"><label>Bölge</label><select class="f-r"></select></div><div><label>Çekim tarihi</label><input class="f-d" type="date" value="${today}"></div><div class="full"><label>Açıklama / not</label><textarea class="f-n" rows="2" placeholder="Çekim koşulları, pozisyon, klinik not"></textarea></div></div>
+<label style="margin-top:10px">Bulgular (isteğe bağlı)</label><div class="chips f-f"></div>
+<div class="drop f-drop">Dosyaları buraya sürükleyin veya <button type="button" class="link f-pick">dosya seçin</button><br><small>Görüntü (JPG, PNG), DICOM veya PDF</small></div><input type="file" class="f-file" multiple accept="image/*,.dcm,.pdf" hidden>
+<ul class="files f-list"></ul>
+<div class="row"><button class="btn p f-save" type="button">Hastaya kaydet</button><button class="btn s f-dev" type="button"></button></div><div class="f-st" aria-live="polite"></div>
+<details class="visit" style="margin-top:12px"><summary>Örnek kütüphaneden ekle</summary><div class="grid" style="margin-top:8px"><div class="full"><label>Örnek görüntü</label><select class="f-s"></select></div></div><div class="row"><button class="btn s f-add" type="button">Örneği ekle</button></div></details>`;
+const q=s=>root.querySelector(s),m0=()=>q(".f-m").value;
+const fill=()=>{const m=m0(),M=MODS[m],L=LIB.filter(x=>x.m===m);q(".f-rw").style.display=M.r?"block":"none";q(".f-r").innerHTML=(M.r||[]).map(r=>`<option>${r}</option>`).join("");
+q(".f-s").innerHTML=L.length?L.map(x=>`<option value="${x.id}">${esc(x.ti)}</option>`).join(""):'<option value="">Bu yöntem için örnek yok</option>';
+const fc=q(".f-f");fc.innerHTML="";sel.clear();M.f.forEach(k=>chip(fc,k,false,tog(sel,k)));q(".f-dev").textContent=m+" cihazından görüntü al";q(".f-st").innerHTML=""};
+q(".f-m").onchange=fill;fill();
+const draw=()=>{const ul=q(".f-list");ul.innerHTML="";stage.forEach((s,i)=>{const li=document.createElement("li");li.innerHTML=`<span class="fl"><span class="th">${s.img?`<img src="${s.img}" alt="">`:'<span class="ph0">Dosya</span>'}</span><span class="fn"></span></span>`;li.querySelector(".fn").textContent=s.n;const x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","Kaldır");x.onclick=()=>{stage.splice(i,1);draw()};li.append(x);ul.append(li)})};
+const take=files=>[...files].forEach(f=>{const rec={n:f.name};stage.push(rec);shrink(f,d=>{if(d)rec.img=d;draw()})});
+q(".f-pick").onclick=()=>{q(".f-file").click()};q(".f-file").onchange=e=>{take(e.target.files);e.target.value="";draw()};
+const dz=q(".f-drop");["dragenter","dragover"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add("on")}));["dragleave","drop"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove("on")}));dz.addEventListener("drop",e=>{take(e.dataTransfer.files);draw()});
+const target=()=>P.find(p=>p.id===(fixed?fixed.id:(q(".f-p")||{}).value));
+q(".f-save").onclick=()=>{const p=target();if(!p)return toast("Önce bir hasta seçin.");if(!stage.length)return toast("Önce bir dosya seçin veya sürükleyin.");
+const m=m0(),r=MODS[m].r?q(".f-r").value:"",d=q(".f-d").value||today,nt=q(".f-n").value.trim(),n=stage.length;p.media=p.media||[];
+stage.forEach(s=>p.media.push({date:d,m,n:s.n,r,note:nt,f:[...sel],img:s.img}));
+store();logEv("Görüntü eklendi: "+p.name+", "+m+" ("+n+" dosya)");stage=[];draw();q(".f-n").value="";fill();toast(n+" dosya "+p.name+" kaydına eklendi.");if(done)done(p)};
+q(".f-dev").onclick=()=>deviceScan(q(".f-st"),m0());
+q(".f-add").onclick=()=>{const p=target(),x=LIB.find(l=>l.id===q(".f-s").value);if(!p)return toast("Önce bir hasta seçin.");if(!x)return toast("Örnek seçin.");p.media=p.media||[];
+p.media.push({date:q(".f-d").value||today,m:x.m,n:x.ti,r:MODS[x.m].r?q(".f-r").value:"",note:q(".f-n").value.trim(),sample:x.id,f:x.f});store();logEv("Örnek görüntü eklendi: "+p.name);toast("Örnek görüntü eklendi.");if(done)done(p)}}
+function initMedia(p){mf="Hepsi";p.media=p.media||[];drawMedia(p);addForm($("#amf"),p,()=>drawMedia(p))}
+let VCUR=null;
+$("#vai").onclick=()=>{const f=VCUR;if(!f)return;const R=$("#vres"),b=$("#vai"),x=f.sample?LIB.find(l=>l.id===f.sample):null;
+b.disabled=true;R.innerHTML='<div class="aibox"><span class="spin"></span> Analiz isteği gönderiliyor…</div>';
+setTimeout(()=>{b.disabled=false;
+if(!x){R.innerHTML='<div class="aibox err"><b>Yapay zeka bağlantısı şu anda yok.</b><br>Bu görüntü analiz edilemedi. Manuel eklenen görüntüler yalnızca bağlantı kurulduğunda analiz edilebilir.</div>';return}
+const dd=DB.filter(d=>(d.img||[]).some(i=>x.f.includes(i))),te=[...new Set(dd.flatMap(d=>d.tests))].slice(0,4);
+R.innerHTML=`<div class="aibox"><b>Canlı yapay zeka bağlantısı yok.</b> Bu görüntü sistem örneği olduğu için hazır yorum gösteriliyor.<p>${esc(x.no)}</p>${x.f.length?`<p><b>Saptanan bulgu:</b> ${esc(x.f.join(", "))}</p><p><b>Olası tanılar:</b> ${esc(dd.map(d=>d.n).join(", "))}</p><p><b>Önerilen tetkikler:</b> ${esc(te.join(", "))}</p>`:"<p><b>Sonuç:</b> Patolojik bulgu saptanmadı.</p>"}<p class="note">Bu yorum örnek görüntü için önceden hazırlanmıştır, gerçek bir yapay zeka modelinin çıktısı değildir. Nihai değerlendirme hekime aittir.</p></div>`},1400)};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ai]");if(b&&VW[b.dataset.ai]){openViewer(VW[b.dataset.ai]);$("#vai").click()}});
+
+/* kullanıcılar, hesap ve giriş */
+const hs=(str,seed=7)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(16)};
+const pwh=(u,p)=>hs("vk|"+u+"|"+p);
+let U=[],ME=null,LOG=[];
+const saveU=()=>{try{localStorage.setItem("vk.users",JSON.stringify(U));localStorage.setItem("vk.log",JSON.stringify(LOG))}catch(e){}};
+function loadU(){try{U=JSON.parse(localStorage.getItem("vk.users")||"[]");LOG=JSON.parse(localStorage.getItem("vk.log")||"[]")}catch(e){}
+if(!U.length){U=[{u:"admin",name:"Yönetici",role:"Yönetici",h:"180eaa2b46f25e",created:"2026-12-11",last:"",active:true}];saveU()}}
+function logEv(x){LOG.unshift({t:new Date().toISOString(),u:ME?ME.u:"-",x});LOG=LOG.slice(0,80);saveU()}
+const ROLES={"Yönetici":["users","consult","del"],"Veteriner Hekim":["consult","del"],"Asistan":[]};
+const can=a=>!!ME&&ROLES[ME.role].includes(a);
+const ldt=x=>new Date(x).toLocaleString("tr-TR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+function renderAcc(){const b=$("#v-acc");
+b.innerHTML=`<div class="card"><h2>Hesabım</h2><p class="lead">${esc(ME.name)}, ${esc(ME.role)} (${esc(ME.u)})</p><div class="grid"><div class="full"><label for="pw0">Mevcut şifre</label><input id="pw0" type="password" autocomplete="current-password"></div><div><label for="pw1">Yeni şifre</label><input id="pw1" type="password" autocomplete="new-password"></div><div><label for="pw2">Yeni şifre (tekrar)</label><input id="pw2" type="password" autocomplete="new-password"></div></div><div class="row"><button class="btn s" id="pwb" type="button">Şifreyi değiştir</button></div></div>`+
+(can("users")?`<div class="card"><h2>Yedekleme</h2><p class="lead">Tüm hasta kayıtları, görüntüler ve kullanıcılar tek bir dosyaya aktarılır. Tarayıcı verisi silinirse veya başka cihaza geçerseniz bu dosyadan geri yükleyebilirsiniz.</p><p class="sub" id="bkn"></p><div class="row"><button class="btn p" id="bke" type="button">Yedeği indir</button><button class="btn s" id="bki" type="button">Yedekten geri yükle</button></div><input type="file" id="bkf" accept=".json,application/json" hidden></div><div class="card"><h2>Yeni kullanıcı ekle</h2><p class="lead">Yeni personel için hesap oluşturun ve rol atayın.</p><div class="grid"><div><label for="nu-name">Ad soyad</label><input id="nu-name"></div><div><label for="nu-u">Kullanıcı adı</label><input id="nu-u" autocapitalize="none"></div><div><label for="nu-p">Şifre (en az 6 karakter)</label><input id="nu-p" type="password" autocomplete="new-password"></div><div><label for="nu-r">Rol</label><select id="nu-r">${Object.keys(ROLES).map(r=>`<option${r==="Veteriner Hekim"?" selected":""}>${r}</option>`).join("")}</select></div></div><p class="note">Yönetici: tüm yetkiler. Veteriner Hekim: konsültasyon ve kayıt silme. Asistan: hasta kaydı ve görüntüleme, konsültasyon başlatamaz.</p><div class="row"><button class="btn p" id="nub" type="button">Kullanıcıyı ekle</button></div></div>
+<div class="card"><h2>Kullanıcılar</h2><div id="ul"></div></div><div class="card"><h2>Etkinlik günlüğü</h2><div id="lgl"></div></div>`:"")+`<div class="card"><h2>Uygulamayı telefona veya bilgisayara yükle</h2><p class="lead" id="instp"></p><div class="row"><button class="btn p" id="instb" type="button" hidden>Uygulamayı yükle</button></div></div>`;
+$("#pwb").onclick=()=>{const a=$("#pw0").value,n=$("#pw1").value;
+if(pwh(ME.u,a)!==ME.h)return toast("Mevcut şifre hatalı.");if(n.length<6)return toast("Yeni şifre en az 6 karakter olmalı.");if(n!==$("#pw2").value)return toast("Yeni şifreler eşleşmiyor.");
+ME.h=pwh(ME.u,n);logEv("Şifre değiştirildi");["pw0","pw1","pw2"].forEach(i=>$("#"+i).value="");toast("Şifre güncellendi.")};
+bindInst();if(can("users")){bindBackup();drawUsers();
+$("#nub").onclick=()=>{const name=$("#nu-name").value.trim(),u=$("#nu-u").value.trim().toLowerCase(),p=$("#nu-p").value,role=$("#nu-r").value;
+if(!name)return toast("Ad soyad girin.");if(!/^[a-z0-9._-]{3,20}$/.test(u))return toast("Kullanıcı adı 3-20 karakter olmalı (harf, rakam, . _ -).");
+if(U.some(x=>x.u===u))return toast("Bu kullanıcı adı zaten kayıtlı.");if(p.length<6)return toast("Şifre en az 6 karakter olmalı.");
+U.push({u,name,role,h:pwh(u,p),created:new Date().toISOString().slice(0,10),last:"",active:true});logEv("Kullanıcı eklendi: "+u+" ("+role+")");
+["nu-name","nu-u","nu-p"].forEach(i=>$("#"+i).value="");drawUsers();toast("Kullanıcı eklendi.")}}}
+function drawUsers(){$("#ul").innerHTML=U.map(x=>`<div class="li" style="cursor:default"><div><b>${esc(x.name)}</b><span class="sub">@${esc(x.u)}, ${esc(x.role)}${x.last?", son giriş "+ldt(x.last):", henüz giriş yapmadı"}</span></div><div class="uact"><span class="pill ${x.active?"":"u"}">${x.active?"Aktif":"Pasif"}</span><button class="link" data-a="rs" data-u="${esc(x.u)}" type="button">Şifre sıfırla</button>${x.u!=="admin"&&x.u!==ME.u?`<button class="link" data-a="tg" data-u="${esc(x.u)}" type="button">${x.active?"Pasifleştir":"Aktifleştir"}</button><button class="link" data-a="dl" data-u="${esc(x.u)}" type="button">Sil</button>`:""}</div></div>`).join("");
+$("#lgl").innerHTML=LOG.slice(0,15).map(l=>`<div class="lgr"><span class="sub" style="display:inline">${ldt(l.t)}</span> <b>${esc(l.u)}</b> ${esc(l.x)}</div>`).join("")||'<div class="empty">Kayıt yok</div>';
+$("#ul").querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const x=U.find(y=>y.u===b.dataset.u);if(!x)return;
+if(b.dataset.a==="rs"){const p=prompt(x.name+" için yeni şifre (en az 6 karakter):");if(p==null)return;if(p.length<6)return toast("Şifre en az 6 karakter olmalı.");x.h=pwh(x.u,p);logEv("Şifre sıfırlandı: "+x.u);toast("Şifre sıfırlandı.")}
+else if(b.dataset.a==="tg"){x.active=!x.active;logEv((x.active?"Hesap aktifleştirildi: ":"Hesap pasifleştirildi: ")+x.u)}
+else if(confirm(x.name+" hesabı silinsin mi?")){U=U.filter(y=>y!==x);logEv("Kullanıcı silindi: "+x.u)}else return;
+saveU();drawUsers()})}
+const sess=()=>{try{return sessionStorage.getItem("vk.auth")}catch(e){return window.__a||null}};
+function clock(){const f=()=>$("#clock").textContent=ldt(new Date());f();if(!window.__c)window.__c=setInterval(f,30000)}
+function enter(x,quiet){ME=x;x.last=new Date().toISOString();if(!quiet)logEv("Giriş yapıldı");saveU();$("#un").textContent=x.name;$("#ur").textContent=x.role+" ("+x.u+")";
+document.querySelectorAll("[data-av]").forEach(e=>e.textContent=x.name[0].toUpperCase());$("#login").hidden=true;$("#app").hidden=false;clock();GO.dash()}
+function logout(){logEv("Çıkış yapıldı");try{sessionStorage.removeItem("vk.auth")}catch(e){}window.__a=null;ME=null;$("#app").hidden=true;$("#login").hidden=false;$("#lf").reset();$("#lerr").textContent="";$("#lu").focus()}
+$("#lo").onclick=logout;$("#lo2").onclick=logout;
+$("#lt").onclick=()=>{const i=$("#lp"),h=i.type==="password";i.type=h?"text":"password";$("#lt").textContent=h?"Gizle":"Göster"};
+$("#lf").onsubmit=e=>{e.preventDefault();const u=$("#lu").value.trim().toLowerCase(),p=$("#lp").value,x=U.find(y=>y.u===u);
+if(x&&x.active&&x.h===pwh(u,p)){$("#lerr").textContent="";$("#lb").disabled=true;$("#lb").textContent="Giriş yapılıyor…";
+setTimeout(()=>{try{sessionStorage.setItem("vk.auth",u)}catch(z){}window.__a=u;$("#lb").disabled=false;$("#lb").textContent="Sisteme giriş yap";$("#lf").reset();enter(x)},700)}
+else{$("#lerr").textContent=x&&x.h===pwh(u,p)&&!x.active?"Bu hesap pasif durumda. Yöneticiye başvurun.":"Kullanıcı adı veya şifre hatalı.";logEv("Başarısız giriş denemesi: "+u);$("#lp").value="";$("#lp").focus()}};
+function boot(){loadU();const s=sess(),x=s&&U.find(y=>y.u===s&&y.active);if(x)enter(x,true)}
+
+/* yedekleme, uygulama yükleme (PWA) */
+function bkAlert(){if(!can("users"))return "";let t="";try{t=localStorage.getItem("vk.bk")||""}catch(e){}
+return !t||(Date.now()-new Date(t))>7*864e5?'<div class="alert" style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span>Veriler bu tarayıcıda saklanıyor. '+(t?"Son yedek 7 günden eski.":"Henüz yedek alınmadı.")+'</span><button class="btn s" id="bka" type="button">Yedek al</button></div>':""}
+function bindBackup(){const upd=()=>{let t="";try{t=localStorage.getItem("vk.bk")||""}catch(e){}$("#bkn").textContent=t?"Son yedek: "+ldt(t):"Henüz yedek alınmadı."};upd();
+$("#bke").onclick=()=>{const data={app:"vetkonsult",version:1,exported:new Date().toISOString(),patients:P,users:U,log:LOG};
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.download="vetkonsult-yedek-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+try{localStorage.setItem("vk.bk",new Date().toISOString())}catch(e){}logEv("Yedek alındı");upd();toast("Yedek dosyası indirildi.")};
+$("#bki").onclick=()=>$("#bkf").click();
+$("#bkf").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const rd=new FileReader();
+rd.onload=()=>{let j;try{j=JSON.parse(rd.result)}catch(x){return toast("Dosya okunamadı, geçerli bir yedek değil.")}
+if(!j||j.app!=="vetkonsult"||!Array.isArray(j.patients)||!Array.isArray(j.users)||!j.patients.every(p=>p&&p.id&&p.name&&Array.isArray(p.visits)))return toast("Bu dosya Vet Konsültasyon yedeği değil.");
+if(!j.users.some(x=>x.role==="Yönetici"&&x.active))return toast("Yedekte etkin bir yönetici hesabı yok.");
+if(!confirm("Mevcut "+P.length+" hasta ve "+U.length+" kullanıcı silinip yedekteki "+j.patients.length+" hasta ve "+j.users.length+" kullanıcı yüklensin mi?"))return;
+P=j.patients;U=j.users;LOG=Array.isArray(j.log)?j.log:[];store();saveU();
+const me=U.find(x=>x.u===ME.u&&x.active);if(!me){toast("Yedek yüklendi. Hesabınız yedekte olmadığı için çıkış yapılıyor.");setTimeout(logout,1200);return}
+ME=me;logEv("Yedek geri yüklendi");toast("Yedek geri yüklendi.");renderAcc()};rd.readAsText(f)}}
+function bindInst(){const t=$("#instp"),b=$("#instb");if(!t)return;
+const http=/^https?:$/.test(location.protocol),sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
+t.textContent=!http?"Şu an dosya olarak çalışıyorsunuz. Telefona yüklenebilir uygulama (PWA) için paketteki dosyaların bir web adresine (HTTPS) yüklenmesi gerekir. Adımlar paketteki OKU.txt dosyasında anlatılıyor.":sa?"Uygulama yüklü olarak çalışıyor.":"iPhone ve iPad: Safari'de Paylaş düğmesine, sonra Ana Ekrana Ekle'ye dokunun. Android: Chrome menüsünden Uygulamayı yükle'yi seçin. Bilgisayar: Chrome veya Edge adres çubuğundaki yükle simgesini kullanın.";
+if(window.__ip){b.hidden=false;b.onclick=()=>{window.__ip.prompt();window.__ip=null;b.hidden=true}}}
+if(/^https?:$/.test(location.protocol)){if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.__ip=e})}
+init();boot();
+</script>
+</body>
+</html>

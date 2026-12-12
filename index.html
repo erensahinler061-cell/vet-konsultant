@@ -199,11 +199,12 @@ summary{cursor:pointer}
 .sync{font-size:12px;color:var(--mute);white-space:nowrap}.sync.err{color:#d6336c;font-weight:600}.sync.ok::before{content:"✓ "}@media (max-width:600px){.sync{display:none}}
 .tbl{border-collapse:collapse;font-size:13px;width:100%}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}.tbl th{color:var(--mute);font-weight:600}
 .bnr{position:fixed;left:12px;right:12px;bottom:76px;z-index:60;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 24px rgba(0,0,0,.28);font-size:14px}.bnr[hidden]{display:none}.bnr .btn{white-space:nowrap}.tb .tbl{width:auto;min-width:0}.tb .tbr{flex-shrink:0}@media (max-width:520px){#clock{display:none}.tb .tbl .sub{display:none}.tb{padding-left:12px;padding-right:12px}.tb .tbr{gap:6px}}@media (min-width:900px){.bnr{left:auto;right:20px;bottom:20px;max-width:440px}}
+.aic .pill{margin-left:6px}.aic .dd{border-top:1px solid var(--line);padding:8px 0}.aic .dd:first-of-type{border-top:0}.aic ul{margin:4px 0 4px 18px;padding:0}.aic .fb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.aic .fb .btn.on{background:var(--c1,#0e7c86);color:#fff}.aic .tagx{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
 </style>
 </head>
 <body>
 <div id="login"><div class="lg">
- <div class="lgl"><div class="logo big"><svg viewBox="0 0 24 24"><path d="M2 12h4l2-5 3 10 3-8 2 3h6"/></svg></div><h1>Vet Konsültasyon</h1><p class="sub">Yapay Zeka Konsültasyon Sistemi</p><p class="sub" style="font-size:11px;opacity:.6;margin-top:4px">Sürüm: pilot-v13</p></div>
+ <div class="lgl"><div class="logo big"><svg viewBox="0 0 24 24"><path d="M2 12h4l2-5 3 10 3-8 2 3h6"/></svg></div><h1>Vet Konsültasyon</h1><p class="sub">Yapay Zeka Konsültasyon Sistemi</p><p class="sub" style="font-size:11px;opacity:.6;margin-top:4px">Sürüm: pilot-v14</p></div>
  <form id="lf" autocomplete="off">
   <label for="lu">E-posta</label><input id="lu" type="email" autocomplete="username" required>
   <label for="lp" style="margin-top:12px">Şifre</label>
@@ -417,7 +418,7 @@ const lb=Object.entries(v.labs).map(([k,x])=>`${LAB[k].n} ${x}`);
 return `<details class="visit"><summary><b>${fmtDate(v.date)}</b> ${v.dx[0]?"– "+esc(v.dx[0].n)+" %"+v.dx[0].p:""}${v.urgent?' <span class="pill u">Acil</span>':""}</summary>
 <p><b>Bulgular:</b> ${esc(v.sym.join(", ")||"Yok")}</p>${lb.length?`<p><b>Tahlil:</b> ${esc(lb.join(", "))}</p>`:""}${im.map(x=>`<p>${x}</p>`).join("")}
 ${v.files.length?`<div class="ths">${v.files.map(f=>`<div class="thc">${thumb(f)}<small>${esc(f.m)}</small></div>`).join("")}</div>`:""}
-${extra(v)}<p><b>Tanı sıralaması:</b></p><ul>${v.dx.map((x,i)=>`<li>${esc(x.n)} (%${x.p})${i?"":", ön tanı"}</li>`).join("")}</ul></details>`}
+${extra(v)}${v.ai?`<div class="aic">${aiView(v.ai)}</div>`:""}<p><b>Tanı sıralaması:</b></p><ul>${v.dx.map((x,i)=>`<li>${esc(x.n)} (%${x.p})${i?"":", ön tanı"}</li>`).join("")}</ul></details>`}
 
 /* konsültasyon */
 const STEPS=["Bulgular","Laboratuvar","Görüntüleme","Sonuç"];
@@ -471,11 +472,11 @@ if(urgent)h+=`<div class="alert"><b>Acil değerlendirme önerilir.</b> Bulgular 
 if(!r.length)h+=`<p class="lead">Bu veri setiyle güvenilir bir eşleşme bulunamadı. Daha fazla bulgu veya tetkik ekleyin.</p>`;
 if(r.length>1)h+=probChart(r);r.forEach((x,i)=>{h+=`<div class="dx ${i?"":"top"}"><div class="dxh"><b class="n"></b><span class="pct">%${x.p}</span></div><div class="tag">${i?"Ayırıcı tanı":"Ön tanı"}</div><div class="meter"><i style="width:${x.p}%"></i></div>${srcBar(x)}
 <details ${i?"":"open"}><summary>Gerekçe ve önerilen tetkikler</summary><ul>${x.why.map(()=>'<li class="w"></li>').join("")}</ul><p class="tag" style="margin:10px 0 2px">Önerilen ileri tetkikler</p><ul>${x.d.tests.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details></div>`});
-h+=`<h3>Nihai tanı ve klinik not</h3><label for="fd">Nihai tanı</label><select id="fd"><option value="">Seçilmedi</option>${r.map(x=>`<option>${esc(x.d.n)}</option>`).join("")}<option>Diğer</option></select><label for="cn" style="margin-top:10px">Klinik not</label><textarea id="cn" rows="3" placeholder="Tedavi planı, sahibine verilen bilgi"></textarea><label for="kt" style="margin-top:10px">Kontrol tarihi (isteğe bağlı)</label><input id="kt" type="date"><div class="row"><button class="btn p" id="cns" type="button">Notu kaydet</button><button class="btn s" id="pro" type="button">Sahip için özet yazdır</button><button class="btn s" id="prn" type="button">Raporu yazdır</button></div><p class="note">Bu bir ödev prototipidir. Sonuçlar basitleştirilmiş kurallarla üretilen örnek verilerdir; gerçek bir yapay zeka modeli veya klinik doğrulama içermez. Nihai tanı hekime aittir.</p>`;
+h+=`<div class="card aic" id="aic"></div><h3>Nihai tanı ve klinik not</h3><label for="fd">Nihai tanı</label><select id="fd"><option value="">Seçilmedi</option>${r.map(x=>`<option>${esc(x.d.n)}</option>`).join("")}<option>Diğer</option></select><label for="cn" style="margin-top:10px">Klinik not</label><textarea id="cn" rows="3" placeholder="Tedavi planı, sahibine verilen bilgi"></textarea><label for="kt" style="margin-top:10px">Kontrol tarihi (isteğe bağlı)</label><input id="kt" type="date"><div class="row"><button class="btn p" id="cns" type="button">Notu kaydet</button><button class="btn s" id="pro" type="button">Sahip için özet yazdır</button><button class="btn s" id="prn" type="button">Raporu yazdır</button></div><p class="note">Bu bir pilot denemesidir. Yukarıdaki sıralama basit kurallarla üretilir; yapay zeka ikinci görüşü ayrı bir karttadır. İkisi de klinik olarak doğrulanmamıştır, kesin tanı ve tedavi kararı hekime aittir.</p>`;
 $("#cs3").innerHTML=h;
 $("#rsum").textContent=`${cur.name}: ${info(cur)}. Bulgular: ${s.sym.join(", ").toLowerCase()}.${abn.length?" Anormal tahlil: "+abn.join(", ")+".":""}${fnd.length?" Görüntüleme: "+fnd.join("; ")+".":""}${prev&&prev.dx[0]?" Önceki konsültasyonda ön tanı: "+prev.dx[0].n+" ("+fmtDate(prev.date)+").":""}`;
 document.querySelectorAll("#cs3 .dx").forEach((c,i)=>{c.querySelector(".n").textContent=r[i].d.n;c.querySelectorAll(".w").forEach((l,j)=>l.textContent=r[i].why[j])});
-$("#prn").onclick=()=>window.print();$("#pro").onclick=()=>{visit.note=$("#cn").value.trim();visit.next=$("#kt").value;store();ownerPrint(cur,visit,r)};$("#cns").onclick=()=>{visit.final=$("#fd").value;visit.note=$("#cn").value.trim();visit.next=$("#kt").value;store();toast("Not kaydedildi.")}}
+aiInit(visit,cur,r);$("#prn").onclick=()=>window.print();$("#pro").onclick=()=>{visit.note=$("#cn").value.trim();visit.next=$("#kt").value;store();ownerPrint(cur,visit,r)};$("#cns").onclick=()=>{visit.final=$("#fd").value;visit.note=$("#cn").value.trim();visit.next=$("#kt").value;store();toast("Not kaydedildi.")}}
 
 
 /* panel, geçmiş, arşiv */
@@ -708,7 +709,7 @@ const nt=V.filter(x=>x.v.date===today).length,ur=P.filter(p=>p.visits.length&&p.
 const ni=V.reduce((a,x)=>a+Object.values(x.v.img).flat().length+x.v.files.length,0)+P.reduce((a,p)=>a+(p.media||[]).length,0);
 const dx={},sp={};V.forEach(x=>{if(x.v.dx[0])dx[x.v.dx[0].n]=(dx[x.v.dx[0].n]||0)+1});P.forEach(p=>sp[p.species]=(sp[p.species]||0)+1);
 const up=V.filter(x=>x.v.next&&x.v.next>=today).sort((a,b)=>a.v.next.localeCompare(b.v.next)).slice(0,5),wr=weekRows(V,10);
-$("#v-dash").innerHTML=`<div class="hero"><svg class="hv" viewBox="0 0 300 60" aria-hidden="true"><path d="M0 34h80l10-22 14 46 14-34 10 10h172"/></svg><div><h2>Hoş geldiniz, ${esc(ME.name)}</h2><p>${new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</p></div><div class="hs">Yapay zeka modülü: <b>Demo (kural tabanlı)</b></div></div>
+$("#v-dash").innerHTML=`<div class="hero"><svg class="hv" viewBox="0 0 300 60" aria-hidden="true"><path d="M0 34h80l10-22 14 46 14-34 10 10h172"/></svg><div><h2>Hoş geldiniz, ${esc(ME.name)}</h2><p>${new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</p></div><div class="hs">Yapay zeka: <b>Pilot (Gemini ikinci görüş)</b></div></div>
 ${bkAlert()}${guideHtml()}<div class="stats5">${KP(P.length,"Kayıtlı hasta","list")}${KP(V.length,"Toplam konsültasyon","hist")}${KP(nt,"Bugünkü konsültasyon","cal")}${KP(ur.length,"Acil takip","alert")}${KP(ni,"Görüntüleme kaydı","arch")}</div>
 <div class="cols"><div><div class="card" id="dq"></div>
 <div class="card"><h3 class="h0">Haftalık konsültasyon</h3>${wr.length?colChart(wr):'<div class="empty">Henüz kayıt yok</div>'}</div>
@@ -952,8 +953,31 @@ $("#ost").innerHTML=s.data.length?'<div style="overflow-x:auto"><table class="tb
 if(c.error){$("#ocm").innerHTML='<div class="empty"></div>';$("#ocm .empty").textContent="Alınamadı: "+c.error.message}
 else $("#ocm").innerHTML=c.data.length?c.data.map(r=>`<div class="lgr"><b>${esc(r.klinik)}</b> ${r.puan>0?"👍":"👎"} <span class="sub" style="display:inline">${esc(String(r.tarih).slice(0,10))}</span><br>${esc(r.yorum)}</div>`).join(""):'<div class="empty">Henüz yorum yok.</div>'}
 
+/* yapay zeka ikinci görüş */
+const LVL={yuksek:"Yüksek",orta:"Orta",dusuk:"Düşük"};
+function aiView(a,nh){const L=x=>(x||[]).map(t=>`<li>${esc(t)}</li>`).join("");
+return `<p class="tagx">${nh?(a.model?"Model: "+esc(a.model):"Yapay zeka"):"Yapay zeka ikinci görüş"+(a.model?" · "+esc(a.model):"")}</p><p>${esc(a.ozet||"")}</p>${a.acil?`<div class="alert"><b>Acil olabilir.</b> ${esc(a.acil_neden||"")}</div>`:""}
+${(a.ayirici||[]).map(d=>`<div class="dd"><b>${esc(d.tani)}</b><span class="pill">${esc(LVL[d.olasilik]||d.olasilik)}</span><br><span>${esc(d.gerekce||"")}</span>${(d.testler||[]).length?`<ul>${L(d.testler)}</ul>`:""}</div>`).join("")}
+${(a.atlanmamasi_gerekenler||[]).length?`<p class="tagx" style="margin-top:10px">Atlanmaması gerekenler</p><ul>${L(a.atlanmamasi_gerekenler)}</ul>`:""}${(a.eksik_veri||[]).length?`<p class="tagx" style="margin-top:10px">Eksik veri</p><ul>${L(a.eksik_veri)}</ul>`:""}`}
+function aiPayload(v,p,r){const prevs=p.visits.filter(x=>x!==v).slice(-5).map(x=>({tarih:x.date,on_tani:x.dx&&x.dx[0]?x.dx[0].n:"",nihai_tani:x.final||"",bulgular:(x.sym||[]).slice(0,12)}));
+return{hasta:{tur:p.species,irk:p.breed||"",yas:+p.age||null,cinsiyet:p.sex,kisir:!!p.neut,kilo:p.weight?+p.weight:null},bulgular:v.sym,vital:v.vit||{},
+tahlil:Object.entries(v.labs||{}).filter(([k])=>LAB[k]).map(([k,x])=>({ad:LAB[k].n,deger:x,ref_alt:LAB[k].lo==null?null:LAB[k].lo,ref_ust:LAB[k].hi==null?null:LAB[k].hi})),
+goruntuleme:Object.fromEntries(Object.entries(v.img||{}).filter(([,a])=>a.length)),dosya_sayisi:(v.files||[]).length,anamnez:v.anam||"",onceki:prevs,kural:r.slice(0,3).map(x=>({tani:x.d.n,yuzde:x.p}))}}
+async function aiErr(error){try{if(error&&error.context&&error.context.json){const j=await error.context.json();if(j&&j.error)return j.error}}catch(e){}return(error&&error.message)||"Bilinmeyen hata"}
+function aiInit(v,p,r){const box=$("#aic");if(!box)return;const can=ME.role==="Veteriner Hekim"||ME.role==="Yönetici"||ME.role==="admin"||ME.role==="vet";
+const head='<h3 class="h0">Yapay zeka ikinci görüş</h3>';
+const idle=()=>{box.innerHTML=head+'<p class="lead">Bulgularınız, tahlilleriniz ve önceki kayıtlarla bir yapay zeka modelinden ikinci görüş alın. Hasta sahibinin adı ve iletişim bilgisi gönderilmez. Görüntüler gönderilmez, yalnızca yazdığınız bulgular gönderilir.</p><div class="row"><button class="btn p" id="aib" type="button">İkinci görüş al</button></div><p class="sub" id="aim"></p>';$("#aib").onclick=run};
+const show=a=>{box.innerHTML=head+aiView(a,1)+'<p class="sub">Bu içerik yapay zeka tarafından üretilmiş ön değerlendirmedir ve hata içerebilir. Kesin tanı ve tedavi hekime aittir.</p><div class="fb"><span class="sub" style="margin:0">Bu görüş işinize yaradı mı?</span><button class="btn s" id="aiu" type="button" aria-label="Yararlı">👍</button><button class="btn s" id="aid" type="button" aria-label="Yararsız">👎</button></div><div id="aif" hidden><label for="aic2">Yorum (isteğe bağlı)</label><textarea id="aic2" rows="2" maxlength="500"></textarea><div class="row"><button class="btn p" id="ais" type="button">Gönder</button></div></div>';
+let rt=0;const pick=x=>{rt=x;$("#aiu").classList.toggle("on",x>0);$("#aid").classList.toggle("on",x<0);$("#aif").hidden=false};$("#aiu").onclick=()=>pick(1);$("#aid").onclick=()=>pick(-1);
+$("#ais").onclick=async()=>{if(!rt)return;const b=$("#ais");b.disabled=true;try{await syncNow();const {error}=await sb.from("ai_feedback").upsert({visit_id:v.id,rating:rt,comment:$("#aic2").value.trim()},{onConflict:"visit_id,created_by"});if(error)throw error;toast("Teşekkürler, geri bildiriminiz kaydedildi.");$("#aif").hidden=true}catch(e){toast("Geri bildirim kaydedilemedi: "+(e.message||e))}b.disabled=false}};
+async function run(){const b=$("#aib");b.disabled=true;$("#aim").textContent="Yapay zeka değerlendiriyor, 10-30 saniye sürebilir…";
+try{const {data,error}=await sb.functions.invoke("ai-konsult",{body:aiPayload(v,p,r)});if(error)throw new Error(await aiErr(error));if(data&&data.error)throw new Error(data.error);if(!data||!data.result)throw new Error("Boş yanıt geldi.");
+v.ai={...data.result,model:data.model||"",at:new Date().toISOString()};store();show(v.ai)}catch(e){b.disabled=false;$("#aim").textContent="Alınamadı: "+(e.message||e)}}
+if(!can){box.innerHTML=head+'<p class="lead">Bu özellik yalnızca hekim ve yönetici hesapları içindir.</p>';return}
+if(v.ai)show(v.ai);else idle()}
+
 /* sürüm, güncelleme bandı, bağlantı durumu, başlarken rehberi */
-const APP_VER="pilot-v13";
+const APP_VER="pilot-v14";
 function hardReload(){const ps=[];if(navigator.serviceWorker)ps.push(navigator.serviceWorker.getRegistrations().then(r=>Promise.all(r.map(x=>x.unregister()))));if(window.caches)ps.push(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))));return Promise.all(ps).catch(()=>{}).then(()=>location.replace(location.pathname+"?t="+Date.now()))}
 let updShown=false,lastChk=0;
 function showUpd(){if(updShown)return;updShown=true;$("#upd").hidden=false}

@@ -1,31 +1,18 @@
-Vet Konsültasyon, telefona yüklenebilir uygulama (PWA) paketi
-=========================================================
+Vet Konsültasyon, pilot paketi (Supabase bağlantılı)
+=====================================================
 
-Bu klasörde: index.html (uygulama), manifest.webmanifest, sw.js (çevrimdışı çalışma), icons/ (uygulama simgeleri).
-Giriş bilgileri uygulamanın kendi içindedir (yönetici hesabı).
+Bu klasördeki dosyalar sitenizin yeni sürümüdür:
+  index.html, sw.js, manifest.webmanifest, icons/ (klasör), vendor/ (klasör)
 
-1) Bilgisayarda deneme (isteğe bağlı)
-   Klasörde bir terminal açıp:  python3 -m http.server 8000
-   Tarayıcıda şunu açın:        http://localhost:8000
-   Chrome veya Edge adres çubuğunda "yükle" simgesi çıkar.
-   (Çift tıklayıp açarsanız uygulama çalışır ama telefona yüklenebilir hale gelmez.)
+GitHub'a yükleme (kısaca):
+1) GitHub'da sitenizin deposunu açın.
+2) "Add file" > "Upload files" seçin.
+3) Zip'i bilgisayarınızda açın. İçindeki TÜM dosya ve klasörleri (index.html, sw.js,
+   manifest.webmanifest, icons, vendor) yükleme alanına sürükleyin.
+   (Eski dosyalar yenileriyle değişir, vendor klasörü yeni eklenir.)
+4) Sayfanın altında "Commit changes" düğmesine basın.
+5) 1-2 dakika bekleyin, sitenizi açıp Ctrl+F5 ile yenileyin.
+   Eski sürüm görünürse sayfayı bir kez daha yenileyin.
 
-2) Telefona yüklenebilmesi için yayınlama
-   PWA yalnızca HTTPS adresinden yüklenebilir. Ücretsiz seçenekler:
-   - Netlify Drop: netlify.com sitesindeki "Drop" sayfasına bu klasörü sürükleyip bırakın, size bir adres verir.
-   - GitHub Pages: klasördeki dosyaları bir depoya yükleyip depo ayarlarından Pages'i açın.
-   (Sitelerin menüleri zamanla değişebilir, güncel adımlar için kendi yardım sayfalarına bakın.)
-
-3) Telefona kurulum
-   iPhone/iPad: adresi Safari'de açın, Paylaş düğmesi, Ana Ekrana Ekle.
-   Android: adresi Chrome'da açın, menüden Uygulamayı yükle (veya uygulamadaki Hesap sayfasındaki düğme).
-
-4) Veriler hakkında
-   - Kayıtlar her cihazın kendi tarayıcı hafızasında tutulur. Her adres (ve dosya olarak açılan sürüm) kendi verisini saklar.
-   - Veriyi cihazlar arasında taşımak için uygulamada: Hesap ve Kullanıcılar > Yedeği indir, sonra diğer cihazda Yedekten geri yükle.
-   - Tarayıcı verisini temizlemek kayıtları siler. Düzenli yedek alın.
-
-5) Güncelleme
-   index.html'i değiştirdiyseniz sw.js içindeki V sürüm adını (ör. vetkonsult-v9) artırın ve dosyaları yeniden yükleyin.
-
-Uyarı: Bu bir ödev prototipidir. Tanılar basit kurallarla üretilir, giriş sistemi gerçek güvenlik sağlamaz.
+Giriş: Supabase'de oluşturduğunuz e-posta ve şifre.
+Pilotta gerçek hasta sahibi adı veya telefonu girmeyin.

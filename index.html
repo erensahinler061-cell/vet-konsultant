@@ -1105,6 +1105,40 @@ body.chlb-open{overflow:hidden}
  .chmenu{min-width:180px}
 }
 @media (prefers-reduced-motion:reduce){.chimg.ld,.chsk i,.chspin,.chdots i{animation:none}.chtoast{transition:none}}
+/* ===== v30: sade, kompakt kenar çubuğu + üye düzenleme ===== */
+#side{padding:16px 12px 12px;gap:0}
+#side .nv{padding:8px 12px;gap:11px;font-size:14.5px;min-height:0;border-radius:11px;width:100%}
+#side .nv .ic{width:20px;height:20px;flex:none}#side .nv .ic svg{width:19px;height:19px}
+#side .nv+.nv,#side .sbg .nv{margin-top:1px}
+#side .nv[data-v="new"]{background:var(--pri);color:var(--pri-ink);font-weight:650;margin:2px 0 8px;box-shadow:0 4px 12px rgba(12,127,115,.22);justify-content:flex-start}
+#side .nv[data-v="new"] .ic{color:inherit}#side .nv[data-v="new"]:hover{filter:brightness(1.06);background:var(--pri)}
+#side .nv[data-v="new"].on::before{content:none}
+.sbd{height:1px;background:var(--line);margin:8px 6px}
+.sbm{display:flex;align-items:center;justify-content:space-between;width:100%;box-sizing:border-box;margin-top:4px;padding:7px 12px;border:0;background:transparent;color:var(--mute);font:inherit;font-size:13px;font-weight:600;border-radius:10px;cursor:pointer}
+.sbm:hover{background:var(--bg);color:var(--ink)}.sbm svg{transition:transform .18s}.sbm[aria-expanded="true"] svg{transform:rotate(180deg)}
+.sbg{display:none;flex-direction:column}.sbg.open{display:flex}
+#side .sbg .nv{font-size:14px}
+#side .nv[data-v="acc"],#side .nv[data-v="adm"],#side .nv[data-v="mon"]{font-size:14px}
+.sbf{padding-top:10px;margin-top:auto}
+html.sbc #side .nv{padding:11px 0;width:48px}html.sbc #side .nv[data-v="new"]{margin-bottom:6px}
+html.sbc .sbm{display:none}html.sbc .sbg{display:flex!important}html.sbc .sbd{width:44px;margin:8px 0}
+#app.guest .sbm,#app.guest .sbd,#app.guest .sbg{display:none!important}
+/* üye düzenleme penceresi */
+#admed label{display:block;margin:10px 0 4px;font-size:13px;font-weight:600;color:var(--mute)}
+#admed input,#admed select{width:100%;box-sizing:border-box}
+.aed-s{padding:14px 0;border-top:1px solid var(--line)}.aed-s:first-of-type{border-top:0;padding-top:4px}
+.aed-s .row{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.aed-pw{display:flex;gap:8px}.aed-pw input{flex:1;min-width:0}.aed-pw .btn{flex:none;width:auto}
+#admed .cred{margin-top:12px}
+.urow .ua{gap:8px}
+/* üst çubuk sadeleştirme */
+#clock,.tbl .sub{display:none!important}
+.sbb>div:last-child small{display:none}
+#admb .urow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+#admb .urow .ui{min-width:0;flex:1}#admb .urow .ui b,#admb .urow .ui span{display:block;overflow-wrap:anywhere}
+#admb .urow .ua{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#admb .urow .ua .btn{width:auto;min-height:36px;padding:6px 14px}
+@media (max-width:899px){#admb .urow .ua{flex-wrap:nowrap}}
 /* ===== v27 koyu tema ([data-theme="dark"] = [data-theme=dark] ve işletim sistemi koyu iken) ===== */
 [data-theme="dark"]{color-scheme:dark;--bg:#0d1b1a;--card:#132624;--ink:#e6f3f0;--mute:#9bb8b2;--line:#264743;--pri:#3fd0bd;--pri-ink:#062622;--soft:#163a36;--bar:#24504a;--c1:#3fd0bd;--shadow:none;--warn:#ffc46b;--warn-bg:#3a2a14;--sun-soft:#3a2f14}
 [data-theme="dark"] .hero{background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.1),transparent 42%),linear-gradient(120deg,#0b3f3a 0%,#0e6b60 100%);box-shadow:none}
@@ -1265,20 +1299,17 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
 <div id="app" hidden>
 <button class="sbh" id="sbt" type="button" aria-label="Menüyü daralt veya genişlet" title="Menüyü daralt" aria-expanded="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><aside id="side">
  <div class="sbb"><div class="logo"><svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0c7f73"/><g fill="#fff"><ellipse cx="24" cy="30" rx="9.5" ry="7.6"/><circle cx="12.4" cy="21.5" r="3.6"/><circle cx="19.8" cy="14.6" r="3.8"/><circle cx="28.2" cy="14.6" r="3.8"/><circle cx="35.6" cy="21.5" r="3.6"/></g><path d="M14.5 30.5h5.5l2-5 3 9 2.5-6 1.5 2h5" fill="none" stroke="#0c7f73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>Vet Konsültasyon</b><span>Yapay zeka sistemi</span></div></div>
- <div class="sbl">Ana menü</div>
- <button class="nv" data-v="dash" type="button" title="Genel Bakış"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Genel Bakış</button>
- <button class="nv" data-v="new" type="button" title="Hasta Ekle"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>Hasta Ekle</button>
+ <button class="nv" data-v="new" type="button" title="Yeni hasta"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>Yeni hasta</button>
+<div class="sbd"></div> <button class="nv" data-v="dash" type="button" title="Genel Bakış"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Genel Bakış</button>
  <button class="nv" data-v="list" type="button" title="Hastalar"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 14.4c1.8.8 3 2.6 3 5.6"/></svg></span>Hastalar</button>
  <button class="nv" data-v="quick" type="button" title="Hızlı Konsültasyon"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Hızlı Konsültasyon</button>
  <button class="nv" data-v="cons" type="button" title="Konsültasyon"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>Konsültasyon</button>
  <button class="nv" data-v="chat" type="button" title="Sohbet" hidden><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5A8 8 0 1 1 21 12z"/></svg></span>Sohbet<i class="nbadge" data-chb hidden></i></button>
- <div class="sbl">Klinik araçlar</div>
- <button class="nv" data-v="cal" type="button" title="Takvim"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Takvim</button>
+<button class="sbm" id="sbm" type="button" aria-expanded="false" aria-controls="sbg"><span>Diğer araçlar</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="sbg" id="sbg"> <button class="nv" data-v="cal" type="button" title="Takvim"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Takvim</button>
  <button class="nv" data-v="rep" type="button" title="Raporlar"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="9"/><rect x="11" y="5" width="3" height="15"/><rect x="16" y="14" width="3" height="6"/></svg></span>Raporlar</button>
  <button class="nv" data-v="arch" type="button" title="Dosya Arşivi"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg></span>Dosya Arşivi</button>
- <div class="sbl">Sistem</div>
  <button class="nv" data-v="fb" type="button" title="Geri bildirim"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>Geri bildirim</button>
- <button class="nv" data-v="mon" type="button" title="Pilot İzleme" hidden><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Pilot İzleme</button>
+</div><div class="sbd"></div> <button class="nv" data-v="mon" type="button" title="Pilot İzleme" hidden><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Pilot İzleme</button>
  <button class="nv" data-v="adm" type="button" title="Klinik Yönetimi" hidden><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.4-3.2 7.8-8 9-4.8-1.2-8-4.6-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Klinik Yönetimi</button>
  <button class="nv" data-v="acc" type="button" title="Hesabım"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>Hesabım</button>
  <div class="sbf"><div class="usr"><span class="avs" data-av>A</span><div><b id="un">Yönetici</b><span id="ur">admin</span></div></div>
@@ -2239,14 +2270,14 @@ try{await admCall({action:"create_clinic",name:$("#ck-n").value.trim(),admin_nam
 }else{
 const me=ME.id,users=d.kullanicilar||[];
 bx.innerHTML=`${ME.owner&&(d.klinikler||[]).length?`<div class="card"><label for="adm-c">Klinik</label><select id="adm-c">${d.klinikler.map(c=>`<option value="${esc(c.id)}" ${c.id===ADM.clinic?"selected":""}>${esc(c.ad)}</option>`).join("")}</select></div>`:""}
-<div class="card"><h2>Ekip üyeleri: ${esc(d.klinik.name)}</h2><p class="lead">Eklediğiniz hekim ve tekniker, giriş ekranında «Hekim / Tekniker girişi» ile kendi hesabıyla girer ve yalnızca sizin verdiğiniz yetkileri kullanır.</p><div id="nu-r2">${credBox(ADM.cred)}</div>${users.map(u=>{const self=u.id===me,lock=self||(u.sahip&&!ME.owner);return `<div class="urow"><div class="ui"><b>${esc(u.ad||"-")}${self?" (siz)":""}${u.sahip?" · pilot sahibi":""}</b><span>${esc(u.eposta)}</span></div><div class="ua"><span class="pill ${u.aktif?"":"off"}">${u.aktif?"Aktif":"Pasif"}</span><select data-act="role" data-id="${esc(u.id)}" aria-label="Rol" ${lock?"disabled":""}>${ROLEOPT.map(([k,l])=>`<option value="${k}" ${u.rol===k?"selected":""}>${l}</option>`).join("")}</select>${lock?"":`<button class="btn s" data-act="tog" data-id="${esc(u.id)}" data-a="${u.aktif?0:1}" type="button">${u.aktif?"Pasif yap":"Aktif yap"}</button><button class="btn s" data-act="pw" data-id="${esc(u.id)}" type="button">Şifre sıfırla</button><button class="btn s dng" data-act="del" data-id="${esc(u.id)}" data-n="${esc(u.ad||u.eposta)}" type="button">Sil</button>`}</div></div>`}).join("")}</div>
+<div class="card"><h2>Ekip üyeleri: ${esc(d.klinik.name)}</h2><p class="lead">Eklediğiniz hekim ve tekniker, giriş ekranında «Hekim / Tekniker girişi» ile kendi hesabıyla girer ve yalnızca sizin verdiğiniz yetkileri kullanır.</p><div id="nu-r2">${credBox(ADM.cred)}</div>${users.map(u=>{const self=u.id===me,lock=self||(u.sahip&&!ME.owner);return `<div class="urow"><div class="ui"><b>${esc(u.ad||"-")}${self?" (siz)":""}${u.sahip?" · pilot sahibi":""}</b><span>${esc(u.eposta)}</span></div><div class="ua"><span class="pill ${u.aktif?"":"off"}">${u.aktif?"Aktif":"Pasif"}</span>${lock?"":`<button class="btn s" data-act="edit" data-id="${esc(u.id)}" type="button">Düzenle</button>`}</div></div>`}).join("")}</div>
 <div class="card"><h2>Yeni üye ekle</h2><div class="grid"><div><label for="nu-n">Ad soyad</label><input id="nu-n" maxlength="80"></div><div><label for="nu-e">E-posta veya kullanıcı adı</label><input id="nu-e" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ornek@klinik.com veya ahmet.vet"><div class="sub">Kullanıcı adı: 3-30 karakter; harf, rakam, nokta, tire, alt çizgi.</div></div><div><label for="nu-r">Rol</label><select id="nu-r"><option value="vet">Veteriner Hekim</option><option value="assistant">Tekniker / Asistan</option><option value="admin">Yönetici (ikinci klinik yöneticisi)</option></select></div><div><label for="nu-p">Geçici şifre</label><input id="nu-p" autocomplete="off"></div></div><div class="row"><button class="btn s" id="nu-g" type="button">Şifre oluştur</button><button class="btn p" id="nu-s" type="button">Üyeyi ekle</button></div></div>
 <div class="card"><h3 class="h0">Son yönetim işlemleri</h3>${(d.gunluk||[]).map(x=>`<div class="lgr"><b>${esc(LGA[x.action]||x.action)}</b> · ${esc(x.target)} <span class="sub" style="display:inline">${esc(String(x.created_at).slice(0,16).replace("T"," "))}</span></div>`).join("")||'<div class="empty">Henüz işlem yok.</div>'}</div>`;
 const sc=$("#adm-c");if(sc)sc.onchange=()=>{ADM.clinic=sc.value;ADM.cred=null;admLoad()};
 $("#nu-g").onclick=()=>{$("#nu-p").value=genPw()};
 $("#nu-s").onclick=async()=>{const bt=$("#nu-s"),em=$("#nu-e").value.trim().toLowerCase(),pw=$("#nu-p").value;bt.disabled=true;
 try{await admCall({action:"create_user",clinic_id:ADM.clinic,full_name:$("#nu-n").value.trim(),email:em,role:$("#nu-r").value,password:pw});ADM.cred=credText(em,pw,$("#nu-r").value);toast("Üye eklendi.");await admLoad()}catch(e){toast(e.message)}bt.disabled=false}}
-bx.onclick=async e=>{const t=e.target.closest("[data-act]");if(t&&t.dataset.act==="open"){ADM.clinic=t.dataset.id;ADM.tab="u";ADM.cred=null;document.querySelectorAll("#admt .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t==="u"));admLoad();return}
+bx.onclick=async e=>{const t=e.target.closest("[data-act]");if(t&&t.dataset.act==="edit"){admEdit(t.dataset.id);return}if(t&&t.dataset.act==="open"){ADM.clinic=t.dataset.id;ADM.tab="u";ADM.cred=null;document.querySelectorAll("#admt .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t==="u"));admLoad();return}
 if(t&&t.dataset.act==="tog"){const on=t.dataset.a==="1";if(!confirm(on?"Bu kullanıcı yeniden aktif yapılsın mı?":"Bu kullanıcı pasif yapılsın mı? Giriş yapamaz ve veriyi göremez."))return;
 try{await admCall({action:"update_user",clinic_id:ADM.clinic,user_id:t.dataset.id,active:on});toast(on?"Kullanıcı aktif.":"Kullanıcı pasif yapıldı.")}catch(er){toast(er.message)}admLoad()}
 if(t&&t.dataset.act==="del"){if(!confirm("«"+t.dataset.n+"» üyesi kalıcı olarak silinsin mi?\n\nHesabı kaldırılır ve bir daha giriş yapamaz. Girdiği hasta kayıtları klinikte kalır.\nGeçici olarak engellemek istiyorsanız silmek yerine «Pasif yap» kullanın."))return;
@@ -3392,6 +3423,44 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.getElement
 (function(){let t=0;const go=()=>{clearTimeout(t);t=setTimeout(chShareBtn,30)};
  const ob=()=>{["v-detail","v-res"].forEach(id=>{const el=document.getElementById(id);if(el&&!el._chob){el._chob=1;new MutationObserver(go).observe(el,{childList:true})}})};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ob);else ob()})();
+
+/* ---------- v30: üye düzenleme penceresi (ad, giriş adı, rol, şifre, durum) ---------- */
+function admEdit(id){const u=((ADM.data||{}).kullanicilar||[]).find(x=>x.id===id);if(!u)return;
+ const m=vkModal("admed",`<div class="mdh"><div><h2 style="margin:0">${esc(u.ad||"Üye")}</h2><div class="sub">${u.aktif?"Aktif hesap":"Pasif hesap"}${u.sahip?" · pilot sahibi":""}</div></div><button class="btn s sm" data-x type="button">Kapat</button></div>
+<div class="aed-s"><h3 class="h0">Hesap bilgileri</h3>
+<label for="ae-n">Ad soyad</label><input id="ae-n" maxlength="80" value="${esc(u.ad||"")}" autocomplete="off">
+<label for="ae-i">Giriş adı (kullanıcı adı veya e-posta)</label><input id="ae-i" maxlength="120" value="${esc(u.eposta||"")}" autocomplete="off" autocapitalize="none" spellcheck="false">
+<div class="sub">Kullanıcı adı: 3-30 karakter, küçük harf, rakam, nokta, tire, alt çizgi. Değişince kişi yeni adıyla girer; şifresi aynı kalır.</div>
+<label for="ae-r">Rol</label><select id="ae-r">${ROLEOPT.map(([k,l])=>`<option value="${k}" ${u.rol===k?"selected":""}>${l}</option>`).join("")}</select>
+<div class="row"><button class="btn p" id="ae-s" type="button">Bilgileri kaydet</button></div></div>
+<div class="aed-s"><h3 class="h0">Şifre</h3>
+<label for="ae-p">Yeni şifre (en az 10 karakter)</label><div class="aed-pw"><input id="ae-p" autocomplete="new-password" autocapitalize="none" spellcheck="false" placeholder="Kendiniz yazın ya da oluşturun"><button class="btn s" id="ae-g" type="button">Oluştur</button></div>
+<div class="row"><button class="btn p" id="ae-pb" type="button">Şifreyi değiştir</button></div><div id="ae-c"></div></div>
+<div class="aed-s"><h3 class="h0">Hesap durumu</h3><div class="row"><button class="btn s" id="ae-t" type="button">${u.aktif?"Pasif yap (girişi engelle)":"Yeniden aktif yap"}</button><button class="btn s dng" id="ae-d" type="button">Üyeyi sil</button></div></div>`,true);
+ const $$=s=>m.querySelector(s),call=async(body,ok)=>{try{await admCall(Object.assign({action:"update_user",clinic_id:ADM.clinic,user_id:id},body));if(ok)toast(ok);return true}catch(e){toast(e.message||"İşlem yapılamadı.");return false}};
+ const keep=async()=>{await admLoad();return ((ADM.data||{}).kullanicilar||[]).find(x=>x.id===id)};
+ $$("#ae-g").onclick=()=>{$$("#ae-p").value=genPw()};
+ $$("#ae-s").onclick=async e=>{const b=e.currentTarget,body={},n=$$("#ae-n").value.trim(),i=$$("#ae-i").value.trim().toLowerCase(),r=$$("#ae-r").value;
+  if(n!==(u.ad||""))body.full_name=n;if(i&&i!==String(u.eposta||"").toLowerCase())body.ident=i;if(r!==u.rol)body.role=r;
+  if(!Object.keys(body).length){toast("Değişiklik yok.");return}
+  if(body.role&&!confirm("Bu kullanıcının rolü değiştirilsin mi?"))return;
+  b.disabled=true;const ok=await call(body,"Bilgiler kaydedildi.");b.disabled=false;if(ok){m.hidden=true;await admLoad()}};
+ $$("#ae-pb").onclick=async e=>{const b=e.currentTarget,pw=$$("#ae-p").value;if(pw.length<10){toast("Şifre en az 10 karakter olmalı.");return}
+  if(!confirm("Bu kullanıcının şifresi değiştirilsin mi? Eski şifre geçersiz olur."))return;b.disabled=true;
+  const ok=await call({action:"reset_password",password:pw},"Şifre değiştirildi.");b.disabled=false;
+  if(ok){const cur=await keep();ADM.cred=credText((cur&&cur.eposta)||u.eposta,pw,(cur&&cur.rol)||u.rol);const c=$$("#ae-c");c.innerHTML=`<div class="cred" id="ae-ct">${esc(ADM.cred)}</div><div class="row"><button class="btn s" id="ae-cc" type="button">Bilgileri kopyala</button></div><p class="sub">Şifre yalnızca şimdi görünür. Kullanıcıya güvenli bir yoldan iletin.</p>`;
+   $$("#ae-cc").onclick=async()=>{try{await navigator.clipboard.writeText(ADM.cred);toast("Kopyalandı.")}catch(_){const ta=document.createElement("textarea");ta.value=ADM.cred;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Kopyalandı.")}catch(__){toast("Kopyalanamadı, metni elle seçin.")}ta.remove()}};$$("#ae-p").value=""}};
+ $$("#ae-t").onclick=async()=>{const on=!u.aktif;if(!confirm(on?"Bu kullanıcı yeniden aktif yapılsın mı?":"Bu kullanıcı pasif yapılsın mı? Giriş yapamaz ve veriyi göremez."))return;
+  if(await call({active:on},on?"Kullanıcı aktif.":"Kullanıcı pasif yapıldı.")){m.hidden=true;await admLoad()}};
+ $$("#ae-d").onclick=async()=>{if(!confirm("«"+(u.ad||u.eposta)+"» üyesi kalıcı olarak silinsin mi?\n\nHesabı kaldırılır ve bir daha giriş yapamaz. Girdiği hasta kayıtları klinikte kalır.\nGeçici olarak engellemek istiyorsanız silmek yerine «Pasif yap» kullanın."))return;
+  if(await call({action:"delete_user"},"Üye silindi.")){m.hidden=true;await admLoad()}}}
+
+/* ---------- v30: sade kenar çubuğu: "Diğer araçlar" açılır grubu ---------- */
+(function(){const sbm=document.getElementById("sbm"),g=document.getElementById("sbg");if(!sbm||!g)return;
+ const KEY="vk_sbm",GRP=["cal","rep","arch","fb"];let open=false;try{open=localStorage.getItem(KEY)==="1"}catch(e){}
+ const set=(o,save)=>{open=o;sbm.setAttribute("aria-expanded",o?"true":"false");g.classList.toggle("open",o);if(save){try{localStorage.setItem(KEY,o?"1":"0")}catch(e){}}};
+ sbm.onclick=()=>set(!open,true);set(open,false);
+ const _s=show;show=function(v){_s(v);if(GRP.includes(v)&&!open)set(true,false)}})();
 
 /* v23: mobil alt menü (Genel · Hastalar · + · Sohbet · Menü) ve alttan açılan paneller */
 (function(){

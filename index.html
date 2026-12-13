@@ -1558,6 +1558,31 @@ header.tb #syncst{margin:0 2px}
 #sml .row .btn{width:100%}
 #sml #sml-c{grid-column:1/-1}
 #sml-t{min-height:220px}
+/* v40: plan paneli */
+.plr{display:flex;align-items:center;gap:14px;border-left:4px solid #1a9e8c}
+.plr-i{flex:1;min-width:0}.plr-i b{font-size:15px}
+.plr-i p{margin:4px 0 8px;color:var(--mute);font-size:13px;line-height:1.45}
+.plr-c{display:flex;gap:6px;flex-wrap:wrap}
+.plr-c span{font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(26,158,140,.12);color:#0d6f62;font-weight:600}
+@media (max-width:520px){.plr{flex-direction:column;align-items:stretch}.plr .btn{width:100%}}
+#v-res #pl-tetkik>.card:not(.plr),#v-res #pl-tedavi>.card:not(.plr){display:none}
+.plsh{position:fixed;inset:0;z-index:85}.plsh[hidden]{display:none}
+.plsh-bg{position:absolute;inset:0;background:rgba(10,30,28,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:plfade .2s ease}
+.plsh-p{position:absolute;top:0;right:0;bottom:0;width:min(760px,94vw);background:var(--bg);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.18);animation:plin .28s cubic-bezier(.2,.8,.2,1);outline:none}
+.plsh-h{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.plsh-h b{font-size:16px}
+.plsh-body{flex:1;overflow:auto;padding:16px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.plsh-body .card{box-shadow:none;margin:0 0 12px}
+.plsh-f{display:flex;gap:8px;justify-content:space-between;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
+.plsh-f[hidden],#plsh-re[hidden]{display:none}
+body.plsh-open{overflow:hidden}
+@keyframes plfade{from{opacity:0}to{opacity:1}}
+@keyframes plin{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes plup{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:899px){.plsh-p{width:100%;animation-name:plup}.plsh-f .btn{flex:1}}
+@media print{.plsh{display:none!important}.plr{display:none!important}#v-res #pl-tetkik>.card:not(.plr),#v-res #pl-tedavi>.card:not(.plr){display:block!important}}
+@media (prefers-reduced-motion:reduce){.plsh-p,.plsh-bg{animation:none}}
+.fx-off .plsh-p,.fx-off .plsh-bg{animation:none}
 /* ===== v27 koyu tema ([data-theme="dark"] = [data-theme=dark] ve işletim sistemi koyu iken) ===== */
 [data-theme="dark"]{color-scheme:dark;--bg:#0d1b1a;--card:#132624;--ink:#e6f3f0;--mute:#9bb8b2;--line:#264743;--pri:#3fd0bd;--pri-ink:#062622;--soft:#163a36;--bar:#24504a;--c1:#3fd0bd;--shadow:none;--warn:#ffc46b;--warn-bg:#3a2a14;--sun-soft:#3a2f14}
 [data-theme="dark"] .hero{background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.1),transparent 42%),linear-gradient(120deg,#0b3f3a 0%,#0e6b60 100%);box-shadow:none}
@@ -1641,6 +1666,9 @@ header.tb #syncst{margin:0 2px}
 [data-theme="dark"] .dm-tabs{background:rgba(63,208,189,.1)}
 [data-theme="dark"] .stb.on{background:#3a2d12;border-color:#a8741a;color:#f5b43d}
 [data-theme="dark"] .stm{color:#f5b43d}
+[data-theme="dark"] .plr-c span{background:rgba(63,208,189,.14);color:#3fd0bd}
+[data-theme="dark"] .plsh-bg{background:rgba(0,0,0,.6)}
+[data-theme="dark"] .plsh-p{box-shadow:-12px 0 40px rgba(0,0,0,.5)}
 @media (prefers-color-scheme:dark){/* ===== v27 koyu tema (:root:not([data-theme="light"]) = [data-theme=dark] ve işletim sistemi koyu iken) ===== */
 :root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1b1a;--card:#132624;--ink:#e6f3f0;--mute:#9bb8b2;--line:#264743;--pri:#3fd0bd;--pri-ink:#062622;--soft:#163a36;--bar:#24504a;--c1:#3fd0bd;--shadow:none;--warn:#ffc46b;--warn-bg:#3a2a14;--sun-soft:#3a2f14}
 :root:not([data-theme="light"]) .hero{background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.1),transparent 42%),linear-gradient(120deg,#0b3f3a 0%,#0e6b60 100%);box-shadow:none}
@@ -1724,6 +1752,9 @@ header.tb #syncst{margin:0 2px}
 :root:not([data-theme="light"]) .dm-tabs{background:rgba(63,208,189,.1)}
 :root:not([data-theme="light"]) .stb.on{background:#3a2d12;border-color:#a8741a;color:#f5b43d}
 :root:not([data-theme="light"]) .stm{color:#f5b43d}
+:root:not([data-theme="light"]) .plr-c span{background:rgba(63,208,189,.14);color:#3fd0bd}
+:root:not([data-theme="light"]) .plsh-bg{background:rgba(0,0,0,.6)}
+:root:not([data-theme="light"]) .plsh-p{box-shadow:-12px 0 40px rgba(0,0,0,.5)}
 }</style>
 <script>(function(){try{var RX=/^sb-.+-auth-token$/;if(localStorage.getItem("vk_rm")!=="1"){Object.keys(localStorage).forEach(function(k){if(RX.test(k))localStorage.removeItem(k)})}
 var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(function(k){return RX.test(k)});if(has)document.documentElement.classList.add("resume")}catch(e){}})()</script>
@@ -1972,7 +2003,7 @@ $("#ptitle").textContent=PT[v]||"";curV=v;updBell();window.scrollTo({top:0});nav
 /* geri tuşu: uygulama içi ekranlar tarayıcı geçmişine yazılır */
 let HP=false,HFIRST=true;
 function navPush(v){if(HP||!ME)return;const st={v,pid:cur&&cur.id||null,vid:(v==="res"&&RES&&RES.v)?RES.v.id:null};try{if(HFIRST){history.replaceState(st,"");HFIRST=false}else history.pushState(st,"")}catch(e){}}
-window.addEventListener("popstate",e=>{const s=e.state;if(!ME||!s||!s.v)return;HP=true;
+window.addEventListener("popstate",e=>{const s=e.state;if(!ME||!s||!s.v||window.VKPL)return;HP=true;
 try{if(s.v==="detail"&&s.pid)openPatient(s.pid);else if(s.v==="res"&&s.pid&&s.vid)openResult(s.pid,s.vid);else if(s.v==="consult"&&s.pid)openPatient(s.pid);else if(s.v==="new")GO.list();else if(GO[s.v])GO[s.v]()}catch(er){}HP=false});
 function chip(box,label,on,fn){const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=label;b.setAttribute("aria-pressed",on);b.onclick=()=>b.setAttribute("aria-pressed",fn());box.appendChild(b);return b}
 const tog=(set,k)=>()=>{set.has(k)?set.delete(k):set.add(k);return set.has(k)};
@@ -2277,7 +2308,7 @@ try{const d=await aiCall(aiPayload(v,p,mod,x));
 if(mod==="tetkik"){v.ai.tetkik={...d.result,hedef:x.hedef||"",at:new Date().toISOString()};store()}
 else if(mod==="tedavi"){v.ai.tedavi={...d.result,at:new Date().toISOString()};store()}
 else{applyAI(v,d.result,d.model,mod,x.ek);if(d.log_id)v.ai.log_id=d.log_id;store()}
-if(RES&&RES.v===v){renderResult(p,v);if(mod==="tetkik"||mod==="tedavi"){const e=$("#pl-"+mod);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})}else window.scrollTo({top:0})}
+if(RES&&RES.v===v){renderResult(p,v);if(mod==="tetkik"||mod==="tedavi"){const e=$("#pl-"+mod);if(e){try{e.scrollIntoView({block:"center"})}catch(x){}if(window.planOpen)window.planOpen(mod)}}else window.scrollTo({top:0})}
 }catch(e){if(RES&&RES.v===v){RES.err=(e&&e.message)||String(e);renderResult(p,v);}}finally{aiOv(null)}}
 /* tam ekran yükleme animasyonu: yapay zeka beklenirken */
 const AITT={ilk:"Yapay zeka vakayı değerlendiriyor",ek:"Yeni bilgilerle yeniden değerlendiriliyor",tetkik:"Tetkik planı hazırlanıyor",tedavi:"Tedavi yaklaşımı hazırlanıyor",giris:"Misafir oturumu hazırlanıyor"};
@@ -4715,6 +4746,44 @@ async function statsPanel(){const e=$("#ost");if(!e)return;const r=await sb.rpc(
 async function commentsPanel(){const e=$("#ocm");if(!e)return;const r=await sb.rpc("pilot_comments");
  if(r.error){e.innerHTML='<div class="empty"></div>';e.firstChild.textContent="Alınamadı: "+r.error.message;return}
  e.innerHTML=r.data.length?r.data.map(x=>`<div class="lgr"><b>${esc(x.klinik)}</b> ${x.yildiz?`<span class="stm" title="${esc(x.yildiz)}/5">${"★".repeat(x.yildiz)}${"☆".repeat(5-x.yildiz)}</span>`:x.puan>0?"👍":x.puan<0?"👎":""} <span class="sub" style="display:inline">${esc(String(x.tarih).slice(0,10))}</span><br>${esc(x.yorum)}</div>`).join(""):'<div class="empty">Henüz yorum yok.</div>'}
+
+/* ---------- v40: tetkik ve tedavi planları ayrı panelde açılır; geri tuşu panelden çıkar, sonuç sayfasında kalır ---------- */
+window.VKPL=false;
+const plIs=()=>{const s=document.getElementById("plsh");return !!s&&!s.hidden};
+function plSummary(mod,t){const hd=mod==="tedavi"?(t.hedef_tani||""):(t.hedef||""),ch=[];
+ if(mod==="tedavi"){const a=(t.yaklasim||[]).length,b=(t.ilac_siniflari||[]).length,c=(t.dikkat||[]).length;if(a)ch.push(a+" yaklaşım");if(b)ch.push(b+" ilaç sınıfı");if(c)ch.push(c+" dikkat notu")}
+ else{const L=t.tetkikler||[],h=L.filter(x=>x.oncelik==="hemen").length;ch.push(L.length+" tetkik");if(h)ch.push(h+" hemen yapılmalı")}
+ const oz=String(t.ozet||"");
+ return `<div class="card plr" data-mod="${mod}"><div class="plr-i"><b>${mod==="tedavi"?"Tedavi planı":"Tetkik planı"}${hd?": "+esc(hd):""}</b>${oz?`<p>${esc(oz.slice(0,150))}${oz.length>150?"…":""}</p>`:""}<div class="plr-c">${ch.map(c=>`<span>${esc(c)}</span>`).join("")}</div></div><button class="btn p" type="button" data-plan="${mod}">Planı aç</button></div>`}
+function plHide(){const s=document.getElementById("plsh");if(!s||s.hidden)return;const mod=s.dataset.mod;s.hidden=true;document.body.classList.remove("plsh-open");
+ const b=document.querySelector('.plr[data-mod="'+mod+'"] [data-plan]');if(b)try{b.focus({preventScroll:true})}catch(e){}}
+function plClose(){if(!plIs())return;if(window.VKPL){try{history.back();setTimeout(()=>{if(plIs()){window.VKPL=false;plHide()}},500);return}catch(e){}}window.VKPL=false;plHide()}
+function plOpen(mod){const src=document.getElementById("plc-"+mod);if(!src||!RES)return;
+ let sh=document.getElementById("plsh");
+ if(!sh){sh=document.createElement("div");sh.id="plsh";sh.className="plsh";sh.hidden=true;sh.setAttribute("role","dialog");sh.setAttribute("aria-modal","true");sh.setAttribute("aria-labelledby","plsh-t");
+  sh.innerHTML='<div class="plsh-bg" data-x></div><div class="plsh-p" tabindex="-1"><div class="plsh-h"><button type="button" class="btn s plsh-b" data-x>‹ Tanılara dön</button><b id="plsh-t"></b></div><div class="plsh-body"></div><div class="plsh-f"><button type="button" class="btn s" id="plsh-re">Yeniden oluştur</button><button type="button" class="btn p" data-x>Tanılara dön</button></div></div>';
+  document.body.appendChild(sh);
+  sh.addEventListener("click",e=>{if(e.target.closest("[data-x]"))plClose();else if(e.target.closest("#plsh-re")){const m=sh.dataset.mod,p=RES&&RES.p,v=RES&&RES.v;if(!p||!v)return;const t=(v.ai||{})[m]||{};plClose();setTimeout(()=>runAI(p,v,m,{hedef:m==="tedavi"?t.hedef_tani:t.hedef}),550)}})}
+ const cl=src.cloneNode(true);cl.removeAttribute("id");cl.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));
+ const bd=sh.querySelector(".plsh-body");bd.innerHTML="";bd.appendChild(cl);bd.scrollTop=0;
+ sh.dataset.mod=mod;sh.querySelector("#plsh-t").textContent=mod==="tedavi"?"Tedavi planı":"Tetkik planı";
+ sh.querySelector("#plsh-re").hidden=!document.getElementById("r-td");
+ sh.hidden=false;document.body.classList.add("plsh-open");
+ if(!window.VKPL){window.VKPL=true;try{history.pushState({...(history.state||{}),plan:mod},"")}catch(e){window.VKPL=false}}
+ try{sh.querySelector(".plsh-p").focus({preventScroll:true})}catch(e){}}
+window.planOpen=plOpen;
+window.addEventListener("popstate",()=>{if(window.VKPL){window.VKPL=false;plHide()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&plIs()){e.preventDefault();plClose()}});
+/* planı olan tanı için tekrar yapay zekaya gitmek yerine mevcut planı açar (hak harcanmaz) */
+document.addEventListener("click",e=>{const op=e.target.closest("[data-plan]");if(op){plOpen(op.dataset.plan);return}
+ if(!RES||!RES.v||!RES.v.ai)return;const a=RES.v.ai,lc2=x=>String(x||"").trim().toLowerCase();
+ const dx=e.target.closest(".dx-td");if(dx&&a.tedavi&&lc2(a.tedavi.hedef_tani)===lc2(dx.dataset.tx)){e.stopPropagation();e.preventDefault();plOpen("tedavi");return}
+ if(e.target.closest("#r-td")&&a.tedavi&&lc2(a.tedavi.hedef_tani)===lc2((a.ayirici||[])[0]&&a.ayirici[0].tani)){e.stopPropagation();e.preventDefault();plOpen("tedavi");return}
+ if(e.target.closest("#r-tt")&&a.tetkik){e.stopPropagation();e.preventDefault();plOpen("tetkik")}},true);
+const _rr40=window.renderResult;window.renderResult=function(p,v){_rr40(p,v);try{const a=v.ai||{},lc2=x=>String(x||"").trim().toLowerCase();
+ ["tetkik","tedavi"].forEach(m=>{const box=document.getElementById("pl-"+m),t=a[m];if(box&&t&&!box.querySelector(".plr"))box.insertAdjacentHTML("afterbegin",plSummary(m,t))});
+ if(a.tedavi)document.querySelectorAll("#v-res .dx-td").forEach(x=>{if(lc2(x.dataset.tx)===lc2(a.tedavi.hedef_tani))x.textContent="Tedavi planını aç"})}catch(e){}};
+const _sh40=window.show;window.show=function(){if(plIs()){window.VKPL=false;plHide()}return _sh40.apply(this,arguments)};
 </script>
 </body>
 </html>

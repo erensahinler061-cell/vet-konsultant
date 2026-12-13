@@ -1536,6 +1536,28 @@ header.tb #syncst{margin:0 2px}
 .ab-l b{color:var(--ink)}
 @media (max-width:420px){.ab-f{grid-template-columns:1fr}}
 .fx-off .ab-pg.in{animation:none}
+/* v40: yıldızlı puan, sahibine mesaj, veri indirme */
+.stq{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.stq b{font-size:15px}
+.stars{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.stb{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mute);display:grid;place-items:center;cursor:pointer;transition:transform .15s,color .15s,background .15s,border-color .15s;padding:0}
+.stb svg{width:24px;height:24px}
+.stb:hover{transform:translateY(-1px)}
+.stb.on{color:#e89b0c;border-color:#f3c46b;background:#fff7e6}
+.stb.on svg{fill:currentColor}
+.stl{margin-left:6px;font-size:13px;color:var(--mute);font-weight:600}
+.stm{color:#e89b0c;letter-spacing:1px}
+#sml-t{width:100%;min-height:260px;font:14px/1.5 inherit;font-family:inherit;resize:vertical}
+.xpg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+@media (max-width:480px){.xpg{grid-template-columns:1fr}.stb{width:46px;height:46px}}
+.fx-off .stb{transition:none}
+@media (prefers-reduced-motion:reduce){.stb{transition:none}}
+.omr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.omr>div{display:flex;flex-direction:column;gap:2px;min-width:200px;flex:1}
+.omr b{font-size:15px}
+#sml .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#sml .row .btn{width:100%}
+#sml #sml-c{grid-column:1/-1}
+#sml-t{min-height:220px}
 /* ===== v27 koyu tema ([data-theme="dark"] = [data-theme=dark] ve işletim sistemi koyu iken) ===== */
 [data-theme="dark"]{color-scheme:dark;--bg:#0d1b1a;--card:#132624;--ink:#e6f3f0;--mute:#9bb8b2;--line:#264743;--pri:#3fd0bd;--pri-ink:#062622;--soft:#163a36;--bar:#24504a;--c1:#3fd0bd;--shadow:none;--warn:#ffc46b;--warn-bg:#3a2a14;--sun-soft:#3a2f14}
 [data-theme="dark"] .hero{background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.1),transparent 42%),linear-gradient(120deg,#0b3f3a 0%,#0e6b60 100%);box-shadow:none}
@@ -1617,6 +1639,8 @@ header.tb #syncst{margin:0 2px}
 [data-theme="dark"]{--mute:#aac7c0}
 [data-theme="dark"] .dm-tabs button.on{background:#173432;color:#3fd0bd}
 [data-theme="dark"] .dm-tabs{background:rgba(63,208,189,.1)}
+[data-theme="dark"] .stb.on{background:#3a2d12;border-color:#a8741a;color:#f5b43d}
+[data-theme="dark"] .stm{color:#f5b43d}
 @media (prefers-color-scheme:dark){/* ===== v27 koyu tema (:root:not([data-theme="light"]) = [data-theme=dark] ve işletim sistemi koyu iken) ===== */
 :root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1b1a;--card:#132624;--ink:#e6f3f0;--mute:#9bb8b2;--line:#264743;--pri:#3fd0bd;--pri-ink:#062622;--soft:#163a36;--bar:#24504a;--c1:#3fd0bd;--shadow:none;--warn:#ffc46b;--warn-bg:#3a2a14;--sun-soft:#3a2f14}
 :root:not([data-theme="light"]) .hero{background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.1),transparent 42%),linear-gradient(120deg,#0b3f3a 0%,#0e6b60 100%);box-shadow:none}
@@ -1698,6 +1722,8 @@ header.tb #syncst{margin:0 2px}
 :root:not([data-theme="light"]){--mute:#aac7c0}
 :root:not([data-theme="light"]) .dm-tabs button.on{background:#173432;color:#3fd0bd}
 :root:not([data-theme="light"]) .dm-tabs{background:rgba(63,208,189,.1)}
+:root:not([data-theme="light"]) .stb.on{background:#3a2d12;border-color:#a8741a;color:#f5b43d}
+:root:not([data-theme="light"]) .stm{color:#f5b43d}
 }</style>
 <script>(function(){try{var RX=/^sb-.+-auth-token$/;if(localStorage.getItem("vk_rm")!=="1"){Object.keys(localStorage).forEach(function(k){if(RX.test(k))localStorage.removeItem(k)})}
 var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(function(k){return RX.test(k)});if(has)document.documentElement.classList.add("resume")}catch(e){}})()</script>
@@ -1769,7 +1795,7 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
    </form>
    <div class="ln-or"><span>veya</span></div><button class="btn s" id="lg" type="button" style="width:100%">Misafir olarak dene (kayıt yok)</button><p class="ln-gn">Misafir modunda hasta kaydı tutulmaz; yalnızca hızlı konsültasyon alabilirsiniz. Günlük hakkınız sınırlıdır.</p>
    <p class="ln-foot" id="lforg"></p><p class="ln-foot"><a href="#" data-legal>Kullanım koşulları ve aydınlatma</a></p>
-   <p class="ln-foot">Pilot sürüm: gerçek hasta sahibi bilgisi girmeyin. Şimdilik yalnızca kedi ve köpek vakaları desteklenir. <span style="opacity:.7">Sürüm: pilot-v39</span></p>
+   <p class="ln-foot">Pilot sürüm: gerçek hasta sahibi bilgisi girmeyin. Şimdilik yalnızca kedi ve köpek vakaları desteklenir. <span style="opacity:.7">Sürüm: pilot-v40</span></p>
   </div>
   <div class="ln-more"><h3>Nasıl çalışır?</h3><ol class="ln-st"><li><b>Bulguları girin</b><span>Anamnez, muayene, tahlil ve görüntüleme bulgularını yazın.</span></li><li><b>İkinci görüşü alın</b><span>Yapay zeka olası tanıları yüzdeleriyle ve atlanmaması gerekenlerle sıralar.</span></li><li><b>Siz karar verin</b><span>Sonuç yalnızca destektir; tanı ve tedavi kararı hekime aittir.</span></li></ol><h3>Güvenlik ve sınırlar</h3><ul class="ln-sf"><li>Her klinik yalnızca kendi kayıtlarını görür.</li><li>Hasta sahibinin adı ve telefonu yapay zekaya gönderilmez.</li><li>Görüntüler yapay zekaya gönderilmez; yalnızca yazdığınız bulgular değerlendirilir.</li><li>Pilot süresince kullanım kayıtları (bulgular, sonuçlar, IP ve yaklaşık konum) iyileştirme için saklanır.</li><li>Şimdilik yalnızca kedi ve köpek için konsültasyon verilir.</li></ul></div>
  </section>
@@ -1791,7 +1817,7 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
  <button class="nv" data-v="adm" type="button" title="Klinik Yönetimi" hidden><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.4-3.2 7.8-8 9-4.8-1.2-8-4.6-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Klinik Yönetimi</button>
  <button class="nv" data-v="acc" type="button" title="Hesabım"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>Hesabım</button>
  <div class="sbf"><div class="usr"><span class="avs" data-av>A</span><div><b id="un">Yönetici</b><span id="ur">admin</span></div></div>
- <button class="nv" id="lo" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/></svg></span>Çıkış yap</button><small>Yapay Zeka Konsültasyon Sistemi · pilot-v39</small></div>
+ <button class="nv" id="lo" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/></svg></span>Çıkış yap</button><small>Yapay Zeka Konsültasyon Sistemi · pilot-v40</small></div>
 </aside>
 <div class="content">
 <header class="tb"><div class="tbl"><div class="brand"><div class="logo sm"><svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0c7f73"/><g fill="#fff"><ellipse cx="24" cy="30" rx="9.5" ry="7.6"/><circle cx="12.4" cy="21.5" r="3.6"/><circle cx="19.8" cy="14.6" r="3.8"/><circle cx="28.2" cy="14.6" r="3.8"/><circle cx="35.6" cy="21.5" r="3.6"/></g><path d="M14.5 30.5h5.5l2-5 3 9 2.5-6 1.5 2h5" fill="none" stroke="#0c7f73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>Vet Konsültasyon</b></div><span class="tsep"></span><div><h2 id="ptitle">Genel Bakış</h2><div class="sub">Yapay Zeka Konsültasyon Sistemi</div></div></div>
@@ -2777,7 +2803,7 @@ bx.onchange=async e=>{const t=e.target.closest('select[data-act="role"]');if(!t)
 try{await admCall({action:"update_user",clinic_id:ADM.clinic,user_id:t.dataset.id,role:t.value});toast("Rol güncellendi.")}catch(er){toast(er.message)}admLoad()}}
 
 /* sürüm, güncelleme bandı, bağlantı durumu, başlarken rehberi */
-const APP_VER="pilot-v39";
+const APP_VER="pilot-v40";
 function hardReload(){const ps=[];if(navigator.serviceWorker)ps.push(navigator.serviceWorker.getRegistrations().then(r=>Promise.all(r.map(x=>x.unregister()))));if(window.caches)ps.push(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))));return Promise.all(ps).catch(()=>{}).then(()=>location.replace(location.pathname+"?t="+Date.now()))}
 let updShown=false,lastChk=0;
 function showUpd(){if(updShown)return;updShown=true;$("#upd").hidden=false}
@@ -3006,7 +3032,7 @@ m.innerHTML=`<div class="ntc-b"><div class="mdh"><div><h2 style="margin:0">${esc
 ${d.error?`<div class="alert">${esc(d.error)}</div>`:""}
 <h3 class="h0">Ne girdi</h3>${monReqH(d.request)}
 <h3 class="h0">Ne sonuç aldı</h3>${monResH(d.response,d.mod)}
-${d.puan?`<h3 class="h0">Memnuniyet</h3><p>${d.puan>0?"👍 Yararlı":"👎 Yararsız"}${d.yorum?": "+esc(d.yorum):""}</p>`:""}
+${d.puan||d.yildiz?`<h3 class="h0">Memnuniyet</h3><p>${d.yildiz?"★ "+esc(d.yildiz)+"/5 doğruluk puanı":d.puan>0?"👍 Yararlı":"👎 Yararsız"}${d.yorum?": "+esc(d.yorum):""}</p>`:""}
 <details><summary>Ham veri (JSON)</summary><pre class="mraw"></pre></details><div class="gbt"><button class="btn s dng" id="mon-one" type="button">Bu kaydı sil</button></div></div>`;
 const o1=m.querySelector("#mon-one");if(o1)o1.onclick=async()=>{if(!confirm("Bu tek kayıt kalıcı olarak silinsin mi?"))return;const x=await sb.rpc("ai_log_sil_id",{p_id:id});if(x.error)return toast(/ai_log_sil_id|schema cache|does not exist|function/i.test(x.error.message)?"Silme için 11 numaralı SQL henüz çalıştırılmadı.":"Silinemedi: "+x.error.message);m.hidden=true;toast("Kayıt silindi.");monLoad()};
 m.querySelector(".mraw").textContent=JSON.stringify({request:d.request,response:d.response},null,1)}
@@ -4603,6 +4629,92 @@ const _ra38=window.renderAcc;window.renderAcc=function(){_ra38.apply(this,argume
  tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setPg(b.dataset.pg)});
  ab.addEventListener("click",e=>{const b=e.target.closest(".ab-st button");if(b)showAb(+b.dataset.ab)});
  window.openAbout=()=>setPg("abt",0)})();
+
+/* ---------- v40: 5 üzerinden doğruluk puanı, sahibine mesaj, verileri indirme ---------- */
+const STAR='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/></svg>';
+const STL=["","Çok yanlış","Zayıf","Orta","İyi","Çok iyi"];
+async function aiRate(id,puan,yorum,yildiz){if(!id)return false;const b={mod:"geri",log_id:id,puan,yorum};if(yildiz)b.yildiz=yildiz;const {data,error}=await sb.functions.invoke("ai-konsult",ME&&ME.guest?{body:b,headers:{"x-guest":"1"}}:{body:b});if(error)throw new Error(await aiErr(error));if(data&&data.error)throw new Error(data.error);return true}
+const stKey=v=>"vk_st_"+(v&&v.id||"");
+const stGet=v=>{try{return +localStorage.getItem(stKey(v))||0}catch(e){return 0}};
+function aiFeedback(v){const box=$("#aic");if(!box)return;
+ let rt=stGet(v),sent=rt>0;
+ box.innerHTML=`<div class="stq"><b>Tanıların doğruluğu nasıldı?</b><span class="sub">Yapay zekanın sıraladığı ayırıcı tanıları 5 üzerinden puanlayın.</span></div><div class="stars" id="stars" role="radiogroup" aria-label="Doğruluk puanı">${[1,2,3,4,5].map(i=>`<button type="button" class="stb" role="radio" aria-checked="false" data-s="${i}" aria-label="${i} yıldız: ${STL[i]}">${STAR}</button>`).join("")}<span class="stl" id="stl" aria-live="polite"></span></div><div id="aif" hidden><label for="aic2">Yorum (isteğe bağlı)</label><textarea id="aic2" rows="2" maxlength="500" placeholder="Örn. doğru tanı listede 3. sıradaydı"></textarea><div class="row"><button class="btn p" id="ais" type="button">Puanı gönder</button></div></div>`;
+ const paint=(n,hv)=>{const m=hv||n;box.querySelectorAll(".stb").forEach(b=>{const i=+b.dataset.s;b.classList.toggle("on",i<=m);b.classList.toggle("hv",!!hv&&i<=hv);b.setAttribute("aria-checked",String(i===n))});const l=$("#stl");if(l)l.textContent=m?(hv&&!n?"":"")+m+"/5 · "+STL[m]:""};
+ paint(rt);
+ box.querySelectorAll(".stb").forEach(b=>{const i=+b.dataset.s;b.onclick=()=>{rt=i;sent=false;paint(rt);$("#aif").hidden=false;$("#ais").textContent="Puanı gönder"};b.onmouseenter=()=>paint(rt,i);b.onmouseleave=()=>paint(rt)});
+ $("#ais").onclick=async()=>{if(!rt)return;if(vkGuard([["Yorum",$("#aic2").value]]))return;const b=$("#ais");b.disabled=true;
+  try{const cm=$("#aic2").value.trim(),qk=RES&&RES.p&&RES.p.quick,lg=v.ai&&v.ai.log_id,pu=rt>=3?1:-1;
+   if(!ME.guest&&!qk){await syncNow();
+    let er=(await sb.from("ai_feedback").upsert({visit_id:v.id,rating:rt>=4?1:rt<=2?-1:null,yildiz:rt,comment:cm},{onConflict:"visit_id,created_by"})).error;
+    if(er)er=(await sb.from("ai_feedback").upsert({visit_id:v.id,rating:pu,comment:cm},{onConflict:"visit_id,created_by"})).error;
+    if(er)throw er;try{await aiRate(lg,pu,cm,rt)}catch(x){}}
+   else{if(!lg)throw new Error("Bu sonuç için puan verilemiyor.");await aiRate(lg,pu,cm,rt)}
+   try{localStorage.setItem(stKey(v),String(rt))}catch(x){}sent=true;toast("Teşekkürler, "+rt+"/5 puanınız kaydedildi.");$("#aif").hidden=true;$("#stl").textContent=rt+"/5 · "+STL[rt]+" · gönderildi"}
+  catch(e){toast("Puan kaydedilemedi: "+(e.message||e))}b.disabled=false};
+ if(sent)$("#stl").textContent=rt+"/5 · "+STL[rt]+" · gönderildi";
+ vkOwnerBtn(v)}
+
+/* --- hasta sahibine mesaj (sahip adı ve telefon yazılmaz) --- */
+function ownerMsg(p,v){const a=v.ai||{},L=[],sp=p&&p.species,nm=p&&!p.quick&&p.name?p.name:"",top=(a.ayirici||[])[0];
+ L.push("Merhaba,"+(nm?" "+nm+" için":"")+" muayene sonrası bilgilendirme ("+fmtDate(v.date)+"):","");
+ if((v.sym||[]).length)L.push("Değerlendirdiğimiz bulgular: "+v.sym.slice(0,8).join(", ")+".","");
+ if(v.final)L.push("Tanı: "+v.final+".","");
+ else if(top)L.push("Şu an en olası neden: "+top.tani+". Bu bir ön değerlendirmedir; kesin tanı için ek tetkik gerekebilir.","");
+ L.push(a.aciliyet==="acil"?"Durum şu an acil değerlendirme gerektiriyor. Önerilen işlemleri geciktirmeyelim.":a.aciliyet==="yakin"?"Önümüzdeki günlerde yakın takip öneriyoruz.":"Şu an acil bir durum görünmüyor, ancak takip önemli.","");
+ const tests=[...new Set([...((a.tetkik&&a.tetkik.tetkikler)||[]).slice(0,5).map(t=>t.ad),...(a.ayirici||[]).slice(0,2).flatMap(x=>x.testler||[])])].slice(0,5);
+ if(tests.length)L.push("Önerdiğimiz tetkikler:",...tests.map(t=>"- "+t),"");
+ const ev=((a.tedavi&&a.tedavi.sahip_bilgilendirme)||[]).slice(0,5);
+ L.push("Evde dikkat edilecekler:",...(ev.length?ev:["Hekimimizin anlattığı bakım, beslenme ve ilaç düzenini uygulayın","Su içme, iştah, idrar-dışkı ve genel durumu takip edin","Hekime sormadan insan ilacı vermeyin"]).map(t=>"- "+t),"");
+ const ac=["Nefes almakta zorlanma veya dil/diş etinin morarması","Tekrarlayan kusma veya hiç su içmeme","Bayılma, nöbet ya da ayakta duramama","Kanlı kusma, kanlı idrar veya kanlı dışkı","Karnın hızla şişmesi veya aşırı ağrı","Durumun hızla kötüleşmesi"];
+ if(sp==="Kedi")ac.splice(3,0,"Tuvalete gidip idrar yapamama (özellikle erkek kedilerde acildir)");
+ L.push("Şu durumlarda beklemeden kliniğe başvurun:",...ac.map(t=>"- "+t),"");
+ if(v.next)L.push("Kontrol tarihimiz: "+fmtDate(v.next)+".","");
+ L.push("Sorularınız olursa bize ulaşabilirsiniz.");
+ const who=[v.by,(typeof ME!=="undefined"&&ME&&typeof ME.clinic==="string")?ME.clinic:""].filter(Boolean).join(" · ");if(who)L.push(who);
+ L.push("","Not: Bu mesaj ön bilgilendirmedir. Kesin tanı ve tedavi kararı hekime aittir.");
+ return L.join("\n")}
+function vkOwnerBtn(v){const ac=document.getElementById("aic");if(!ac||document.getElementById("sm-b"))return;
+ const c=document.createElement("div");c.className="card omc";c.id="om-card";
+ c.innerHTML='<div class="omr"><div><b>Hasta sahibine bilgilendirme</b><span class="sub">Sade bir mesaj taslağı hazırlar. Kopyalayın, WhatsApp\'ta açın veya yazdırın.</span></div><button class="btn p" id="sm-b" type="button">Mesaj hazırla</button></div>';
+ ac.before(c);const b=c.querySelector("#sm-b");
+ b.onclick=()=>{const p=(P.find(x=>(x.visits||[]).includes(v)))||(RES&&RES.p)||{};
+  const m=vkModal("sml",`<h2 style="margin:0 0 4px">Hasta sahibine mesaj</h2><p class="lead" style="margin:6px 0 8px">Hasta sahibi adı ve telefonu bu metinde yer almaz. Göndermeden önce kendi bilginize göre değiştirin.</p><textarea id="sml-t" rows="14" aria-label="Mesaj metni"></textarea><div class="row" style="margin-top:10px"><button class="btn p" id="sml-c" type="button">Kopyala</button><button class="btn s" id="sml-w" type="button">WhatsApp'ta aç</button>${p&&!p.quick&&typeof ownerPrint==="function"?'<button class="btn s" id="sml-p" type="button">Yazdır</button>':""}<button class="btn s" type="button" data-x>Kapat</button></div>`,true);
+  const t=m.querySelector("#sml-t");t.value=ownerMsg(p,v);
+  m.querySelector("#sml-c").onclick=()=>{const x=t.value;(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>toast("Mesaj kopyalandı.")).catch(()=>{t.select();try{document.execCommand("copy");toast("Mesaj kopyalandı.")}catch(e){toast("Kopyalanamadı.")}})};
+  m.querySelector("#sml-w").onclick=()=>{window.open("https://wa.me/?text="+encodeURIComponent(t.value),"_blank","noopener")};
+  const pr=m.querySelector("#sml-p");if(pr)pr.onclick=()=>{m.hidden=true;ownerPrint(p,v)}}}
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const m=document.getElementById("sml");if(m&&!m.hidden)m.hidden=true});
+
+/* --- verileri indirme (CSV: Excel'de açılır) --- */
+const xpCell=c=>{if(c==null)return"";if(Array.isArray(c))c=c.join(", ");if(typeof c==="boolean")c=c?"Evet":"Hayır";c=String(c);if(/^[=+\-@\t\r]/.test(c)&&isNaN(+c))c="'"+c;return'"'+c.replace(/"/g,'""')+'"'};
+const xpCsv=(H,rows)=>"﻿"+[H.map(xpCell).join(";")].concat(rows.map(r=>r.map(xpCell).join(";"))).join("\r\n");
+function xpSave(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"text/csv;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+const xpDay=()=>typeof localDay==="function"?localDay():localDay();
+const xpLab=l=>Object.keys(l||{}).map(k=>(k[0]==="~"?k.slice(1):(typeof LAB!=="undefined"&&LAB[k]?LAB[k].n+(LAB[k].u?" ("+LAB[k].u+")":""):k))+": "+l[k]).join("; ");
+const xpVit=o=>Object.keys(o||{}).filter(k=>o[k]!==""&&o[k]!=null).map(k=>k+": "+o[k]).join("; ");
+function xpPatients(){const H=["Ad","Tür","Irk","Yaş (yıl)","Kilo (kg)","Cinsiyet","Kısırlaştırılmış","Sahip bilgisi","Uyarılar","Alerji","Kronik hastalık","Sürekli ilaç","Konsültasyon sayısı","Son muayene"];
+ return xpCsv(H,P.filter(p=>!p.quick).map(p=>{const h=p.history||{},ds=(p.visits||[]).map(v=>v.date).filter(Boolean).sort();return[p.name,p.species,p.breed,p.age,p.weight,p.sex,!!p.neut,p.owner,p.alerts,h.alerji,h.kronik,h.ilac,(p.visits||[]).length,ds[ds.length-1]||""]}))}
+function xpVisits(){const H=["Tarih","Hasta","Tür","Belirtiler","Anamnez","Vital bulgular","Tahliller","Aciliyet (YZ)","YZ 1. tanı","YZ 1. tanı %","YZ ilk üç tanı","Nihai tanı","Nihai tanı YZ ilk üçte mi","Doğruluk puanı (1-5)","Klinik not","Kontrol tarihi","Hekim"],R=[];
+ P.filter(p=>!p.quick).forEach(p=>(p.visits||[]).forEach(v=>{const a=v.ai||{},dd=a.ayirici||[],f=(v.final||"").trim().toLowerCase(),i3=dd.slice(0,3).some(d=>String(d.tani||"").trim().toLowerCase()===f);
+  R.push([v.date,p.name,p.species,v.sym,v.anam,xpVit(v.vit),xpLab(v.labs),a.aciliyet||"",dd[0]?dd[0].tani:"",dd[0]?dd[0].yuzde:"",dd.slice(0,3).map(d=>d.tani+" %"+d.yuzde),v.final,f&&dd.length?(i3?"Evet":"Hayır"):"",stGet(v)||"",v.note,v.next,v.by])}));
+ R.sort((x,y)=>String(y[0]).localeCompare(String(x[0])));return xpCsv(H,R)}
+function xpVax(){const H=["Hasta","Tür","Aşı","Uygulama tarihi","Sonraki tarih"],R=[];P.filter(p=>!p.quick).forEach(p=>(p.vax||[]).forEach(a=>R.push([p.name,p.species,a.n,a.d,a.next])));R.sort((x,y)=>String(y[3]).localeCompare(String(x[3])));return xpCsv(H,R)}
+function xpJson(){try{localStorage.setItem("vk_bk",String(Date.now()))}catch(e){}return JSON.stringify({exported:new Date().toISOString(),clinic:ME.clinic,patients:P.map(p=>({...p,media:(p.media||[]).map(({img,...r})=>r),visits:p.visits.map(v=>({...v,files:(v.files||[]).map(({img,...r})=>r)}))}))},null,1)}
+const _ra40=window.renderAcc;window.renderAcc=function(){_ra40.apply(this,arguments);try{const b=document.getElementById("v-acc");if(!b||b.querySelector("#xp-card")||!ME||ME.guest||!can("del"))return;
+ const c=document.createElement("div");c.className="card";c.id="xp-card";
+ c.innerHTML='<h2>Verilerimi indir</h2><p class="lead">Kliniğinizin kayıtlarını bilgisayarınıza indirin. Excel\'de açılır (Türkçe karakterler hazır). Dosyalarda hasta sahibi bilgisi bulunabilir; güvenli saklayın.</p><div class="xpg"><button class="btn s" id="xp-p" type="button">Hastalar (.csv)</button><button class="btn s" id="xp-v" type="button">Konsültasyonlar (.csv)</button><button class="btn s" id="xp-a" type="button">Aşılar (.csv)</button><button class="btn s" id="xp-j" type="button">Tam yedek (.json)</button></div><p class="note" id="xp-n"></p>';
+ const ref=b.querySelector("#av-card");if(ref)ref.after(c);else b.appendChild(c);
+ const run=(id,fn,name,type,lab)=>{c.querySelector(id).onclick=()=>{try{const n=P.filter(p=>!p.quick).length;if(!n&&id!=="#xp-j")return toast("İndirilecek kayıt yok.");xpSave(name+"-"+xpDay()+(type?".json":".csv"),fn(),type);toast(lab+" indirildi.")}catch(e){toast("İndirilemedi: "+(e.message||e))}}};
+ run("#xp-p",xpPatients,"hastalar",0,"Hasta listesi");run("#xp-v",xpVisits,"konsultasyonlar",0,"Konsültasyon listesi");run("#xp-a",xpVax,"asilar",0,"Aşı listesi");run("#xp-j",xpJson,"klinik-yedek","application/json","Tam yedek")}catch(e){}};
+
+/* --- pilot sahibi: istatistik ve yorum panelleri (yıldızlı) --- */
+async function statsPanel(){const e=$("#ost");if(!e)return;const r=await sb.rpc("pilot_stats");
+ if(r.error){e.innerHTML='<div class="empty"></div>';e.firstChild.textContent="Alınamadı: "+r.error.message;return}
+ const has=r.data.some(x=>"ort_yildiz" in x),H=["Klinik","Kullanıcı","Hasta","Konsültasyon","YZ kullanımı"].concat(has?["Ort. puan (5)","Puanlanan"]:["Beğeni","Beğenmeme"],["Nihai tanılı","İlk 1 tutan","İlk 3 tutan","Son kullanım"]),K=["klinik","kullanici","hasta","konsultasyon","ai_kullanimi"].concat(has?["ort_yildiz","puanlanan"]:["begeni","begenmeme"],["nihai_tanili","ilk1_tutan","ilk3_tutan","son_kullanim"]);
+ e.innerHTML=r.data.length?'<div style="overflow-x:auto"><table class="tbl"><tr>'+H.map(h=>`<th>${h}</th>`).join("")+"</tr>"+r.data.map(x=>"<tr>"+K.map(k=>`<td>${esc(k==="son_kullanim"&&x[k]?String(x[k]).slice(0,10):x[k]==null?"-":x[k])}</td>`).join("")+"</tr>").join("")+"</table></div>":'<div class="empty">Henüz klinik yok.</div>'}
+async function commentsPanel(){const e=$("#ocm");if(!e)return;const r=await sb.rpc("pilot_comments");
+ if(r.error){e.innerHTML='<div class="empty"></div>';e.firstChild.textContent="Alınamadı: "+r.error.message;return}
+ e.innerHTML=r.data.length?r.data.map(x=>`<div class="lgr"><b>${esc(x.klinik)}</b> ${x.yildiz?`<span class="stm" title="${esc(x.yildiz)}/5">${"★".repeat(x.yildiz)}${"☆".repeat(5-x.yildiz)}</span>`:x.puan>0?"👍":x.puan<0?"👎":""} <span class="sub" style="display:inline">${esc(String(x.tarih).slice(0,10))}</span><br>${esc(x.yorum)}</div>`).join(""):'<div class="empty">Henüz yorum yok.</div>'}
 </script>
 </body>
 </html>

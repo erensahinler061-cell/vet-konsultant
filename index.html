@@ -1515,36 +1515,27 @@ header.tb .hlpb{width:34px;padding:0;justify-content:center}header.tb .hlt{displ
 header.tb .hlpb::before,header.tb .hlpb::after{content:none!important}
 header.tb #syncst{margin:0 2px}
 .dm-n{margin:14px 0 0;font-size:13px;color:var(--mute);line-height:1.5;opacity:0;animation:fxin .5s ease 2.2s both}
-/* v39: Hakkında penceresi */
-.ln-abt{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.7);backdrop-filter:blur(8px);color:var(--pri);font:600 13.5px/1 inherit;font-family:inherit;cursor:pointer;transition:transform .18s,background .18s}
-.ln-abt:hover{background:#fff;transform:translateY(-1px)}
-.ln-abt-d{position:absolute;top:22px;right:24px;z-index:3}
-.ln-abt-m{display:none;margin-top:10px}
-@media (max-width:899px){.ln-abt-d{display:none}.ln-abt-m{display:inline-flex}}
-#abt{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:16px}
-#abt[hidden]{display:none}
-.abt-bg{position:absolute;inset:0;background:rgba(9,45,40,.38);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);animation:abtfade .35s ease both}
-@keyframes abtfade{from{opacity:0}}
-.abt-c{position:relative;width:min(640px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:28px 28px 22px;border-radius:26px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.7);box-shadow:0 30px 80px rgba(5,40,35,.35);outline:none;animation:abtpop .5s cubic-bezier(.2,.9,.3,1) both}
-@keyframes abtpop{from{opacity:0;transform:translateY(22px) scale(.97)}}
-.abt-x{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:var(--soft);color:var(--pri);font-size:22px;line-height:1;cursor:pointer}
-.abt-h{display:flex;gap:16px;align-items:flex-start;padding-right:30px}
-.abt-lg{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#0c7f73,#2fb7a2);color:#fff;box-shadow:0 8px 20px rgba(12,127,115,.35)}
-.abt-h h2{margin:2px 0 6px;font-size:22px;letter-spacing:-.01em}.abt-h p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.55}
-.abt-l{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
-.abt-l li{display:flex;gap:14px;align-items:flex-start;animation:abtrow .5s ease both;animation-delay:calc(.25s + var(--i)*.1s)}
-@keyframes abtrow{from{opacity:0;transform:translateY(10px)}}
-.abt-i{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--soft);color:var(--pri)}
-.abt-l b{font-size:15px}.abt-l p{margin:3px 0 0;color:var(--mute);font-size:13.8px;line-height:1.5}
-.abt-n{margin-top:18px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--pri) 8%,transparent);border:1px solid var(--line);animation:abtrow .5s ease both;animation-delay:.6s}
-.abt-n b{font-size:14px}.abt-n p{margin:4px 0 0;font-size:13.5px;line-height:1.55;color:var(--ink)}
-.abt-a{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-body.abt-open{overflow:hidden}
-@media (max-width:520px){.abt-c{padding:22px 18px 18px;border-radius:22px}.abt-h{flex-direction:column;gap:10px}.abt-a .btn{flex:1}}
-@media (prefers-reduced-motion:reduce){.abt-bg,.abt-c,.abt-l li,.abt-n{animation:none}}
-.fx-off .abt-bg,.fx-off .abt-c,.fx-off .abt-l li,.fx-off .abt-n{animation:none}
-#login .ln-art>.ln-abt-d{position:absolute;top:22px;right:24px;z-index:3}
-@media (max-width:899px){#login .ln-art>.ln-abt-d{display:none}}
+
+
+/* v39: giriş kartında sekmeli Hakkında */
+.dm-tabs{display:inline-flex;gap:2px;padding:3px;border-radius:99px;background:color-mix(in srgb,var(--pri) 9%,transparent)}
+.dm-tabs button{border:0;background:transparent;color:var(--mute);font:600 12.5px/1 inherit;font-family:inherit;padding:6px 12px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
+.dm-tabs button.on{background:var(--card);color:var(--pri);box-shadow:0 1px 4px rgba(12,80,70,.15)}
+.ln-demo.abm .dm-st,.ln-demo.abm .dm-t,.ln-demo.abm .dm-s{display:none}
+.dm-abt{margin-top:10px}.dm-abt[hidden]{display:none}
+.ab-st{display:flex;gap:6px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.ab-st button{border:0;background:none;padding:6px 4px;margin-right:8px;font:600 13px/1 inherit;font-family:inherit;color:var(--mute);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.ab-st button.on{color:var(--pri);border-bottom-color:var(--pri)}
+.ab-pg.in{animation:fxin .4s ease both}
+.ab-p{margin:0 0 9px;font-size:13px;line-height:1.5;color:var(--ink)}
+.ab-f{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.ab-f li{display:flex;gap:6px;align-items:flex-start;font-size:12.5px;line-height:1.35;color:var(--ink)}.ab-f svg{flex:none;margin-top:1px;color:var(--pri)}
+.ab-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.ab-l li{font-size:12.8px;line-height:1.45;color:var(--mute);padding-left:12px;position:relative}
+.ab-l li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--pri)}
+.ab-l b{color:var(--ink)}
+@media (max-width:420px){.ab-f{grid-template-columns:1fr}}
+.fx-off .ab-pg.in{animation:none}
 /* ===== v27 koyu tema ([data-theme="dark"] = [data-theme=dark] ve işletim sistemi koyu iken) ===== */
 [data-theme="dark"]{color-scheme:dark;--bg:#0d1b1a;--card:#132624;--ink:#e6f3f0;--mute:#9bb8b2;--line:#264743;--pri:#3fd0bd;--pri-ink:#062622;--soft:#163a36;--bar:#24504a;--c1:#3fd0bd;--shadow:none;--warn:#ffc46b;--warn-bg:#3a2a14;--sun-soft:#3a2f14}
 [data-theme="dark"] .hero{background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.1),transparent 42%),linear-gradient(120deg,#0b3f3a 0%,#0e6b60 100%);box-shadow:none}
@@ -1624,11 +1615,8 @@ body.abt-open{overflow:hidden}
 [data-theme="dark"] header.tb .hq{background:#173432;color:#3fd0bd}
 [data-theme="dark"] header.tb #srch kbd{background:#0d1b1a}
 [data-theme="dark"]{--mute:#aac7c0}
-[data-theme="dark"] .ln-abt{background:rgba(19,38,36,.7);color:#3fd0bd}[data-theme="dark"] .ln-abt:hover{background:#173432}
-[data-theme="dark"] .abt-bg{background:rgba(0,10,9,.55)}
-[data-theme="dark"] .abt-c{background:rgba(19,38,36,.88);border-color:rgba(63,208,189,.18);box-shadow:0 30px 80px rgba(0,0,0,.6)}
-[data-theme="dark"] .abt-i,[data-theme="dark"] .abt-x{background:#173432;color:#3fd0bd}
-[data-theme="dark"] .abt-n{background:rgba(63,208,189,.08)}
+[data-theme="dark"] .dm-tabs button.on{background:#173432;color:#3fd0bd}
+[data-theme="dark"] .dm-tabs{background:rgba(63,208,189,.1)}
 @media (prefers-color-scheme:dark){/* ===== v27 koyu tema (:root:not([data-theme="light"]) = [data-theme=dark] ve işletim sistemi koyu iken) ===== */
 :root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1b1a;--card:#132624;--ink:#e6f3f0;--mute:#9bb8b2;--line:#264743;--pri:#3fd0bd;--pri-ink:#062622;--soft:#163a36;--bar:#24504a;--c1:#3fd0bd;--shadow:none;--warn:#ffc46b;--warn-bg:#3a2a14;--sun-soft:#3a2f14}
 :root:not([data-theme="light"]) .hero{background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.1),transparent 42%),linear-gradient(120deg,#0b3f3a 0%,#0e6b60 100%);box-shadow:none}
@@ -1708,11 +1696,8 @@ body.abt-open{overflow:hidden}
 :root:not([data-theme="light"]) header.tb .hq{background:#173432;color:#3fd0bd}
 :root:not([data-theme="light"]) header.tb #srch kbd{background:#0d1b1a}
 :root:not([data-theme="light"]){--mute:#aac7c0}
-:root:not([data-theme="light"]) .ln-abt{background:rgba(19,38,36,.7);color:#3fd0bd}:root:not([data-theme="light"]) .ln-abt:hover{background:#173432}
-:root:not([data-theme="light"]) .abt-bg{background:rgba(0,10,9,.55)}
-:root:not([data-theme="light"]) .abt-c{background:rgba(19,38,36,.88);border-color:rgba(63,208,189,.18);box-shadow:0 30px 80px rgba(0,0,0,.6)}
-:root:not([data-theme="light"]) .abt-i,:root:not([data-theme="light"]) .abt-x{background:#173432;color:#3fd0bd}
-:root:not([data-theme="light"]) .abt-n{background:rgba(63,208,189,.08)}
+:root:not([data-theme="light"]) .dm-tabs button.on{background:#173432;color:#3fd0bd}
+:root:not([data-theme="light"]) .dm-tabs{background:rgba(63,208,189,.1)}
 }</style>
 <script>(function(){try{var RX=/^sb-.+-auth-token$/;if(localStorage.getItem("vk_rm")!=="1"){Object.keys(localStorage).forEach(function(k){if(RX.test(k))localStorage.removeItem(k)})}
 var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(function(k){return RX.test(k)});if(has)document.documentElement.classList.add("resume")}catch(e){}})()</script>
@@ -4597,27 +4582,27 @@ const _ra38=window.renderAcc;window.renderAcc=function(){_ra38.apply(this,argume
   if(nm&&ME&&!ME.guest){nm.querySelector("b").textContent=(ME.name||"").split(" ").slice(0,2).join(" ");nm.querySelector("small").textContent=ME.role||"";nm.hidden=false}else if(nm)nm.hidden=true}catch(e){}};
  const _s=window.show;window.show=function(v){const r=_s.apply(this,arguments);paint(v);return r};paint("dash")})();
 
-/* ---------- v39: giriş ekranı "Hakkında" penceresi ---------- */
-(function(){const lg=document.getElementById("login");if(!lg||document.getElementById("abt"))return;
- const I=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
- const rows=[["M4 20V10M10 20V4M16 20v-7M22 20H2","Genelden özele ayırıcı tanı","Önce hangi sistemin etkilendiğine bakar, sonra olası tanıları yüzdeyle sıralar. Her tanıyı doğrulayacak ve dışlayacak testleri önerir."],
- ["M12 3l10 18H2zM12 10v5M12 18h.01","Atlanmaması gerekenleri hatırlatır","Acil ve ciddi durumlar ayrıca belirtilir; aklınıza gelmeyen bir ihtimal kalmasın."],
- ["M3 21V9l9-5 9 5v12M9 21v-6h6v6","Kliniğinize özel kayıt","Hasta kayıtları, tahlil trendleri ve dosyalar yalnızca kendi kliniğinizde görünür."]];
- const el=document.createElement("div");el.id="abt";el.hidden=true;el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","abt-t");
- el.innerHTML=`<div class="abt-bg" data-abt-x></div><div class="abt-c" tabindex="-1"><button type="button" class="abt-x" data-abt-x aria-label="Kapat">×</button>
- <div class="abt-h"><span class="abt-lg"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.5" ry="4.5"/><circle cx="5.5" cy="10.5" r="2.2"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10.5" r="2.2"/></svg></span><div><h2 id="abt-t">Vet Konsültasyon hakkında</h2><p>Kedi ve köpek vakalarında bulgularınızı girin, saniyeler içinde yapay zekadan ikinci görüş alın. Karar her zaman hekimindir.</p></div></div>
- <ul class="abt-l">${rows.map(([d,t,x],i)=>`<li style="--i:${i}"><span class="abt-i">${I(`<path d="${d}"/>`)}</span><div><b>${t}</b><p>${x}</p></div></li>`).join("")}</ul>
- <div class="abt-n" style="--i:3"><b>Şu an nedir?</b><p>Birkaç meslektaş klinikle denenen, ücretsiz bir pilot sürümdür. Yapay zeka hata yapabilir; kesin tanı veya tedavi yerine geçmez. Hasta sahibinin adı ve telefonu yapay zekaya gönderilmez, görüntüler de gönderilmez. İlk haftalarda yalnızca sahte veya anonim vakalarla deneyin.</p></div>
- <div class="abt-a"><button type="button" class="btn p" id="abt-tour">Uygulamayı tanıyın</button><button type="button" class="btn s" data-abt-x>Kapat</button></div></div>`;
- document.body.appendChild(el);
- let last=null;const open=()=>{last=document.activeElement;el.hidden=false;document.body.classList.add("abt-open");setTimeout(()=>{const c=el.querySelector(".abt-c");c&&c.focus()},30)};
- const close=()=>{el.hidden=true;document.body.classList.remove("abt-open");try{last&&last.focus()}catch(e){}};
- el.addEventListener("click",e=>{if(e.target.closest("[data-abt-x]"))close()});
- document.addEventListener("keydown",e=>{if(!el.hidden&&e.key==="Escape"){e.stopPropagation();close()}},true);
- el.querySelector("#abt-tour").onclick=()=>{close();const t=document.getElementById("trb");if(t)t.click()};
- const mk=(cls)=>{const b=document.createElement("button");b.type="button";b.className=cls;b.innerHTML=`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Hakkında`;b.onclick=open;return b};
- const art=lg.querySelector(".ln-art");if(art){const d=mk("ln-abt ln-abt-d");d.id="abt-d";art.appendChild(d);const tour=art.querySelector(".ln-tour");const m=mk("ln-abt ln-abt-m");m.id="abt-m";if(tour)tour.insertAdjacentElement("afterend",m);else art.appendChild(m)}
- window.openAbout=open})();
+/* ---------- v39: giriş ekranında kompakt "Hakkında" (örnek vaka kartıyla sekmeli) ---------- */
+(function(){const card=document.querySelector("#login .ln-demo");if(!card||card.querySelector(".dm-tabs"))return;
+ const hd=card.querySelector(".dm-h"),lab=hd&&hd.querySelector("small");if(!hd||!lab)return;
+ const tabs=document.createElement("div");tabs.className="dm-tabs";tabs.setAttribute("role","tablist");
+ tabs.innerHTML='<button type="button" role="tab" class="on" data-pg="demo" aria-selected="true">Örnek vaka</button><button type="button" role="tab" data-pg="abt" aria-selected="false">Hakkında</button>';
+ lab.replaceWith(tabs);
+ const ck='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+ const F=["Genelden özele ayırıcı tanı","Doğrulayan ve dışlayan testler","Atlanmaması gerekenler","Hızlı konsültasyon","Hasta kayıtları ve tahlil trendleri","Takvim, aşı ve kontrol takibi","Ekip sohbeti ve vaka paylaşımı","Panel ve raporlar"];
+ const P1=`<p class="ab-p">Kedi ve köpek vakalarında bulgularınızı girin; yapay zeka saniyeler içinde ikinci görüş sunar. Karar her zaman hekimindir.</p><ul class="ab-f">${F.map(t=>`<li>${ck}${t}</li>`).join("")}</ul>`;
+ const P2='<ul class="ab-l"><li><b>Şifreli.</b> Bağlantı şifrelidir (HTTPS) ve veriler şifreli depolanır.</li><li><b>Kliniğe özel.</b> Her klinik yalnızca kendi kayıtlarını görür. Sohbeti yalnızca konuşmadaki kişiler okur.</li><li><b>Paylaşılmaz.</b> Sahip adı, telefon, görüntü ve dosyalar yapay zekaya gönderilmez.</li><li><b>Kalıcı arşiv değil.</b> Pilot sürümde vaka verileri uzun süreli kayıtlara alınmaz; pilot sürecinde silinebilir.</li></ul>';
+ const P3='<ul class="ab-l"><li><b>Ücretsiz model.</b> Genel amaçlı, ücretsiz bir yapay zeka dil modeli kullanılır; veteriner klinik verisiyle doğrulanmamıştır, hata yapabilir.</li><li><b>Yalnızca metin.</b> İlk sürümlerde görüntü ve dosya içeriğini incelemez. Görüntüde şüphelendiğiniz bulguları, yazılı görüntü bulgusu olarak ekleyebilirsiniz.</li><li><b>Kapsam.</b> Şimdilik kedi ve köpek. İlk haftalarda yalnızca sahte veya anonim vakalar girin.</li></ul>';
+ const ab=document.createElement("div");ab.className="dm-abt";ab.hidden=true;
+ ab.innerHTML=`<div class="ab-st" role="tablist"><button type="button" class="on" data-ab="0">Neler yapar</button><button type="button" data-ab="1">Gizlilik</button><button type="button" data-ab="2">Sınırlar</button></div><div class="ab-pg" id="ab-pg"></div>`;
+ card.appendChild(ab);
+ const pages=[P1,P2,P3],pg=ab.querySelector("#ab-pg");
+ const showAb=i=>{pg.innerHTML=pages[i];pg.classList.remove("in");void pg.offsetWidth;pg.classList.add("in");ab.querySelectorAll(".ab-st button").forEach(b=>b.classList.toggle("on",+b.dataset.ab===i))};
+ showAb(0);
+ const setPg=(k,ab_i)=>{const on=k==="abt";card.classList.toggle("abm",on);ab.hidden=!on;tabs.querySelectorAll("button").forEach(b=>{const s=b.dataset.pg===k;b.classList.toggle("on",s);b.setAttribute("aria-selected",s)});if(on&&ab_i!=null)showAb(ab_i)};
+ tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setPg(b.dataset.pg)});
+ ab.addEventListener("click",e=>{const b=e.target.closest(".ab-st button");if(b)showAb(+b.dataset.ab)});
+ window.openAbout=()=>setPg("abt",0)})();
 </script>
 </body>
 </html>

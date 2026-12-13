@@ -1,32 +1,15 @@
 {
- "name": "Vet Konsültasyon, Yapay Zeka Konsültasyon Sistemi",
- "short_name": "Vet Konsültasyon",
- "description": "Veteriner klinikleri için yapay zeka destekli konsültasyon ve hasta kayıt prototipi",
- "lang": "tr",
- "start_url": "./index.html",
- "scope": "./",
- "display": "standalone",
- "orientation": "any",
- "background_color": "#0a2533",
- "theme_color": "#0a2533",
- "icons": [
-  {
-   "src": "icons/icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icons/icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icons/icon-maskable-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "maskable"
-  }
- ]
+  "name": "Vet Konsültasyon",
+  "short_name": "Vet Konsültasyon",
+  "description": "Yapay zeka destekli veteriner ikinci görüş sistemi",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f3f6f7",
+  "theme_color": "#0b6e78",
+  "lang": "tr",
+  "icons": [
+    {"src": "logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
 }

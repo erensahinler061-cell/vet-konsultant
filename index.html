@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://nmywsxirpuzilhqvunhr.supabase.co; connect-src 'self' https://nmywsxirpuzilhqvunhr.supabase.co; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://nmywsxirpuzilhqvunhr.supabase.co; connect-src 'self' https://nmywsxirpuzilhqvunhr.supabase.co wss://nmywsxirpuzilhqvunhr.supabase.co; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Vet Konsültasyon · Yapay zeka ikinci görüş</title>
@@ -946,6 +946,165 @@ body.tr-open{overflow:hidden}
 .es2 .steps3 li b{color:var(--ink)}
 .es2 .tourlink{display:inline-flex;align-items:center;gap:7px;margin-top:12px;color:var(--pri);font-weight:700;font-size:14px;background:none;border:0;cursor:pointer;padding:6px 10px;border-radius:10px}.es2 .tourlink:hover{background:var(--soft)}
 @media(min-width:861px){.hero{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:26px 30px}.hero>div:not(.hs){text-align:left;margin:0}.hero .hs{margin:0}.hero h2{margin:0 0 4px}}
+/* ===== v30: klinik içi sohbet ===== */
+.nv[hidden]{display:none!important}
+.nv .nbadge[hidden],.nbadge[hidden]{display:none}
+#tabs .nv .nbadge{position:absolute;top:0;left:calc(50% + 6px);margin:0;min-width:17px;height:17px;font-size:10.5px;box-shadow:0 0 0 2px var(--card)}
+#side .nv .nbadge{margin-left:auto}
+.ch{--chh:calc(100dvh - 118px);display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);height:var(--chh);min-height:480px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.ch-l{min-width:0;display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,var(--bg))}
+.ch-lh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 14px 8px}
+.ch-lh h2{margin:0;font-size:20px;line-height:1.1}.ch-lh small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.ch-ha{display:flex;gap:6px;align-items:center}
+.chib{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;border:0;background:transparent;color:var(--mute);cursor:pointer;flex:none;text-decoration:none}
+.chib:hover{background:var(--soft);color:var(--pri)}.chib:focus-visible,.chr:focus-visible,.cht:focus-visible{outline:2px solid var(--pri);outline-offset:-2px}
+.chib .bi,.chib svg{width:21px;height:21px}
+.ch-s{position:relative;margin:2px 12px 8px}.ch-s>svg{position:absolute;left:11px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--mute);pointer-events:none}
+.ch-s input{width:100%;box-sizing:border-box;padding:10px 12px 10px 36px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14.5px}
+.ch-nt{display:flex;align-items:center;gap:10px;margin:0 12px 8px;padding:9px 10px;border-radius:14px;background:var(--sun-soft);color:var(--ink)}
+.ch-nt[hidden]{display:none}.ch-nt>span:first-child{display:grid;place-items:center;color:#a45a0a}.ch-nt div{flex:1;min-width:0}.ch-nt b{display:block;font-size:13.5px}.ch-nt small{color:var(--mute);font-size:12px}
+.ch-ls{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:12px}
+.ch-h{margin:12px 16px 4px;font-size:12.5px;font-weight:700;color:var(--mute);letter-spacing:.02em}.ch-h small{font-weight:500;margin-left:4px}
+.chr,.cht{display:flex;align-items:center;gap:11px;width:100%;box-sizing:border-box;padding:10px 14px;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;border-radius:0}
+.chr:hover,.cht:hover{background:var(--soft)}.chr.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--pri)}
+.cht.static{cursor:default}.cht.static:hover{background:transparent}.cht:disabled{opacity:.5}
+.chr-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.chr-t{display:flex;gap:8px;align-items:baseline;justify-content:space-between}.chr-t b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chr-t time{font-size:11.5px;color:var(--mute);flex:none}.chr.un .chr-t time{color:var(--pri);font-weight:700}
+.chr-s{display:flex;align-items:center;gap:6px}.chr-p{flex:1;min-width:0;font-size:13.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chr-p b{font-weight:600;color:var(--ink)}
+.chr.un .chr-p{color:var(--ink);font-weight:500}
+.chr-n{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--pri);color:var(--pri-ink);font-weight:700;font-size:11.5px;line-height:20px;text-align:center;font-style:normal;box-sizing:border-box}
+.chr-n.mute{background:var(--mute)}.chr-m{display:grid;place-items:center;color:var(--mute);font-style:normal}.chr-m svg{width:15px;height:15px}
+.cht>span:last-child,.chpk>span:last-of-type{min-width:0;flex:1}.cht b,.chpk b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cht small,.chpk small{display:block;color:var(--mute);font-size:12.5px}
+.chyon{font-style:normal;font-size:11px;font-weight:600;background:var(--soft);color:var(--pri);padding:1px 7px;border-radius:8px;margin-left:4px}
+/* avatar */
+.cha{position:relative;flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;--ah:170;background:hsl(var(--ah) 52% 85%);color:hsl(var(--ah) 60% 20%);font-size:15px}
+.cha b{font-weight:700;line-height:1;display:grid;place-items:center}.cha svg{width:22px;height:22px}
+.cha.c0{--ah:168}.cha.c1{--ah:205}.cha.c2{--ah:262}.cha.c3{--ah:330}.cha.c4{--ah:18}.cha.c5{--ah:42}.cha.c6{--ah:92}.cha.c7{--ah:235}
+.cha.chk{background:linear-gradient(135deg,#0c7f73,#4cc4a8);color:#fff;border-radius:14px}.cha.cg{border-radius:14px}
+.cha.sm{width:32px;height:32px;font-size:12px}.cha.sm svg{width:17px;height:17px}.cha.lg{width:64px;height:64px;font-size:22px}.cha.lg svg{width:30px;height:30px}.cha.gap{visibility:hidden}
+.chdot{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#9aa9a6;border:2px solid var(--card);box-sizing:border-box}.chdot.on{background:#22c55e}
+.cha.sm .chdot{width:10px;height:10px}
+.chn.c0{--ah:168}.chn.c1{--ah:205}.chn.c2{--ah:262}.chn.c3{--ah:330}.chn.c4{--ah:18}.chn.c5{--ah:42}.chn.c6{--ah:92}.chn.c7{--ah:235}
+.chn{--ah:170;color:hsl(var(--ah) 60% 30%);font-size:12.5px;font-weight:700;margin-bottom:2px}
+/* sağ taraf */
+.ch-r{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg)}
+.ch-r.drop::after{content:"Bırakın, gönderilsin";position:absolute;inset:8px;z-index:20;display:grid;place-items:center;border:2px dashed var(--pri);border-radius:16px;background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--pri);font-weight:700;font-size:17px}
+.ch-em{margin:auto;max-width:360px;text-align:center;padding:24px}.ch-em h3{margin:10px 0 6px;font-size:20px}.ch-em p{color:var(--mute);margin:0 0 8px}.ch-pets svg{max-width:180px;height:auto;opacity:.9}
+.ch-priv{display:flex;gap:6px;align-items:center;justify-content:center;font-size:12.5px}.ch-priv svg{width:15px;height:15px;flex:none}
+.ch-th{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line);flex:none}
+.ch-tt{flex:1;min-width:0}.ch-tt b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch-tt small{display:block;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-tt small .on{color:#16a34a;font-weight:600}.ch-ta{display:flex;gap:2px}
+.ch-back{display:none}
+.ch-sr{background:var(--card);border-bottom:1px solid var(--line);flex:none}.ch-sr[hidden]{display:none}
+.chsr-i{display:flex;align-items:center;gap:6px;padding:6px 10px;color:var(--mute)}.chsr-i>svg{width:18px;height:18px;flex:none}.chsr-i input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:8px 4px;min-width:0}.chsr-i input:focus{outline:none}
+.chsr-r{max-height:210px;overflow:auto}.chsr-r button{display:grid;grid-template-columns:1fr auto;gap:0 8px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:transparent;color:inherit;padding:8px 14px;cursor:pointer;font:inherit}
+.chsr-r button:hover{background:var(--soft)}.chsr-r b{font-size:13px}.chsr-r time{font-size:11.5px;color:var(--mute)}.chsr-r span{grid-column:1/-1;font-size:13.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-ms{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 14px 8px;display:flex;flex-direction:column;gap:2px;scroll-behavior:auto}
+.ch-ms:focus{outline:none}
+.chnote{display:flex;gap:8px;align-items:flex-start;align-self:center;max-width:430px;margin:8px 0 10px;padding:8px 12px;border-radius:12px;background:var(--sun-soft);color:var(--mute);font-size:12.5px;line-height:1.4;text-align:center}.chnote svg{width:15px;height:15px;flex:none;margin-top:1px}
+.chmore2{text-align:center;padding:6px}
+.chday{display:flex;justify-content:center;margin:10px 0 6px;position:sticky;top:0;z-index:2}.chday span{background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--line);color:var(--mute);font-size:12px;font-weight:600;padding:3px 12px;border-radius:999px}
+.chsys{display:flex;justify-content:center;margin:6px 0}.chsys span{font-size:12.5px;color:var(--mute);background:var(--soft);padding:3px 12px;border-radius:999px}
+.chnewd{display:flex;align-items:center;gap:10px;margin:8px 0;color:var(--pri);font-size:12px;font-weight:700}.chnewd::before,.chnewd::after{content:"";flex:1;height:1px;background:var(--pri);opacity:.4}
+.chempty{margin:auto;text-align:center;color:var(--mute)}.chempty b{display:block;color:var(--ink)}
+/* ileti baloncukları */
+.chm{display:flex;align-items:flex-end;gap:6px;position:relative;margin-top:1px;max-width:100%;flex-wrap:wrap}.chm.st{margin-top:8px}
+.chm.mine{justify-content:flex-end}.chm.their{justify-content:flex-start}
+.chb{position:relative;max-width:min(78%,560px);min-width:56px;padding:7px 11px 5px;border-radius:16px;line-height:1.42;font-size:15px;overflow-wrap:anywhere;box-shadow:0 1px 1.5px rgba(10,50,45,.08)}
+.chm.mine .chb{background:#d3f3e8;color:#0d2f2a;border-bottom-right-radius:5px}.chm.their .chb{background:var(--card);color:var(--ink);border-bottom-left-radius:5px;border:1px solid var(--line)}
+.chm.mine:not(.st) .chb{border-top-right-radius:7px}.chm.their:not(.st) .chb{border-top-left-radius:7px}
+.chm.pend .chb{opacity:.78}.chm.bad .chb{background:var(--bad-bg);color:var(--bad)}
+.chm.del .chb{font-style:italic;color:var(--mute);background:transparent;border:1px dashed var(--line);box-shadow:none}.chm.del .chb i{display:inline-grid;vertical-align:-3px;margin-right:2px}.chm.del svg{width:15px;height:15px}
+.chtx{white-space:normal}.chtx a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.chmt{display:flex;align-items:center;justify-content:flex-end;gap:3px;font-size:11px;color:var(--mute);margin-top:1px;float:right;margin-left:12px;padding-top:3px}.chm.mine .chmt{color:#4a7a70}
+.chb::after{content:"";display:block;clear:both}
+.chb time{display:block;text-align:right;font-size:11px;color:var(--mute);font-style:normal}
+.chtk{display:inline-grid;place-items:center;color:#7a9a93}.chtk svg{width:16px;height:16px}.chtk.read{color:#1d9bf0}.chtk.part{color:#5b9fd0}.chtk.wait svg{width:12px;height:12px}.chtk[data-ch]{cursor:pointer}
+.chmo{opacity:0;width:28px;height:28px;border-radius:50%;border:0;background:var(--card);color:var(--mute);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12);order:2;transition:opacity .12s}
+.chm.mine .chmo{order:-1}.chm:hover .chmo,.chmo:focus-visible{opacity:1}.chmo svg{width:16px;height:16px}
+@media (pointer:coarse){.chmo{display:none}}
+.chq{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--pri);background:color-mix(in srgb,var(--pri) 9%,transparent);color:inherit;padding:4px 8px;border-radius:7px;margin-bottom:5px;cursor:pointer;font:inherit}
+.chq b{display:block;font-size:12.5px;color:var(--pri)}.chq span{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46ch}
+.chfail{flex-basis:100%;text-align:right;font-size:12.5px;color:var(--bad)}.chfail svg{width:14px;height:14px;vertical-align:-2px}.chfail button{border:0;background:none;color:var(--pri);font:inherit;font-weight:600;cursor:pointer;padding:0;text-decoration:underline}
+.chup{height:3px;border-radius:2px;background:rgba(0,0,0,.1);margin:6px 0 2px;overflow:hidden}.chup i{display:block;height:100%;background:var(--pri);transition:width .3s}
+.flash .chb{animation:chfl 1.6s ease}@keyframes chfl{0%,40%{box-shadow:0 0 0 3px var(--pri)}100%{box-shadow:0 1px 1.5px rgba(10,50,45,.08)}}
+/* tepkiler */
+.chrxs{display:flex;gap:4px;flex-wrap:wrap;margin:5px 0 1px}.chrx{display:inline-flex;gap:3px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:1px 7px;font-size:13px;cursor:pointer;color:var(--ink)}.chrx b{font-size:11.5px;font-weight:600}.chrx.me{border-color:var(--pri);background:var(--soft)}
+/* görüntüler */
+.chimgs{display:grid;gap:3px;margin:1px 0 4px;border-radius:12px;overflow:hidden;width:min(300px,64vw)}.chimgs.n1{grid-template-columns:1fr}.chimgs.n2{grid-template-columns:1fr 1fr}.chimgs.n3,.chimgs.n4{grid-template-columns:1fr 1fr}
+.chimg{position:relative;padding:0;border:0;background:var(--soft);cursor:zoom-in;aspect-ratio:1;display:block;overflow:hidden}.chimgs.n1 .chimg{aspect-ratio:4/3}.chimgs.n3 .chimg:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.chimg img{width:100%;height:100%;object-fit:cover;display:block}.chimg.ld{animation:chpulse 1.2s ease infinite}.chimg.bad::after{content:"Görüntü yüklenemedi";position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--mute);background:var(--soft)}
+@keyframes chpulse{50%{opacity:.55}}
+.chtag{position:absolute;left:6px;top:6px;background:rgba(10,30,28,.72);color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:8px;backdrop-filter:blur(4px)}
+.chfile{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--soft);color:inherit;padding:8px 10px;border-radius:12px;margin:2px 0 4px;cursor:pointer;font:inherit;min-width:210px}
+.chfi{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#fde8e6;color:#c2352b;flex:none}.chfi svg{width:20px;height:20px}.chfile b{display:block;font-size:14px;word-break:break-all}.chfile small{color:var(--mute);font-size:12px}
+/* vaka kartı */
+.chcase{width:min(340px,70vw);margin:1px 0 4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.chc-h{display:flex;gap:10px;align-items:center}.chc-h>div{flex:1;min-width:0}.chc-h b{display:block;font-size:15px}.chc-h small{display:block;color:var(--mute);font-size:12.5px}.chc-h .pill{margin:0;flex:none}
+.chc-t{display:flex;gap:4px;flex-wrap:wrap}.chc-t span{font-size:12px;background:var(--soft);color:var(--pri);padding:2px 8px;border-radius:8px}
+.chc-dx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}.chc-dx li{display:grid;grid-template-columns:minmax(0,1fr) 54px 36px;gap:8px;align-items:center;font-size:13px}.chc-dx li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chc-dx li i{height:6px;border-radius:3px;background:var(--bar);position:relative;overflow:hidden}.chc-dx li i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--pri);border-radius:3px}.chc-dx b{text-align:right;font-size:12.5px}
+.chc-o{margin:0;font-size:13px;color:var(--mute);line-height:1.4}.chc-a{display:flex;gap:6px;justify-content:flex-end}
+/* alt: yazıyor, yanıt, tepsi, yazım alanı */
+.ch-dn{position:absolute;right:16px;bottom:78px;z-index:6;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:8px 12px;background:var(--pri);color:var(--pri-ink);font-weight:600;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}.ch-dn[hidden]{display:none}.ch-dn svg{width:17px;height:17px}.ch-dn span:empty{display:none}
+.ch-typ{padding:2px 18px 4px;font-size:12.5px;color:var(--mute);flex:none;min-height:0}.ch-typ[hidden]{display:none}
+.chdots{display:inline-flex;gap:3px;vertical-align:middle}.chdots i{width:5px;height:5px;border-radius:50%;background:var(--mute);animation:chdot 1.1s infinite}.chdots i:nth-child(2){animation-delay:.15s}.chdots i:nth-child(3){animation-delay:.3s}@keyframes chdot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-3px);opacity:1}}
+.ch-rp{display:flex;align-items:center;gap:10px;margin:0 10px;padding:6px 6px 6px 10px;border-left:3px solid var(--pri);background:var(--card);border-radius:10px 10px 0 0;flex:none}.ch-rp[hidden]{display:none}
+.ch-rp>div{flex:1;min-width:0}.ch-rp b{display:block;font-size:12.5px;color:var(--pri)}.ch-rp span{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chrp-i{display:grid;place-items:center;color:var(--pri)}.chrp-i svg{width:18px;height:18px}
+.ch-tray{margin:0 10px;padding:8px;background:var(--card);border-radius:12px 12px 0 0;border:1px solid var(--line);border-bottom:0;flex:none}.ch-tray[hidden]{display:none}
+.chtr-i{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}.chtr{position:relative;flex:none;width:68px;height:68px;border-radius:10px;overflow:hidden;background:var(--soft)}.chtr img{width:100%;height:100%;object-fit:cover}.chtr.pdf{width:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;color:#c2352b}.chtr.pdf small{color:var(--mute);font-size:10.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chtr.pdf svg{width:22px;height:22px}
+.chtr button{position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(10,30,28,.75);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}.chtr button svg{width:13px;height:13px}
+.chtr-t{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}.chtr-t small{color:var(--mute);font-size:12px;margin-right:2px}
+.ch-cmp{display:flex;align-items:flex-end;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);flex:none}
+.ch-cmp textarea{flex:1;min-width:0;resize:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:10px 14px;font:inherit;font-size:15.5px;line-height:1.35;max-height:150px;box-sizing:border-box}
+.ch-cmp textarea:focus{outline:2px solid var(--pri);outline-offset:-1px;border-color:transparent}
+.ch-snd{flex:none;width:42px;height:42px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--soft);color:var(--mute);cursor:pointer;transition:background .15s,transform .15s}.ch-snd.on{background:var(--pri);color:var(--pri-ink)}.ch-snd.on:active{transform:scale(.92)}.ch-snd:disabled{cursor:default}.ch-snd svg{width:20px;height:20px}
+/* menü */
+.chmenu{position:absolute;z-index:30;min-width:200px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.22);padding:6px;display:flex;flex-direction:column}
+.chmenu.up{transform:none}.chmenu button{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:inherit;font:inherit;font-size:14.5px;padding:10px 12px;border-radius:9px;cursor:pointer;text-align:left}.chmenu button:hover{background:var(--soft)}.chmenu button svg{width:18px;height:18px;color:var(--mute)}.chmenu .dng{color:var(--bad)}.chmenu .dng svg{color:var(--bad)}
+.chem{display:flex;gap:2px;padding:2px 2px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}.chmenu .chem button{padding:5px 6px;font-size:20px;border-radius:50%;line-height:1}
+/* bildirim kutusu */
+.chtoast{position:fixed;z-index:70;right:16px;top:16px;display:flex;gap:10px;align-items:center;max-width:340px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.22);cursor:pointer;font:inherit;transform:translateY(-130%);opacity:0;transition:transform .25s,opacity .25s;pointer-events:none}
+.chtoast.on{transform:none;opacity:1;pointer-events:auto}.chtoast b{display:block;font-size:14px}.chtoast small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}.chtoast-i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--pri);flex:none}.chtoast-i svg{width:18px;height:18px}
+.chspin{width:28px;height:28px;margin:0 auto 10px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--pri);animation:chsp .8s linear infinite}@keyframes chsp{to{transform:rotate(360deg)}}
+.chsk{display:flex;flex-direction:column;gap:10px;padding:20px}.chsk i{height:38px;border-radius:14px;background:var(--soft);animation:chpulse 1.2s ease infinite;width:62%}.chsk i:nth-child(2){align-self:flex-end;width:48%}.chsk i:nth-child(3){width:70%}
+/* pencereler */
+.chpks{display:flex;flex-direction:column;max-height:46vh;overflow-y:auto;margin:6px -6px}.chpk{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;cursor:pointer}.chpk:hover{background:var(--soft)}.chpk input{width:20px;height:20px;accent-color:var(--pri);flex:none}
+.cht.static{padding:8px 6px}.cht .btn,.chpk .btn{width:auto;flex:none;min-height:34px}.chinf-h{display:flex;gap:14px;align-items:center;margin:4px 0 14px}.chinf-a{margin-top:12px}.chinf-a .btn{flex:1}
+.chsw{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}.chsw:first-of-type{border-top:0}.chsw input{width:20px;height:20px;margin-top:2px;accent-color:var(--pri);flex:none}.chsw b{display:block;font-size:15px}.chsw small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.chsh-l{display:flex;flex-direction:column;max-height:44vh;overflow-y:auto;margin:8px -6px}.chcp-p{display:flex;gap:10px;align-items:center;margin-bottom:10px}.chcp-p>div{flex:1}.chcp-p small{display:block;color:var(--mute)}
+#chnw .seg2,#chcp .seg2{margin-bottom:10px}#chnw .seg2 button{flex:1;border:0;background:none;padding:10px;font:inherit;font-weight:600;color:var(--mute);border-bottom:2px solid transparent;cursor:pointer}#chnw .seg2 button[aria-pressed="true"]{color:var(--pri);border-bottom-color:var(--pri)}
+.dngb{background:var(--bad)!important;color:#fff!important;border-color:transparent!important}.btn.dng{color:var(--bad)}
+/* büyütücü */
+body.chlb-open{overflow:hidden}
+.chlb{position:fixed;inset:0;z-index:90;background:#05100f;color:#e8f3f1;display:flex;flex-direction:column;touch-action:none}
+.chlb-t{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:linear-gradient(#000a,transparent);position:absolute;inset:0 0 auto 0;z-index:3}
+.chlb-t b{display:block;font-size:15px}.chlb-t small{display:block;font-size:12.5px;opacity:.75;max-width:60vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chlb .chib{color:#e8f3f1;background:rgba(255,255,255,.1)}.chlb .chib:hover{background:rgba(255,255,255,.22);color:#fff}.chlb-b{display:flex;gap:8px}
+.chlb-s{flex:1;display:grid;place-items:center;overflow:hidden;cursor:zoom-in;user-select:none}.chlb-s.zm{cursor:grab}
+.chlb-s img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;will-change:transform,filter;transition:opacity .2s;-webkit-user-drag:none}.chlb-s img.ld{opacity:.55}
+.chlb-n{position:absolute;top:50%;z-index:3;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}.chlb-n:hover{background:rgba(255,255,255,.25)}.chlb-n.p{left:12px}.chlb-n.n{right:12px}.chlb-n.n svg{transform:scaleX(-1)}.chlb-n[hidden]{display:none}
+.chlb-c{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#000b);position:absolute;inset:auto 0 0 0;z-index:3}
+.chlb-c label{color:#cfe3df;display:flex;align-items:center;gap:8px;font-size:12.5px}.chlb-c input[type=range]{width:min(110px,26vw);accent-color:#3fd0bd}
+.chlb .chip{background:rgba(255,255,255,.12);color:#fff}.chlb .chip[aria-pressed="true"]{background:#3fd0bd;color:#062622}.chlb-z{display:flex;gap:6px}
+@media (pointer:coarse){.chlb-n{display:none}}
+/* mobil: liste ve ileti ekranı ayrı */
+@media (max-width:899px){
+ .ch{--chh:calc(100dvh - 190px);grid-template-columns:minmax(0,1fr);border-radius:16px}
+ .ch:not(.chth) .ch-r{display:none}.ch.chth .ch-l{display:none}
+ .ch-back{display:inline-grid}
+ body.chat-th #tabs,body.chat-th .tbr,body.chat-th header.top,body.chat-th #topbar{display:none!important}
+ body.chat-th .ch{position:fixed;inset:0;height:auto;min-height:0;border:0;border-radius:0;z-index:40;box-shadow:none}
+ body.chat-th .ch-r{position:absolute;inset:0;height:100dvh}
+ .chb{max-width:84%}
+ .chimgs,.chcase{width:min(300px,72vw)}
+ .chtoast{right:10px;left:10px;top:calc(10px + env(safe-area-inset-top,0px));max-width:none}
+ .chtoast small{max-width:70vw}
+ .ch-dn{bottom:72px}
+ .ch-cmp textarea{font-size:16px}
+ .chmenu{min-width:180px}
+}
+@media (prefers-reduced-motion:reduce){.chimg.ld,.chsk i,.chspin,.chdots i{animation:none}.chtoast{transition:none}}
 /* ===== v27 koyu tema ([data-theme="dark"] = [data-theme=dark] ve işletim sistemi koyu iken) ===== */
 [data-theme="dark"]{color-scheme:dark;--bg:#0d1b1a;--card:#132624;--ink:#e6f3f0;--mute:#9bb8b2;--line:#264743;--pri:#3fd0bd;--pri-ink:#062622;--soft:#163a36;--bar:#24504a;--c1:#3fd0bd;--shadow:none;--warn:#ffc46b;--warn-bg:#3a2a14;--sun-soft:#3a2f14}
 [data-theme="dark"] .hero{background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.1),transparent 42%),linear-gradient(120deg,#0b3f3a 0%,#0e6b60 100%);box-shadow:none}
@@ -973,6 +1132,19 @@ body.tr-open{overflow:hidden}
 [data-theme="dark"] #main,[data-theme="dark"] #v-dash{background-image:radial-gradient(60% 40% at 100% 0%,rgba(63,208,189,.08),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(63,208,189,.06),transparent 70%)}
 [data-theme="dark"] .btn.p{background:linear-gradient(180deg,#3fd0bd,#2bb5a2);color:#062622}
 [data-theme="dark"] .card{box-shadow:none}
+[data-theme="dark"] .cha{background:hsl(var(--ah) 32% 24%);color:hsl(var(--ah) 70% 84%)}
+[data-theme="dark"] .cha.chk{background:linear-gradient(135deg,#0e6b60,#17917f);color:#fff}
+[data-theme="dark"] .chn{color:hsl(var(--ah) 70% 72%)}
+[data-theme="dark"] .chm.mine .chb{background:#14463f;color:#e6f6f2}
+[data-theme="dark"] .chm.mine .chmt{color:#8fc6bb}
+[data-theme="dark"] .chm.their .chb{background:#17302d;border-color:#264743}
+[data-theme="dark"] .ch-r{background:#0d1b1a}
+[data-theme="dark"] .chnote,[data-theme="dark"] .ch-nt{background:#3a2f14;color:#e9d6a8}[data-theme="dark"] .ch-nt>span:first-child{color:#ffc46b}
+[data-theme="dark"] .chfi{background:#4a1f1c;color:#ff9d8f}[data-theme="dark"] .chtr.pdf{color:#ff9d8f}
+[data-theme="dark"] .chtk{color:#7fa9a1}[data-theme="dark"] .chtk.read{color:#4cb3ff}
+[data-theme="dark"] .chmenu,[data-theme="dark"] .chtoast{box-shadow:0 10px 32px rgba(0,0,0,.55)}
+[data-theme="dark"] .chdot{border-color:var(--card)}
+[data-theme="dark"] .chm.del .chb{background:transparent!important}
 @media (prefers-color-scheme:dark){/* ===== v27 koyu tema (:root:not([data-theme="light"]) = [data-theme=dark] ve işletim sistemi koyu iken) ===== */
 :root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1b1a;--card:#132624;--ink:#e6f3f0;--mute:#9bb8b2;--line:#264743;--pri:#3fd0bd;--pri-ink:#062622;--soft:#163a36;--bar:#24504a;--c1:#3fd0bd;--shadow:none;--warn:#ffc46b;--warn-bg:#3a2a14;--sun-soft:#3a2f14}
 :root:not([data-theme="light"]) .hero{background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.1),transparent 42%),linear-gradient(120deg,#0b3f3a 0%,#0e6b60 100%);box-shadow:none}
@@ -1000,6 +1172,19 @@ body.tr-open{overflow:hidden}
 :root:not([data-theme="light"]) #main,:root:not([data-theme="light"]) #v-dash{background-image:radial-gradient(60% 40% at 100% 0%,rgba(63,208,189,.08),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(63,208,189,.06),transparent 70%)}
 :root:not([data-theme="light"]) .btn.p{background:linear-gradient(180deg,#3fd0bd,#2bb5a2);color:#062622}
 :root:not([data-theme="light"]) .card{box-shadow:none}
+:root:not([data-theme="light"]) .cha{background:hsl(var(--ah) 32% 24%);color:hsl(var(--ah) 70% 84%)}
+:root:not([data-theme="light"]) .cha.chk{background:linear-gradient(135deg,#0e6b60,#17917f);color:#fff}
+:root:not([data-theme="light"]) .chn{color:hsl(var(--ah) 70% 72%)}
+:root:not([data-theme="light"]) .chm.mine .chb{background:#14463f;color:#e6f6f2}
+:root:not([data-theme="light"]) .chm.mine .chmt{color:#8fc6bb}
+:root:not([data-theme="light"]) .chm.their .chb{background:#17302d;border-color:#264743}
+:root:not([data-theme="light"]) .ch-r{background:#0d1b1a}
+:root:not([data-theme="light"]) .chnote,:root:not([data-theme="light"]) .ch-nt{background:#3a2f14;color:#e9d6a8}:root:not([data-theme="light"]) .ch-nt>span:first-child{color:#ffc46b}
+:root:not([data-theme="light"]) .chfi{background:#4a1f1c;color:#ff9d8f}:root:not([data-theme="light"]) .chtr.pdf{color:#ff9d8f}
+:root:not([data-theme="light"]) .chtk{color:#7fa9a1}:root:not([data-theme="light"]) .chtk.read{color:#4cb3ff}
+:root:not([data-theme="light"]) .chmenu,:root:not([data-theme="light"]) .chtoast{box-shadow:0 10px 32px rgba(0,0,0,.55)}
+:root:not([data-theme="light"]) .chdot{border-color:var(--card)}
+:root:not([data-theme="light"]) .chm.del .chb{background:transparent!important}
 }</style>
 <script>(function(){try{var RX=/^sb-.+-auth-token$/;if(localStorage.getItem("vk_rm")!=="1"){Object.keys(localStorage).forEach(function(k){if(RX.test(k))localStorage.removeItem(k)})}
 var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(function(k){return RX.test(k)});if(has)document.documentElement.classList.add("resume")}catch(e){}})()</script>
@@ -1071,7 +1256,7 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
    </form>
    <div class="ln-or"><span>veya</span></div><button class="btn s" id="lg" type="button" style="width:100%">Misafir olarak dene (kayıt yok)</button><p class="ln-gn">Misafir modunda hasta kaydı tutulmaz; yalnızca hızlı konsültasyon alabilirsiniz. Günlük hakkınız sınırlıdır.</p>
    <p class="ln-foot" id="lforg"></p><p class="ln-foot"><a href="#" data-legal>Kullanım koşulları ve aydınlatma</a></p>
-   <p class="ln-foot">Pilot sürüm: gerçek hasta sahibi bilgisi girmeyin. Şimdilik yalnızca kedi ve köpek vakaları desteklenir. <span style="opacity:.7">Sürüm: pilot-v29</span></p>
+   <p class="ln-foot">Pilot sürüm: gerçek hasta sahibi bilgisi girmeyin. Şimdilik yalnızca kedi ve köpek vakaları desteklenir. <span style="opacity:.7">Sürüm: pilot-v30</span></p>
   </div>
   <div class="ln-more"><h3>Nasıl çalışır?</h3><ol class="ln-st"><li><b>Bulguları girin</b><span>Anamnez, muayene, tahlil ve görüntüleme bulgularını yazın.</span></li><li><b>İkinci görüşü alın</b><span>Yapay zeka olası tanıları yüzdeleriyle ve atlanmaması gerekenlerle sıralar.</span></li><li><b>Siz karar verin</b><span>Sonuç yalnızca destektir; tanı ve tedavi kararı hekime aittir.</span></li></ol><h3>Güvenlik ve sınırlar</h3><ul class="ln-sf"><li>Her klinik yalnızca kendi kayıtlarını görür.</li><li>Hasta sahibinin adı ve telefonu yapay zekaya gönderilmez.</li><li>Görüntüler yapay zekaya gönderilmez; yalnızca yazdığınız bulgular değerlendirilir.</li><li>Pilot süresince kullanım kayıtları (bulgular, sonuçlar, IP ve yaklaşık konum) iyileştirme için saklanır.</li><li>Şimdilik yalnızca kedi ve köpek için konsültasyon verilir.</li></ul></div>
  </section>
@@ -1086,6 +1271,7 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
  <button class="nv" data-v="list" type="button" title="Hastalar"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 14.4c1.8.8 3 2.6 3 5.6"/></svg></span>Hastalar</button>
  <button class="nv" data-v="quick" type="button" title="Hızlı Konsültasyon"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Hızlı Konsültasyon</button>
  <button class="nv" data-v="cons" type="button" title="Konsültasyon"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>Konsültasyon</button>
+ <button class="nv" data-v="chat" type="button" title="Sohbet" hidden><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5A8 8 0 1 1 21 12z"/></svg></span>Sohbet<i class="nbadge" data-chb hidden></i></button>
  <div class="sbl">Klinik araçlar</div>
  <button class="nv" data-v="cal" type="button" title="Takvim"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Takvim</button>
  <button class="nv" data-v="rep" type="button" title="Raporlar"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="9"/><rect x="11" y="5" width="3" height="15"/><rect x="16" y="14" width="3" height="6"/></svg></span>Raporlar</button>
@@ -1096,7 +1282,7 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
  <button class="nv" data-v="adm" type="button" title="Klinik Yönetimi" hidden><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.4-3.2 7.8-8 9-4.8-1.2-8-4.6-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Klinik Yönetimi</button>
  <button class="nv" data-v="acc" type="button" title="Hesabım"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>Hesabım</button>
  <div class="sbf"><div class="usr"><span class="avs" data-av>A</span><div><b id="un">Yönetici</b><span id="ur">admin</span></div></div>
- <button class="nv" id="lo" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/></svg></span>Çıkış yap</button><small>Yapay Zeka Konsültasyon Sistemi · pilot-v29</small></div>
+ <button class="nv" id="lo" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/></svg></span>Çıkış yap</button><small>Yapay Zeka Konsültasyon Sistemi · pilot-v30</small></div>
 </aside>
 <div class="content">
 <header class="tb"><div class="tbl"><div class="brand"><div class="logo sm"><svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0c7f73"/><g fill="#fff"><ellipse cx="24" cy="30" rx="9.5" ry="7.6"/><circle cx="12.4" cy="21.5" r="3.6"/><circle cx="19.8" cy="14.6" r="3.8"/><circle cx="28.2" cy="14.6" r="3.8"/><circle cx="35.6" cy="21.5" r="3.6"/></g><path d="M14.5 30.5h5.5l2-5 3 9 2.5-6 1.5 2h5" fill="none" stroke="#0c7f73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>Vet Konsültasyon</b></div><span class="tsep"></span><div><h2 id="ptitle">Genel Bakış</h2><div class="sub">Yapay Zeka Konsültasyon Sistemi</div></div></div>
@@ -1105,11 +1291,11 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
 <section class="view on" id="v-dash"></section>
 
 
-<section class="view" id="v-list"></section><section class="view" id="v-new"></section><section class="view" id="v-quick"></section><section class="view" id="v-detail"></section><section class="view" id="v-consult"></section><section class="view" id="v-cons"></section><section class="view" id="v-res"></section><section class="view" id="v-arch"></section><section class="view" id="v-acc"></section><section class="view" id="v-fb"></section><section class="view" id="v-adm"></section><section class="view" id="v-mon"></section><section class="view" id="v-rep"></section><section class="view" id="v-cal"></section>
+<section class="view" id="v-list"></section><section class="view" id="v-new"></section><section class="view" id="v-quick"></section><section class="view" id="v-detail"></section><section class="view" id="v-consult"></section><section class="view" id="v-cons"></section><section class="view" id="v-res"></section><section class="view" id="v-arch"></section><section class="view" id="v-acc"></section><section class="view" id="v-fb"></section><section class="view" id="v-adm"></section><section class="view" id="v-mon"></section><section class="view" id="v-rep"></section><section class="view" id="v-cal"></section><section class="view" id="v-chat"></section>
 </main>
 </div>
 
-<div class="bar" id="tabs"><div><button class="nv on" data-v="dash" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Genel</button><button class="nv" data-v="list" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 14.4c1.8.8 3 2.6 3 5.6"/></svg></span>Hastalar</button><button class="mfab" id="mplus" type="button" aria-label="Yeni ekle" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="nv" data-v="cal" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Takvim</button><button class="nv" id="mmenu" type="button" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>Menü</button></div></div>
+<div class="bar" id="tabs"><div><button class="nv on" data-v="dash" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Genel</button><button class="nv" data-v="list" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 14.4c1.8.8 3 2.6 3 5.6"/></svg></span>Hastalar</button><button class="mfab" id="mplus" type="button" aria-label="Yeni ekle" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="nv" hidden data-v="chat" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5A8 8 0 1 1 21 12z"/></svg><i class="nbadge" data-chb hidden></i></span>Sohbet</button><button class="nv" id="mmenu" type="button" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>Menü</button></div></div>
 <div class="bar" id="wnav" hidden><div><button class="btn s" id="wb" type="button">Geri</button><button class="btn p" id="wn" type="button">İleri</button></div></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="bnr" id="upd" hidden role="status"><span>Yeni sürüm hazır.</span><span style="display:flex;gap:6px"><button class="btn p" id="updb" type="button">Yenile</button><button class="btn s" id="updx" type="button" aria-label="Sonra">Sonra</button></span></div>
@@ -1956,12 +2142,12 @@ await loadAll();
 document.querySelectorAll('.nv[data-v="adm"]').forEach(x=>x.hidden=!ME.admin);document.querySelectorAll('.nv[data-v="mon"]').forEach(x=>x.hidden=!ME.owner);
 $("#un").textContent=ME.name;$("#ur").textContent=ME.role+(ME.clinic?", "+ME.clinic:"");
 document.querySelectorAll("[data-av]").forEach(e=>e.textContent=(ME.name||"?")[0].toUpperCase());
-$("#login").hidden=true;$("#app").hidden=false;clock();setSync("ok");if(mode==="klinik"&&ME.admin)GO.adm();else GO.dash();showNotice()}
+$("#login").hidden=true;$("#app").hidden=false;clock();setSync("ok");if(mode==="klinik"&&ME.admin)GO.adm();else GO.dash();showNotice();try{chStart()}catch(x){}}
 async function enterGuest(user){CLINIC=null;P=[];QP=null;LAST=snap({patients:[],visits:[],media:[],vaccines:[]});
 ME={u:"misafir",id:user.id,name:"Misafir",role:"Misafir",admin:false,clinic:"",owner:false,guest:true};
 document.querySelectorAll('.nv[data-v="adm"]').forEach(x=>x.hidden=true);$("#un").textContent="Misafir";$("#ur").textContent="Kayıt tutulmaz";document.querySelectorAll("[data-av]").forEach(e=>e.textContent="M");
 $("#login").hidden=true;$("#app").hidden=false;$("#app").classList.add("guest");clock();GO.quick()}
-async function logout(){$("#app").classList.remove("guest");try{quickClear();draftClear()}catch(x){}QP=null;HFIRST=true;try{await syncNow()}catch(e){}try{await sb.auth.signOut()}catch(e){}ME=null;CLINIC=null;P=[];LAST=snap({patients:[],visits:[],media:[],vaccines:[]});
+async function logout(){try{chStop()}catch(x){}$("#app").classList.remove("guest");try{quickClear();draftClear()}catch(x){}QP=null;HFIRST=true;try{await syncNow()}catch(e){}try{await sb.auth.signOut()}catch(e){}ME=null;CLINIC=null;P=[];LAST=snap({patients:[],visits:[],media:[],vaccines:[]});
 $("#app").hidden=true;$("#login").hidden=false;document.documentElement.classList.remove("resume");$("#lf").reset();$("#lerr").textContent="";$("#lu").focus()}
 $("#lg").onclick=guestStart;$("#lg2").onclick=guestStart;
 $("#lo").onclick=logout;$("#lo2").onclick=logout;
@@ -2065,7 +2251,7 @@ if(t&&t.dataset.act==="tog"){const on=t.dataset.a==="1";if(!confirm(on?"Bu kulla
 try{await admCall({action:"update_user",clinic_id:ADM.clinic,user_id:t.dataset.id,active:on});toast(on?"Kullanıcı aktif.":"Kullanıcı pasif yapıldı.")}catch(er){toast(er.message)}admLoad()}
 if(t&&t.dataset.act==="del"){if(!confirm("«"+t.dataset.n+"» üyesi kalıcı olarak silinsin mi?\n\nHesabı kaldırılır ve bir daha giriş yapamaz. Girdiği hasta kayıtları klinikte kalır.\nGeçici olarak engellemek istiyorsanız silmek yerine «Pasif yap» kullanın."))return;
 try{await admCall({action:"delete_user",clinic_id:ADM.clinic,user_id:t.dataset.id});toast("Üye silindi.")}catch(er){toast(er.message)}admLoad();return}
-if(t&&t.dataset.act==="purge"){if(!confirm("«"+t.dataset.n+"» kliniğinin TÜM hasta, konsültasyon ve görüntü kayıtları silinsin mi?\n\nKlinik ve üye hesapları kalır; yalnızca veriler silinir. Bu işlem geri alınamaz."))return;
+if(t&&t.dataset.act==="purge"){if(!confirm("«"+t.dataset.n+"» kliniğinin TÜM hasta, konsültasyon, görüntü ve sohbet kayıtları silinsin mi?\n\nKlinik ve üye hesapları kalır; yalnızca veriler silinir. Bu işlem geri alınamaz."))return;
 const ans=prompt("Onaylamak için klinik adını aynen yazın:\n"+t.dataset.n);if(ans===null)return;if(ans.trim()!==t.dataset.n){toast("Yazdığınız ad eşleşmedi, hiçbir şey silinmedi.");return}
 try{const rs=await admCall({action:"purge_clinic",clinic_id:t.dataset.id,confirm_name:ans.trim()});toast((rs&&rs.hasta!=null?rs.hasta+" hasta ve bağlı kayıtlar silindi.":"Klinik verileri silindi."));if(t.dataset.id===CLINIC){P=[];try{await loadAll()}catch(x){}}}catch(er){toast(er.message)}admLoad();return}
 if(t&&t.dataset.act==="delc"){if(!confirm("«"+t.dataset.n+"» kliniği KALICI olarak silinsin mi?\n\nKliniğin tüm hastaları, konsültasyonları, görüntüleri ve üyelerin hesapları silinir. Bu işlem geri alınamaz."))return;
@@ -2078,7 +2264,7 @@ bx.onchange=async e=>{const t=e.target.closest('select[data-act="role"]');if(!t)
 try{await admCall({action:"update_user",clinic_id:ADM.clinic,user_id:t.dataset.id,role:t.value});toast("Rol güncellendi.")}catch(er){toast(er.message)}admLoad()}}
 
 /* sürüm, güncelleme bandı, bağlantı durumu, başlarken rehberi */
-const APP_VER="pilot-v29";
+const APP_VER="pilot-v30";
 function hardReload(){const ps=[];if(navigator.serviceWorker)ps.push(navigator.serviceWorker.getRegistrations().then(r=>Promise.all(r.map(x=>x.unregister()))));if(window.caches)ps.push(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))));return Promise.all(ps).catch(()=>{}).then(()=>location.replace(location.pathname+"?t="+Date.now()))}
 let updShown=false,lastChk=0;
 function showUpd(){if(updShown)return;updShown=true;$("#upd").hidden=false}
@@ -2441,7 +2627,7 @@ function openHelp(){vkModal("hlp",`<div class="mdh"><div><h2 style="margin:0">Ya
 <li><b>Yapay zeka hata veriyor.</b> Birkaç dakika sonra “Yeniden dene”yi kullanın. Girdiğiniz bilgiler kayıtlıdır, yeniden yazmanız gerekmez. Sürerse Geri bildirim'den bildirin.</li>
 <li><b>Şifremi unuttum.</b> Klinik yöneticinize başvurun; klinik yöneticiyseniz pilot sorumlusuna.</li>
 <li><b>Verilerim nerede?</b> Kliniğinize özel bölümde, şifreli bağlantıyla saklanır. Başka klinikler göremez. Hesabım sayfasından verinizi indirebilirsiniz.</li>
-<li><b>Misafir modunda neler var?</b> Hesapsız deneme sunar; vaka hesaba kaydedilmez ve günlük hakkınız sınırlıdır.</li>
+<li><b>Ekip sohbeti nasıl çalışır?</b> Sohbet menüsünden kliniğinizdeki kişilerle yazışın, fotoğraf, röntgen veya PDF gönderin, hasta sayfasından “Sohbette paylaş” ile vaka kartı iletin. Yazışmaları yalnızca katılımcılar görür; pilot sorumlusu ve klinik yöneticisi dahil kimse başkalarının yazışmalarını okuyamaz.</li><li><b>Misafir modunda neler var?</b> Hesapsız deneme sunar; vaka hesaba kaydedilmez ve günlük hakkınız sınırlıdır.</li>
 <li><b>Sayfa eski görünüyor.</b> Hesabım > “Sayfa eski görünüyor: yenile”.</li></ul>
 <h3 class="h0">Önemli kurallar</h3><ul class="lgt"><li>İlk dönemde yalnızca sahte veya anonim vakalar girin.</li><li>Yapay zeka karar destek aracıdır; karar hekime aittir.</li><li>Ortak bilgisayarda işiniz bitince çıkış yapın.</li></ul>
 <div class="gbt"><button class="btn s" id="hlp-lg" type="button">Kullanım koşulları</button><button class="btn p" id="hlp-fb" type="button">Geri bildirim gönder</button></div>`,true);
@@ -2490,8 +2676,8 @@ function monYon(c){
  let cap;
  if(oz.e)cap=`<div class="alert"></div>`;
  else{const warn=o.db_bayt>0.7*524288000||o.dosya_bayt>0.7*1073741824;
-  cap=`${yonBar("Veritabanı",o.db_bayt,524288000,"Hasta, konsültasyon, kayıtlar ve izleme verileri.")}${yonBar("Dosya depolama",o.dosya_bayt,1073741824,o.dosya_adet+" dosya (röntgen, USG, fotoğraf vb.)")}
-  <div class="mkvs">${monKv("Klinik",o.klinik)}${monKv("Kullanıcı",o.kullanici)}${monKv("Hasta",o.hasta)}${monKv("Konsültasyon",o.konsultasyon)}${monKv("Dosya",o.medya)}${monKv("Yapay zeka kaydı",o.ai_log+" ("+fmtB(o.ai_log_bayt)+")")}${monKv("Hata kaydı",o.hata_log)}${monKv("Onay kaydı",o.onay)}</div>
+  cap=`${yonBar("Veritabanı",o.db_bayt,524288000,"Hasta, konsültasyon, kayıtlar ve izleme verileri.")}${yonBar("Dosya depolama",o.dosya_bayt,1073741824,o.dosya_adet+" dosya (röntgen, USG, fotoğraf, sohbet ekleri)")}
+  <div class="mkvs">${monKv("Klinik",o.klinik)}${monKv("Kullanıcı",o.kullanici)}${monKv("Hasta",o.hasta)}${monKv("Konsültasyon",o.konsultasyon)}${monKv("Dosya",o.medya)}${monKv("Yapay zeka kaydı",o.ai_log+" ("+fmtB(o.ai_log_bayt)+")")}${monKv("Hata kaydı",o.hata_log)}${o.sohbet_mesaj!=null?monKv("Sohbet iletisi",o.sohbet_mesaj+" ("+(o.sohbet_dosya_adet||0)+" dosya, "+fmtB(o.sohbet_dosya_bayt||0)+")"):""}${monKv("Onay kaydı",o.onay)}</div>
   <p class="sub">${warn?"<b>Dikkat:</b> kapasitenin %70’ini geçtiniz. Eski izleme kayıtlarını silin ve büyük görüntü dosyalarını azaltın.":"Ücretsiz paket sınırları: 500 MB veritabanı, 1 GB dosya, ayda 5 GB veri aktarımı (aktarım buradan görünmez). Şimdilik yeterli."}</p>`}
  const dd=du.d&&du.d[0]||{metin:"",tur:"bilgi",aktif:false};
  const dsel=(k,l,cur)=>`<option value="${k}" ${cur===k?"selected":""}>${l}</option>`;
@@ -2593,7 +2779,621 @@ setTimeout(()=>{try{if(localStorage.getItem("vk_tour"))return}catch(e){return}
  if(location.hash||document.querySelector(".ntc:not([hidden])"))return;open(true)},1600);
 })();
 
-/* v23: mobil alt menü (Genel · Hastalar · + · Takvim · Menü) ve alttan açılan paneller */
+/* ---------- v30: klinik içi sohbet — çekirdek (veri, gerçek zamanlı, çevrimiçi durumu, bildirim) ---------- */
+const CH={off:false,ready:false,me:null,kid:null,kconv:null,convs:[],team:[],online:new Set(),cur:null,M:{},urls:new Map(),typ:{},set:{snd:true,ntf:false},rt:{db:false,pr:false},tm:{},q:"",n:0,gizli:false,title:"",lastTyp:0,hid:false};
+const CHROLE={admin:"Yönetici",vet:"Hekim",assistant:"Tekniker"};
+const CHEMO=["👍","❤️","😂","✅","❓","🙏","👀","😮"];
+const chLS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},chSS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+async function chRpc(n,a){const r=await sb.rpc(n,a||{});if(r.error)throw r.error;return r.data}
+/* ----- biçimleyiciler ----- */
+const chD=s=>{const d=new Date(s);return isNaN(d)?new Date():d};
+const chHM=s=>chD(s).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+const chDay0=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x.getTime()};
+function chRel(s){if(!s)return"";const d=chD(s),n=Date.now(),g=Math.round((chDay0(n)-chDay0(d))/864e5);if(g<=0)return chHM(d);if(g===1)return"Dün";if(g<7)return d.toLocaleDateString("tr-TR",{weekday:"short"});return d.toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit",year:"2-digit"})}
+function chDayLbl(s){const d=chD(s),g=Math.round((chDay0(Date.now())-chDay0(d))/864e5);if(g<=0)return"Bugün";if(g===1)return"Dün";return d.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long",year:d.getFullYear()===new Date().getFullYear()?undefined:"numeric"})}
+function chSeen(s){if(!s)return"";const d=chD(s),m=Math.round((Date.now()-d)/6e4);if(m<1)return"az önce";if(m<60)return m+" dk önce";const g=Math.round((chDay0(Date.now())-chDay0(d))/864e5);if(g<=0)return"bugün "+chHM(d);if(g===1)return"dün "+chHM(d);return d.toLocaleDateString("tr-TR",{day:"numeric",month:"long"})+" "+chHM(d)}
+const chSz=b=>b>=1048576?(b/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round(b/1024))+" KB";
+const chIni=n=>String(n||"?").trim().split(/\s+/).filter(x=>!/^(dr|uzm|prof|doç|vet)\.?$/i.test(x)).slice(0,2).map(x=>x[0]).join("").toLocaleUpperCase("tr")||"?";
+const chCol=id=>{let h=0;const s=String(id||"");for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h%8};
+function chAv(name,id,cls,dot){return`<span class="cha c${chCol(id)} ${cls||""}" aria-hidden="true"><b>${esc(chIni(name))}</b>${dot===undefined?"":`<i class="chdot ${dot?"on":""}"></i>`}</span>`}
+const chCtx=c=>c?(c.tur==="klinik"?"Tüm ekip":c.tur==="birebir"?(c.karsi?c.karsi.ad:"Sohbet"):(c.ad||"Grup")):"";
+const chName=c=>c.tur==="klinik"?(c.ad||"Tüm ekip"):chCtx(c);
+const chPrev=m=>m.sil?"Bir ileti silindi":m.tur==="gorsel"?((m.ek&&m.ek[0]&&m.ek[0].e&&m.ek[0].e!=="Fotoğraf"?m.ek[0].e:"Fotoğraf")+(m.ek&&m.ek.length>1?" ("+m.ek.length+")":"")+(m.metin?": "+m.metin:"")):m.tur==="dosya"?"Dosya: "+(m.ek&&m.ek[0]?m.ek[0].ad:""):m.tur==="vaka"?"Vaka: "+(m.vaka&&m.vaka.ad||"")+(m.metin?" · "+m.metin:""):String(m.metin||"");
+const chPrevIc=m=>m.sil?"":m.tur==="gorsel"?"📷 ":m.tur==="dosya"?"📎 ":m.tur==="vaka"?"🩺 ":"";
+const chPerson=id=>CH.team.find(x=>x.id===id);
+const chRow=r=>({id:r.id,k:r.konusma_id,g:r.gonderen,gad:r.gonderen_ad,tur:r.tur,metin:r.metin,ek:r.ek,vaka:r.vaka,yanit:r.yanit,ic:r.istemci_id,tepki:r.tepki||{},dz:r.duzenlendi_at,sil:r.silindi_at,at:r.olusturma});
+const chNew=()=>(CH.me?CH.me.id.slice(0,8):"x")+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+/* çevrimiçi: gerçek zamanlı varlık bilgisi, yoksa son 2,5 dakikada nabız */
+function chIsOn(uid){if(CH.me&&uid===CH.me.id)return true;if(CH.online.has(uid))return true;const p=chPerson(uid);return !!(p&&p.son&&Date.now()-chD(p.son)<150000)}
+function chStat(uid){if(chIsOn(uid))return"Çevrimiçi";const p=chPerson(uid);if(!p)return"";if(p.gizli||(!p.son&&p.id!==CH.me.id))return p.gizli?"Son görülme gizli":"Henüz giriş yapmadı";return"Son görülme "+chSeen(p.son)}
+/* ----- ayarlar ----- */
+function chSettings(){try{const s=JSON.parse(chLS("vk_chs_"+ME.id)||"{}");CH.set={snd:s.snd!==false,ntf:!!s.ntf&&typeof Notification!=="undefined"&&Notification.permission==="granted"}}catch(e){}}
+function chSaveSet(){chSS("vk_chs_"+ME.id,JSON.stringify(CH.set))}
+/* ----- başlat / durdur ----- */
+async function chStart(){
+ if(!ME||ME.guest||typeof sb==="undefined"||!sb||CH.ready&&CH.me&&CH.me.id===ME.id)return;
+ chStop(true);CH.off=false;chSettings();CH.title=document.title.replace(/^\(\d+\)\s*/,"");
+ let h;try{h=await chRpc("sohbet_hazirla")}catch(e){CH.off=true;chNavShow(false);return}
+ if(!ME)return;
+ if(!h||!h.ben||!h.klinik_id||!h.klinik_konusma){CH.off=true;chNavShow(false);return}
+ CH.me=h.ben;CH.kid=h.klinik_id;CH.kconv=h.klinik_konusma;CH.gizli=!!h.gizli;CH.ready=true;chNavShow(true);
+ try{await Promise.all([chLoadList(),chLoadTeam()])}catch(e){}
+ chRtStart();chTimers();
+ if(!CH._vis){CH._vis=true;document.addEventListener("visibilitychange",chVis);window.addEventListener("online",()=>{if(CH.ready){chRtStart();chPoll()}});
+  ["pointerdown","keydown","touchstart"].forEach(t=>window.addEventListener(t,()=>{CH.act=Date.now()},{passive:true}))}
+ CH.act=Date.now();
+}
+function chStop(soft){
+ Object.values(CH.tm).forEach(t=>{clearTimeout(t);clearInterval(t)});CH.tm={};chRtStop();
+ CH.ready=false;CH.convs=[];CH.team=[];CH.M={};CH.cur=null;CH.online=new Set();CH.typ={};CH.n=0;CH.me=null;
+ document.body.classList.remove("chat-th");
+ if(!soft){chBadge();chNavShow(false);const v=$("#v-chat");if(v)v.innerHTML=""}
+}
+function chNavShow(on){document.querySelectorAll('.nv[data-v="chat"]').forEach(x=>x.hidden=!on)}
+/* ----- veri ----- */
+async function chLoadList(){const d=await chRpc("sohbet_listele");if(!CH.ready)return;CH.convs=(d||[]);chBadge();if(chOpenView())chDrawList()}
+async function chLoadTeam(){const d=await chRpc("sohbet_ekip");if(!CH.ready)return;CH.team=d||[];if(chOpenView()){chDrawTeam();chDrawStatus()}}
+let chLT=0;function chListSoon(){clearTimeout(chLT);chLT=setTimeout(()=>{chLoadList().catch(()=>{})},400)}
+const chOpenView=()=>typeof curV!=="undefined"&&curV==="chat"&&$("#v-chat")&&$("#v-chat").classList.contains("on");
+/* ----- gerçek zamanlı ----- */
+function chRtStart(){
+ if(!CH.ready||CH.rt.on||typeof sb.channel!=="function")return;CH.rt.on=true;CH.pfail=0;CH.dfail=0;
+ try{
+  CH.dbch=sb.channel("vk-sohbet-"+CH.me.id).on("postgres_changes",{event:"*",schema:"public",table:"sohbet_mesaj",filter:"klinik_id=eq."+CH.kid},p=>{if(p.new&&p.new.id)chIn(chRow(p.new),true)})
+   .subscribe(st=>{const ok=st==="SUBSCRIBED";if(ok&&CH.rt.dbWas===false)chPoll();CH.rt.db=ok;if(ok){CH.rt.dbWas=true;CH.dfail=0}else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED"){CH.rt.dbWas=false;if(st!=="CLOSED"&&++CH.dfail>=5){try{sb.removeChannel(CH.dbch)}catch(e){}CH.dbch=null}}chPollSched()});
+ }catch(e){CH.rt.db=false}
+ try{
+  try{sb.realtime&&sb.realtime.setAuth&&sb.realtime.setAuth()}catch(e){}
+  CH.pch=sb.channel("klinik:"+CH.kid,{config:{private:true,presence:{key:CH.me.id},broadcast:{self:false}}})
+   .on("presence",{event:"sync"},()=>{try{CH.online=new Set(Object.keys(CH.pch.presenceState()));chDrawStatus()}catch(e){}})
+   .on("broadcast",{event:"yaziyor"},m=>chTypIn(m.payload))
+   .on("broadcast",{event:"okundu"},m=>chReadIn(m.payload))
+   .subscribe(async st=>{CH.rt.pr=st==="SUBSCRIBED";if(st==="SUBSCRIBED"){CH.pfail=0;try{await CH.pch.track({ad:CH.me.ad,t:Date.now()})}catch(e){}}
+   else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"){CH.pfail=(CH.pfail||0)+1;if(CH.pfail>=3){try{sb.removeChannel(CH.pch)}catch(e){}CH.pch=null}}});
+ }catch(e){CH.rt.pr=false}
+}
+function chRtStop(){CH.rt.on=false;CH.rt.db=false;CH.rt.pr=false;CH.rt.dbWas=undefined;try{if(CH.dbch)sb.removeChannel(CH.dbch)}catch(e){}try{if(CH.pch)sb.removeChannel(CH.pch)}catch(e){}CH.dbch=CH.pch=null;CH.online=new Set()}
+function chBc(ev,payload){if(!CH.pch||!CH.rt.pr)return;try{CH.pch.send({type:"broadcast",event:ev,payload})}catch(e){}}
+/* yazıyor göstergesi */
+function chTypOut(){if(!CH.cur||!CH.rt.pr)return;const n=Date.now();if(n-CH.lastTyp<2800)return;
+ if(CH.online.size<2)return; /* kimse çevrimiçi değilse yayın yapma (kota) */
+ CH.lastTyp=n;chBc("yaziyor",{k:CH.cur,u:CH.me.id,ad:CH.me.ad})}
+function chTypIn(p){if(!p||!p.k||p.u===CH.me.id)return;const o=CH.typ[p.k]||(CH.typ[p.k]={});o[p.u]={ad:p.ad,exp:Date.now()+4500};setTimeout(chTypDraw,4600);chTypDraw()}
+function chTypDraw(){const el=$("#chtyp");if(!el||!CH.cur)return;const o=CH.typ[CH.cur]||{},n=Date.now(),a=Object.keys(o).filter(u=>o[u].exp>n).map(u=>o[u].ad.split(" ")[0]);
+ el.hidden=!a.length;el.innerHTML=a.length?`<span class="chdots"><i></i><i></i><i></i></span> ${esc(a.length===1?a[0]+" yazıyor…":a.length===2?a[0]+" ve "+a[1]+" yazıyor…":a[0]+" ve "+(a.length-1)+" kişi yazıyor…")}`:""}
+function chReadIn(p){if(!p||p.u===CH.me.id)return;const mm=CH.M[p.k];if(!mm||!mm.uyeler)return;const u=mm.uyeler.find(x=>x.id===p.u);if(u&&p.id>u.okuma){u.okuma=p.id;if(CH.cur===p.k)chDrawThread(true)}}
+/* gelen ileti (gerçek zamanlı, yenileme veya kendi gönderimimiz) */
+function chIn(m,live){
+ const c=CH.convs.find(x=>x.id===m.k);if(!c){chListSoon();return}
+ const mm=CH.M[m.k];let isNew=true;
+ if(mm&&mm.loaded){let i=mm.msgs.findIndex(x=>x.id===m.id);if(i<0&&m.ic)i=mm.msgs.findIndex(x=>x.ic&&x.ic===m.ic);
+  if(i>=0){isNew=!!mm.msgs[i].pending;m.pending=false;mm.msgs[i]=m}else mm.msgs.push(m);
+  mm.msgs.sort((a,b)=>chOrd(a)-chOrd(b));if(mm.msgs.length>400){mm.msgs.splice(0,mm.msgs.length-400);mm.daha=true}}
+ else if(live){isNew=true}
+ if(live&&isNew&&m.tur!=="sistem"&&!m.sil){
+  const prevSon=c.son_at;if(!c.son_at||chD(m.at)>=chD(c.son_at)){c.son_at=m.at;c.ozet=chPrev(m);c.son_gonderen=m.gad}
+  if(m.g!==CH.me.id){const viewing=CH.cur===m.k&&!document.hidden&&chNearBottom();
+   if(!viewing){c.okunmamis=(c.okunmamis||0)+1;chNotify(m,c)}else{chReadSoon()}
+   if(CH.cur===m.k&&!viewing&&mm)mm.below=(mm.below||0)+1}
+ }else if(live&&m.sil){chListSoon()}
+ chBadge();if(chOpenView()){chDrawList();if(CH.cur===m.k)chDrawThread(false,isNew&&m.g===CH.me.id)}
+}
+const chOrd=m=>m.pending?1e15+(m.n||0):m.id;
+async function chPoll(){if(!CH.ready||navigator.onLine===false)return;await chLoadList();if(CH.cur)await chCatchUp(CH.cur)}
+async function chCatchUp(id){const mm=CH.M[id];if(!mm||!mm.loaded)return;const last=mm.msgs.filter(x=>!x.pending).reduce((a,x)=>Math.max(a,x.id),0);
+ const d=await chRpc("mesaj_getir",{p_konusma:id,p_sonra:last});if(!CH.ready)return;mm.uyeler=d.uyeler||mm.uyeler;(d.mesajlar||[]).forEach(m=>chIn(m,true));if(CH.cur===id)chDrawThread(true)}
+function chPollSched(){clearTimeout(CH.tm.poll);if(!CH.ready)return;const d=document.hidden?150000:(CH.rt.db?80000:(CH.cur?10000:35000));
+ CH.tm.poll=setTimeout(async()=>{try{await chPoll()}catch(e){}chPollSched()},d)}
+function chTimers(){chPollSched();chNabiz();
+ CH.tm.nab=setInterval(()=>{if(!document.hidden&&Date.now()-(CH.act||0)<600000)chNabiz()},120000);
+ CH.tm.team=setInterval(()=>{if(!document.hidden)chLoadTeam().catch(()=>{})},chOpenView()?60000:150000)}
+async function chNabiz(){if(!CH.ready)return;try{await sb.rpc("nabiz",{})}catch(e){}}
+function chVis(){if(!CH.ready)return;if(document.hidden){clearTimeout(CH.tm.hid);CH.tm.hid=setTimeout(()=>{if(document.hidden)chRtStop()},240000);chPollSched()}
+ else{clearTimeout(CH.tm.hid);chRtStart();chNabiz();chPoll().catch(()=>{});chPollSched();if(CH.cur)chReadSoon()}}
+/* ----- okundu ----- */
+let chRT=0;function chReadSoon(){clearTimeout(chRT);chRT=setTimeout(chMarkRead,500)}
+async function chMarkRead(){
+ if(!CH.cur||document.hidden||!CH.ready)return;const mm=CH.M[CH.cur],c=CH.convs.find(x=>x.id===CH.cur);if(!mm||!mm.loaded||!c)return;
+ const last=mm.msgs.filter(x=>!x.pending).reduce((a,x)=>Math.max(a,x.id),0);if(!last)return;
+ const me=mm.uyeler&&mm.uyeler.find(x=>x.id===CH.me.id);
+ if(!c.okunmamis&&me&&me.okuma>=last)return;
+ c.okunmamis=0;mm.below=0;if(me)me.okuma=last;chBadge();if(chOpenView())chDrawList();
+ try{await sb.rpc("sohbet_okundu",{p_konusma:CH.cur,p_id:last});chBc("okundu",{k:CH.cur,u:CH.me.id,id:last})}catch(e){}}
+/* ----- bildirim ----- */
+function chBadge(){let n=0;CH.convs.forEach(c=>{if(!c.sessiz)n+=+c.okunmamis||0});CH.n=n;
+ document.querySelectorAll("[data-chb]").forEach(b=>{b.hidden=!n;b.textContent=n>99?"99+":n});
+ try{const base=(CH.title||document.title).replace(/^\(\d+\)\s*/,"");document.title=(n?"("+(n>99?"99+":n)+") ":"")+base}catch(e){}
+ try{if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}}
+function chBeep(){if(!CH.set.snd)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=CH.ac=CH.ac||new A(),t=a.currentTime,o=a.createOscillator(),g=a.createGain();
+ o.type="sine";o.frequency.setValueAtTime(740,t);o.frequency.exponentialRampToValueAtTime(1180,t+.1);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.1,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.24);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.26)}catch(e){}}
+function chNotify(m,c){if(c.sessiz)return;const who=m.gad||"Ekip",txt=chPrevIc(m)+chPrev(m),ttl=c.tur==="birebir"?who:chName(c)+" · "+who;
+ chBeep();
+ if(document.hidden&&CH.set.ntf&&typeof Notification!=="undefined"&&Notification.permission==="granted"){try{const n=new Notification(ttl,{body:txt.slice(0,120),tag:"vk-"+c.id,icon:"logo-192.png"});n.onclick=()=>{window.focus();GO.chat();chOpen(c.id);n.close()}}catch(e){}}
+ else if(!document.hidden){chToast(ttl,txt,c.id)}}
+function chToast(t,x,id){let el=$("#chtoast");if(!el){el=document.createElement("button");el.id="chtoast";el.type="button";el.className="chtoast";document.body.appendChild(el);
+ el.onclick=()=>{el.classList.remove("on");const i=el.dataset.id;GO.chat();chOpen(i)}}
+ el.dataset.id=id;el.innerHTML=`<span class="chtoast-i">${ixi("chat","bi")}</span><span><b>${esc(t)}</b><small>${esc(x.slice(0,90))}</small></span>`;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),5000)}
+
+/* ---------- v30: sohbet arayüzü — liste, ekip, ileti akışı ---------- */
+Object.assign(IXP,{
+ paperclip:'<path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.8 1.8 0 0 1-2.6-2.6l8.3-8.3"/>',
+ send:'<path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ reply:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v3"/>',
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+ camera:'<path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/>',
+ file:'<path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
+ edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+ bellOff:'<path d="M18 16V11a6 6 0 0 0-9.3-5M6 11c0 4-2 5-2 5h12"/><path d="M10 20a2 2 0 0 0 4 0M3 3l18 18"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ ticks:'<path d="M2 12.5l4.5 4.5L14 8.5M10 16.5l1 1L21 8"/>',
+ tick1:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+ down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+ video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',
+ invert:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
+ usersx:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 2 4.5 5"/>'
+});
+const chIc=(n,c)=>ixi(n,c||"bi");
+const chMob=()=>window.matchMedia&&matchMedia("(max-width:899px)").matches;
+const chLc=s=>String(s||"").toLocaleLowerCase("tr");
+const chCur=()=>CH.convs.find(c=>c.id===CH.cur);
+const chNearBottom=()=>{const m=$("#chms");return !m||m.scrollHeight-m.scrollTop-m.clientHeight<140};
+const chScrollEnd=()=>{const m=$("#chms");if(m)m.scrollTop=m.scrollHeight};
+/* ----- ekran iskeleti ----- */
+function renderChat(){
+ const v=$("#v-chat");if(!v)return;
+ if(CH.off){v.innerHTML=`<div class="card empty-st"><h3>Sohbet henüz etkin değil</h3><p class="lead">Sohbet için veritabanı güncellemesi gerekir. Pilot sorumlusu <b>12_v30_sohbet.sql</b> dosyasını Supabase SQL Editor'de bir kez çalıştırmalıdır.</p></div>`;return}
+ if(!CH.ready){v.innerHTML=`<div class="card empty-st"><div class="chspin"></div><p class="lead">Sohbet hazırlanıyor…</p></div>`;chStart().then(()=>{if(chOpenView())renderChat()});return}
+ if(!v.querySelector("#ch")){
+  v.innerHTML=`<div class="ch" id="ch"><aside class="ch-l"><div class="ch-lh"><div><h2>Sohbet</h2><small id="chsub"></small></div><div class="ch-ha"><button class="chib" id="chset" type="button" aria-label="Sohbet ayarları" title="Ayarlar">${chIc("gear")}</button><button class="btn p sm" id="chnew" type="button">${chIc("plus")} Yeni</button></div></div>
+<div class="ch-s">${chIc("search")}<input id="chq" type="search" placeholder="Sohbet veya kişi ara" autocomplete="off" aria-label="Sohbet veya kişi ara"></div><div class="ch-nt" id="chnt" hidden></div>
+<div class="ch-ls"><div class="ch-list" id="chlist"></div><h3 class="ch-h">Ekip <small id="chtc"></small></h3><div class="ch-team" id="chteam"></div></div></aside><section class="ch-r" id="chr"></section></div>`;
+  $("#chq").oninput=e=>{CH.q=e.target.value;chDrawList();chDrawTeam()};
+  $("#chnew").onclick=()=>chNewDlg();$("#chset").onclick=()=>chSetDlg();
+  v.addEventListener("click",chClick);
+ }
+ $("#ch").classList.toggle("chth",!!CH.cur);
+ chDrawList();chDrawTeam();chNtBanner();
+ if(CH.cur)chDrawThreadFull();else chDrawEmpty();
+ $("#chsub").textContent=chSub();
+}
+const chSub=()=>{const o=CH.team.filter(p=>p.id!==CH.me.id&&chIsOn(p.id)).length;return o?o+" kişi çevrimiçi":"Klinik ekibiniz"};
+function chNtBanner(){const b=$("#chnt");if(!b)return;if(typeof Notification==="undefined"||Notification.permission!=="default"||CH.set.asked){b.hidden=true;return}
+ b.hidden=false;b.innerHTML=`<span>${chIc("bell")}</span><div><b>Yeni iletilerden haberdar olun</b><small>Başka sekmedeyken masaüstü bildirimi gelsin.</small></div><button class="btn p sm" data-ch="ntf" type="button">Aç</button><button class="chib" data-ch="ntfx" type="button" aria-label="Şimdi değil">${chIc("x")}</button>`}
+function chDrawEmpty(){const r=$("#chr");if(!r)return;
+ r.innerHTML=`<div class="ch-em"><div class="ch-pets">${typeof PETSH==="string"?(PETSH.match(/<svg[\s\S]*?<\/svg>/)||[""])[0]:""}</div><h3>Ekibinizle konuşun</h3><p>Vaka paylaşın, röntgen ve fotoğraf gönderin, meslektaşlarınızın görüşünü alın.</p><p class="ch-priv">${chIc("lock")} Yalnızca klinik ekibiniz görür. İlk dönemde gerçek sahip adı ve telefonu yazmayın.</p></div>`}
+/* ----- sohbet listesi ----- */
+function chRowHtml(c){const on=CH.cur===c.id,n=+c.okunmamis||0;let av;
+ if(c.tur==="klinik")av=`<span class="cha chk"><b>${chIc("users")}</b></span>`;else if(c.tur==="grup")av=chAv(c.ad,c.id,"cg");else av=chAv(chName(c),c.karsi&&c.karsi.id,"",c.karsi?chIsOn(c.karsi.id):false);
+ const pre=c.ozet?`${c.tur!=="birebir"&&c.son_gonderen&&c.son_gonderen!==CH.me.ad?`<b>${esc(c.son_gonderen.split(" ")[0])}:</b> `:c.son_gonderen===CH.me.ad?"Siz: ":""}${esc(c.ozet)}`:`<i>Henüz ileti yok</i>`;
+ return`<button type="button" class="chr${on?" on":""}${n&&!c.sessiz?" un":""}" data-ch="open" data-id="${esc(c.id)}">${av}<span class="chr-b"><span class="chr-t"><b>${esc(chName(c))}</b><time>${esc(c.ozet||c.tur==="klinik"?chRel(c.son_at):"")}</time></span><span class="chr-s"><span class="chr-p">${pre}</span>${c.sessiz?`<i class="chr-m" title="Sessiz">${chIc("bellOff")}</i>`:""}${n?`<i class="chr-n${c.sessiz?" mute":""}">${n>99?"99+":n}</i>`:""}</span></span></button>`}
+function chDrawList(){const el=$("#chlist");if(!el)return;const q=chLc(CH.q.trim());
+ let rows=CH.convs.slice().sort((a,b)=>(b.tur==="klinik")-(a.tur==="klinik")||chD(b.son_at)-chD(a.son_at));
+ if(q)rows=rows.filter(c=>chLc(chName(c)+" "+(c.ozet||"")).includes(q));
+ el.innerHTML=rows.map(chRowHtml).join("")||`<div class="empty sm">Eşleşen sohbet yok.</div>`;const s=$("#chsub");if(s)s.textContent=chSub()}
+function chDrawTeam(){const el=$("#chteam");if(!el)return;const q=chLc(CH.q.trim());
+ const rows=CH.team.filter(p=>p.id!==CH.me.id&&(!q||chLc(p.ad+" "+(CHROLE[p.rol]||"")).includes(q))).sort((a,b)=>chIsOn(b.id)-chIsOn(a.id)||a.ad.localeCompare(b.ad,"tr"));
+ const tc=$("#chtc");if(tc)tc.textContent=rows.length?rows.length+" kişi":"";
+ el.innerHTML=rows.map(p=>`<button type="button" class="cht" data-ch="dm" data-id="${esc(p.id)}">${chAv(p.ad,p.id,"",chIsOn(p.id))}<span><b>${esc(p.ad)}</b><small>${esc(CHROLE[p.rol]||"")} · ${esc(chStat(p.id))}</small></span></button>`).join("")||`<div class="empty sm">${CH.team.length<=1?"Kliniğinizde başka kullanıcı yok. Klinik Yönetimi'nden ekip arkadaşı ekleyin.":"Eşleşen kişi yok."}</div>`}
+function chDrawStatus(){if(!chOpenView())return;chDrawList();chDrawTeam();const c=chCur(),el=$("#chst");if(c&&el)el.innerHTML=chHeadSt(c);const s=$("#chsub");if(s)s.textContent=chSub()}
+/* ----- sohbet aç / kapat ----- */
+async function chOpen(id,opt){opt=opt||{};let c=CH.convs.find(x=>x.id===id);if(!c){try{await chLoadList()}catch(e){}c=CH.convs.find(x=>x.id===id);if(!c){toast("Sohbet bulunamadı.");return}}
+ if(CH.cur&&CH.cur!==id)chDraftSave();
+ CH.cur=id;CH.edit=null;CH.reply=null;CH.tray=[];
+ if(chMob()&&!opt.nopush&&!(typeof HP!=="undefined"&&HP)){try{history.pushState({v:"chat",c:id},"")}catch(e){}}
+ document.body.classList.toggle("chat-th",chMob());
+ if(!$("#ch"))renderChat();$("#ch").classList.add("chth");chDrawList();chDrawThreadFull();
+ try{await chLoadMsgs(id)}catch(e){const m=$("#chms");if(m&&CH.cur===id)m.innerHTML=`<div class="empty sm">İletiler yüklenemedi. Bağlantınızı kontrol edin.<br><button class="btn s sm" data-ch="reload" type="button">Yeniden dene</button></div>`;return}
+ if(CH.cur!==id)return;chDrawThread(false,true,true);chMarkRead();chViewport()}
+function chClose(){chDraftSave();CH.cur=null;CH.edit=null;CH.reply=null;CH.tray=[];document.body.classList.remove("chat-th");const t=$("#ch");if(t)t.classList.remove("chth");chDrawList();chDrawEmpty();
+ if(chMob()&&history.state&&history.state.c){try{history.back()}catch(e){}}chBadge()}
+async function chLoadMsgs(id,before){
+ const mm=CH.M[id]||(CH.M[id]={msgs:[],daha:false,uyeler:[],loaded:false});
+ const d=await chRpc("mesaj_getir",{p_konusma:id,p_once:before||null,p_limit:40});
+ const arr=d.mesajlar||[];
+ if(before){const ids=new Set(mm.msgs.map(x=>x.id));mm.msgs=arr.filter(x=>!ids.has(x.id)).concat(mm.msgs);mm.daha=!!d.daha}
+ else{const pend=mm.msgs.filter(x=>x.pending||x.fail);mm.msgs=arr.concat(pend);mm.daha=!!d.daha;
+  const me=(d.uyeler||[]).find(u=>u.id===CH.me.id);const okuma=me?me.okuma:0;mm.div=null;
+  if(!mm.loaded)mm.div=(arr.find(x=>x.id>okuma&&x.g!==CH.me.id&&x.tur!=="sistem")||{}).id||null;mm.below=0}
+ mm.uyeler=d.uyeler||mm.uyeler;mm.loaded=true;return mm}
+/* ----- iletiler: başlık ve gövde ----- */
+const chHeadSt=c=>{if(c.tur==="birebir"&&c.karsi){const on=chIsOn(c.karsi.id);return`<span class="${on?"on":""}">${esc(chStat(c.karsi.id))}</span>`}
+ const mm=CH.M[c.id],n=(mm&&mm.uyeler&&mm.uyeler.length)||c.uye_sayi||0,o=(mm&&mm.uyeler?mm.uyeler:[]).filter(u=>u.id!==CH.me.id&&chIsOn(u.id)).length;return`${n} kişi${o?" · <span class='on'>"+o+" çevrimiçi</span>":""}`};
+function chDrawThreadFull(){const c=chCur(),r=$("#chr");if(!c||!r)return;
+ const av=c.tur==="klinik"?`<span class="cha chk"><b>${chIc("users")}</b></span>`:c.tur==="grup"?chAv(c.ad,c.id,"cg"):chAv(chName(c),c.karsi&&c.karsi.id,"",c.karsi?chIsOn(c.karsi.id):false);
+ r.innerHTML=`<header class="ch-th"><button class="chib ch-back" data-ch="back" type="button" aria-label="Sohbet listesine dön">${chIc("back")}</button>${av}<div class="ch-tt"><b>${esc(chName(c))}</b><small id="chst">${chHeadSt(c)}</small></div>
+<div class="ch-ta"><button class="chib" data-ch="tsearch" type="button" aria-label="Sohbette ara" title="Sohbette ara">${chIc("search")}</button><button class="chib" data-ch="info" type="button" aria-label="Sohbet bilgisi" title="Bilgi ve ayarlar">${chIc(c.tur==="birebir"?"gear":"users")}</button></div></header>
+<div class="ch-sr" id="chsr" hidden></div>
+<div class="ch-ms" id="chms" tabindex="0" role="log" aria-live="polite" aria-label="İletiler"><div class="chsk"><i></i><i></i><i></i></div></div>
+<button class="ch-dn" id="chdn" type="button" data-ch="down" hidden>${chIc("down")}<span></span></button>
+<div class="ch-typ" id="chtyp" hidden></div><div class="ch-rp" id="chrp" hidden></div><div class="ch-tray" id="chtray" hidden></div>
+<form class="ch-cmp" id="chcmp" autocomplete="off"><button class="chib" type="button" data-ch="attach" aria-label="Ek ekle" title="Fotoğraf, röntgen, dosya veya vaka ekle">${chIc("paperclip")}</button><textarea id="chtx" rows="1" maxlength="4000" placeholder="Mesaj yazın…" aria-label="Mesaj"></textarea><button class="ch-snd" id="chsnd" type="submit" aria-label="Gönder" title="Gönder (Enter)">${chIc("send")}</button></form><input type="file" id="chf1" accept="image/*" multiple hidden><input type="file" id="chf2" accept="image/*" capture="environment" hidden><input type="file" id="chf3" accept="application/pdf,.pdf" multiple hidden>`;
+ chBindThread();chDraftLoad();chTrayDraw();chReplyDraw();chTypDraw()}
+function chBindThread(){
+ const tx=$("#chtx"),ms=$("#chms"),cmp=$("#chcmp"),r=$("#chr");
+ const grow=()=>{tx.style.height="auto";tx.style.height=Math.min(tx.scrollHeight,150)+"px"};
+ tx.oninput=()=>{grow();chTypOut();chDraftSoon();chSndState()};
+ tx.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&matchMedia("(pointer:fine)").matches){e.preventDefault();chSend()}else if(e.key==="Escape"){if(CH.edit||CH.reply){CH.edit=null;CH.reply=null;chReplyDraw();if(CH.edit===null)tx.value=chDraftGet()||"";grow()}}};
+ tx.onpaste=e=>{const fs=[...(e.clipboardData&&e.clipboardData.files||[])].filter(f=>f.type.startsWith("image/"));if(fs.length){e.preventDefault();chAddFiles(fs)}};
+ cmp.onsubmit=e=>{e.preventDefault();chSend()};
+ ms.onscroll=()=>{const d=$("#chdn");if(chNearBottom()){if(d)d.hidden=true;const mm=CH.M[CH.cur];if(mm)mm.below=0;chReadSoon()}
+  if(ms.scrollTop<60){const mm=CH.M[CH.cur];if(mm&&mm.loaded&&mm.daha&&!mm.busy)chMore()}};
+ const f1=$("#chf1"),f2=$("#chf2"),f3=$("#chf3");[f1,f2,f3].forEach(f=>f.onchange=()=>{chAddFiles([...f.files]);f.value=""});
+ /* sürükle bırak */
+ r.ondragover=e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes("Files")){e.preventDefault();r.classList.add("drop")}};
+ r.ondragleave=e=>{if(e.target===r||!r.contains(e.relatedTarget))r.classList.remove("drop")};
+ r.ondrop=e=>{r.classList.remove("drop");if(e.dataTransfer&&e.dataTransfer.files.length){e.preventDefault();chAddFiles([...e.dataTransfer.files])}};
+ /* uzun basma / sağ tık ile ileti menüsü */
+ let lp=0,sx=0,sy=0;
+ ms.addEventListener("pointerdown",e=>{const b=e.target.closest(".chm");if(!b||e.target.closest("a,button,img,.chcase")||e.pointerType==="mouse")return;sx=e.clientX;sy=e.clientY;clearTimeout(lp);lp=setTimeout(()=>{chMenu(b.dataset.mid,b)},480)});
+ ms.addEventListener("pointermove",e=>{if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>10)clearTimeout(lp)});
+ ["pointerup","pointercancel","scroll"].forEach(t=>ms.addEventListener(t,()=>clearTimeout(lp),{passive:true}));
+ ms.addEventListener("contextmenu",e=>{const b=e.target.closest(".chm");if(!b)return;e.preventDefault();chMenu(b.dataset.mid,b,e)});
+ chSndState();grow()}
+function chSndState(){const b=$("#chsnd"),tx=$("#chtx");if(!b||!tx)return;const has=tx.value.trim().length>0||(CH.tray||[]).length>0;b.classList.toggle("on",has||!!CH.edit);b.disabled=!has&&!CH.edit}
+/* taslak */
+let chDT=0;const chDK=()=>"vk_chd_"+ME.id+"_"+CH.cur;
+function chDraftGet(){return chLS(chDK())||""}
+function chDraftSoon(){clearTimeout(chDT);chDT=setTimeout(chDraftSave,500)}
+function chDraftSave(){if(!CH.cur||CH.edit)return;const tx=$("#chtx");if(!tx)return;const v=tx.value;try{v.trim()?localStorage.setItem(chDK(),v):localStorage.removeItem(chDK())}catch(e){}}
+function chDraftLoad(){const tx=$("#chtx");if(!tx)return;tx.value=chDraftGet();tx.dispatchEvent(new Event("input"))}
+/* ----- ileti çizimi ----- */
+function chText(s){return esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"])/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u.length>48?u.slice(0,46)+"…":u}</a>`).replace(/\n/g,"<br>")}
+function chPath(path){const h=CH.urls.get(path);return h&&h.exp>Date.now()?h.u:""}
+function chImgs(m){const ek=(m.ek||[]).filter(e=>/^image\//.test(e.m||"image/")||!e.m);const n=ek.length;
+ return`<div class="chimgs n${Math.min(n,4)}${n>4?" many":""}">${ek.map((e,i)=>{const p=e.k||e.y,u=e.local||chPath(p);return`<button type="button" class="chimg${u?"":" ld"}" data-ch="img" data-id="${esc(m.id)}" data-i="${i}" aria-label="${esc((e.e||"Fotoğraf")+" büyüt")}"><img ${u?`src="${esc(u)}"`:""} ${e.local?"":`data-p="${esc(p)}"`} alt="${esc(e.ad||"Fotoğraf")}" decoding="async" loading="lazy">${e.e&&e.e!=="Fotoğraf"?`<span class="chtag">${esc(e.e)}</span>`:""}</button>`}).join("")}</div>`}
+function chFiles(m){return(m.ek||[]).filter(e=>e.m&&!/^image\//.test(e.m)).map(e=>`<button type="button" class="chfile" data-ch="file" data-id="${esc(m.id)}" data-p="${esc(e.y)}" data-n="${esc(e.ad||"dosya.pdf")}"><span class="chfi">${chIc("file")}</span><span><b>${esc(e.ad||"Dosya")}</b><small>${e.b?chSz(+e.b)+" · ":""}PDF, açmak için dokunun</small></span></button>`).join("")}
+function chCase(v){if(!v)return"";const dx=(v.dx||[]).slice(0,4),ur=v.urg;
+ const sp=v.tur==="Kedi"?"cat":v.tur==="Köpek"?"dog":"";
+ return`<div class="chcase"><div class="chc-h"><span class="pav ${sp} sm">${v.tur==="Kedi"?CATI:v.tur==="Köpek"?DOGI:PAW}</span><div><b>${esc(v.ad||"Hasta")}</b><small>${esc([v.tur,v.irk,v.yas,v.kilo?v.kilo+" kg":"",v.cins].filter(Boolean).join(", "))}</small></div>${ur&&ACIL[ur]?`<span class="pill ${ACIL[ur][1]}">${ACIL[ur][0]}</span>`:""}</div>
+${v.bulgu&&v.bulgu.length?`<div class="chc-t">${v.bulgu.slice(0,6).map(s=>`<span>${esc(s)}</span>`).join("")}</div>`:""}
+${dx.length?`<ul class="chc-dx">${dx.map(d=>`<li><span>${esc(d.n)}</span><i style="--w:${Math.max(4,Math.min(100,+d.p||0))}%"></i><b>%${esc(d.p)}</b></li>`).join("")}</ul>`:""}
+${v.ozet?`<p class="chc-o">${esc(String(v.ozet).slice(0,240))}</p>`:""}
+<div class="chc-a"><button type="button" class="btn s sm" data-ch="case" data-pid="${esc(v.pid||"")}" data-vid="">Hastayı aç</button>${v.vid&&dx.length?`<button type="button" class="btn p sm" data-ch="case" data-pid="${esc(v.pid||"")}" data-vid="${esc(v.vid)}">Sonucu aç</button>`:""}</div></div>`}
+function chTicks(m,c,mm){if(m.pending)return`<span class="chtk wait" title="Gönderiliyor">${chIc("clock")}</span>`;if(m.fail)return"";
+ const oth=(mm&&mm.uyeler||[]).filter(u=>u.id!==CH.me.id);const rd=oth.filter(u=>u.okuma>=m.id);
+ if(oth.length&&rd.length===oth.length)return`<span class="chtk read" title="Herkes gördü" data-ch="seen" data-id="${esc(m.id)}">${chIc("ticks")}</span>`;
+ if(rd.length)return`<span class="chtk part" title="${rd.length}/${oth.length} kişi gördü" data-ch="seen" data-id="${esc(m.id)}">${chIc("ticks")}</span>`;
+ return`<span class="chtk" title="Gönderildi">${chIc("tick1")}</span>`}
+function chMsgHtml(m,x){const mine=x.mine,c=x.c;
+ if(m.sil)return`<div class="chm ${mine?"mine":"their"} del${x.start?" st":""}" data-mid="${esc(m.id)}"><div class="chb"><i>${chIc("x")}</i> Bu ileti silindi<time>${chHM(m.at)}</time></div></div>`;
+ const av=(!mine&&x.multi&&x.start)?chAv(m.gad,m.g,"sm",chIsOn(m.g)):(!mine&&x.multi?`<span class="cha sm gap"></span>`:"");
+ const name=(!mine&&x.multi&&x.start)?`<div class="chn c${chCol(m.g)}">${esc(m.gad||"")}</div>`:"";
+ const rep=m.yanit?`<button class="chq" type="button" data-ch="goto" data-id="${esc(m.yanit.id)}"><b>${esc(m.yanit.ad||"")}</b><span>${esc((m.yanit.tur==="gorsel"?"📷 ":m.yanit.tur==="vaka"?"🩺 ":"")+(m.yanit.ozet||""))}</span></button>`:"";
+ let body="";if(m.tur==="gorsel")body+=chImgs(m);if(m.tur==="dosya"||m.tur==="gorsel")body+=chFiles(m);if(m.tur==="vaka")body+=chCase(m.vaka);
+ if(m.metin)body+=`<div class="chtx">${chText(m.metin)}</div>`;
+ const rx=Object.keys(m.tepki||{}).filter(k=>(m.tepki[k]||[]).length);
+ const rxh=rx.length?`<div class="chrxs">${rx.map(k=>{const a=m.tepki[k],me=a.includes(CH.me.id),nm=a.map(u=>u===CH.me.id?"Siz":(chPerson(u)||{ad:"?"}).ad).join(", ");return`<button type="button" class="chrx${me?" me":""}" data-ch="react" data-id="${esc(m.id)}" data-e="${k}" title="${esc(nm)}">${k}<b>${a.length}</b></button>`}).join("")}</div>`:"";
+ const meta=`<span class="chmt">${m.dz?"düzenlendi · ":""}${chHM(m.at)}${mine?chTicks(m,c,x.mm):""}</span>`;
+ const fail=m.fail?`<div class="chfail">${chIc("alert")} Gönderilemedi. <button type="button" data-ch="retry" data-id="${esc(m.id)}">Tekrar dene</button> · <button type="button" data-ch="discard" data-id="${esc(m.id)}">Sil</button></div>`:"";
+ const up=m.up?`<div class="chup"><i style="width:${Math.round((m.up||0)*100)}%"></i></div>`:"";
+ return`<div class="chm ${mine?"mine":"their"}${x.start?" st":""}${m.pending?" pend":""}${m.fail?" bad":""}" data-mid="${esc(m.id)}">${av}<div class="chb">${name}${rep}${body}${up}${rxh}${meta}</div>${!m.pending&&!m.fail?`<button class="chmo" type="button" data-ch="menu" data-id="${esc(m.id)}" aria-label="İleti seçenekleri">${chIc("more")}</button>`:""}${fail}</div>`}
+function chMsgsHtml(c,mm){const out=[];let prev=null;const multi=c.tur!=="birebir";
+ if(!mm.daha)out.push(`<div class="chnote">${chIc("lock")}<span>${c.tur==="klinik"?"Bu kanalı yalnızca klinik ekibiniz görür.":c.tur==="birebir"?"Bu yazışmayı yalnızca siz ve karşı taraf görür.":"Bu grubu yalnızca üyeler görür."} Gerçek hasta sahibi adı ve telefonu paylaşmayın.</span></div>`);
+ else out.push(`<div class="chmore2"><button class="btn s sm" type="button" data-ch="more">Önceki iletileri göster</button></div>`);
+ mm.msgs.forEach(m=>{const day=chDay0(m.at||Date.now());
+  if(!prev||chDay0(prev.at||Date.now())!==day)out.push(`<div class="chday"><span>${esc(chDayLbl(m.at))}</span></div>`);
+  if(m.tur==="sistem"){out.push(`<div class="chsys"><span>${esc(m.metin||"")}</span></div>`);prev=m;return}
+  if(mm.div&&m.id===mm.div)out.push(`<div class="chnewd" id="chnd"><span>Yeni iletiler</span></div>`);
+  const mine=m.g===CH.me.id,start=!prev||prev.tur==="sistem"||prev.g!==m.g||chDay0(prev.at||0)!==day||(chD(m.at)-chD(prev.at))>300000||!!(mm.div&&m.id===mm.div);
+  out.push(chMsgHtml(m,{mine,start,multi,c,mm}));prev=m});
+ if(!mm.msgs.length)out.push(`<div class="chempty"><b>Henüz ileti yok</b><span>İlk mesajı siz yazın.</span></div>`);
+ return out.join("")}
+/* iletileri (ve gerekirse alt çubuğu) yeniden çiz */
+function chDrawThread(keep,toEnd,first){const c=chCur(),ms=$("#chms"),mm=c&&CH.M[c.id];if(!c||!ms||!mm||!mm.loaded)return;
+ const atEnd=chNearBottom(),prevH=ms.scrollHeight,prevT=ms.scrollTop;
+ ms.innerHTML=chMsgsHtml(c,mm);
+ if(first){const nd=$("#chnd");if(nd){ms.scrollTop=Math.max(0,nd.offsetTop-60)}else chScrollEnd()}
+ else if(toEnd||atEnd){chScrollEnd()}else{ms.scrollTop=prevT+(ms.scrollHeight-prevH>0&&keep===undefined?0:0)}
+ const d=$("#chdn");if(d){const b=mm.below||0;d.hidden=!(b>0&&!chNearBottom());d.querySelector("span").textContent=b>0?b+" yeni ileti":""}
+ const st=$("#chst");if(st)st.innerHTML=chHeadSt(c);chResolve();chTypDraw()}
+async function chMore(){const mm=CH.M[CH.cur];if(!mm||mm.busy||!mm.daha)return;mm.busy=true;const ms=$("#chms"),h=ms.scrollHeight,t=ms.scrollTop,first=mm.msgs.filter(x=>!x.pending).reduce((a,x)=>Math.min(a,x.id),1e15);
+ try{await chLoadMsgs(CH.cur,first);chDrawThread(true);ms.scrollTop=ms.scrollHeight-h+t}catch(e){toast("Önceki iletiler yüklenemedi.")}mm.busy=false}
+/* imzalı adresleri toplu al, görselleri doldur */
+async function chResolve(){const root=$("#chms");if(!root)return;const need=[...new Set([...root.querySelectorAll("img[data-p]:not([src])")].map(i=>i.dataset.p).filter(p=>!chPath(p)))];
+ const fill=()=>root.querySelectorAll("img[data-p]:not([src])").forEach(i=>{const u=chPath(i.dataset.p);if(u){i.src=u;i.onload=()=>i.parentNode.classList.remove("ld");i.onerror=()=>{CH.urls.delete(i.dataset.p);i.parentNode.classList.add("bad")}}});
+ if(!need.length){fill();return}
+ try{const r=await sb.storage.from("sohbet").createSignedUrls(need.slice(0,60),3000);(r.data||[]).forEach(x=>{if(x.signedUrl)CH.urls.set(x.path,{u:x.signedUrl,exp:Date.now()+2700000})});fill()}catch(e){}}
+async function chUrl(path,download){const h=CH.urls.get(path);if(h&&h.exp>Date.now()&&!download)return h.u;const r=await sb.storage.from("sohbet").createSignedUrl(path,3000,download?{download}:undefined);if(r.error||!r.data)throw r.error||new Error("url");if(!download)CH.urls.set(path,{u:r.data.signedUrl,exp:Date.now()+2700000});return r.data.signedUrl}
+/* ----- iletiye git, arama ----- */
+async function chGoto(id){const mm=CH.M[CH.cur];if(!mm)return;id=+id;let n=0;while(!mm.msgs.some(x=>x.id===id)&&mm.daha&&n++<8)await chLoadMsgs(CH.cur,mm.msgs.filter(x=>!x.pending).reduce((a,x)=>Math.min(a,x.id),1e15));
+ chDrawThread(true);const el=$(`#chms [data-mid="${id}"]`);if(!el){toast("İleti bu sohbetin görünür geçmişinde yok.");return}el.scrollIntoView({block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}
+function chSearchBar(){const b=$("#chsr");if(!b)return;if(!b.hidden){b.hidden=true;b.innerHTML="";return}
+ b.hidden=false;b.innerHTML=`<div class="chsr-i">${chIc("search")}<input id="chsq" type="search" placeholder="Bu sohbette ara (en az 2 harf)" autocomplete="off"><button class="chib" type="button" data-ch="tsearch" aria-label="Aramayı kapat">${chIc("x")}</button></div><div class="chsr-r" id="chsrr"></div>`;
+ let t=0;$("#chsq").oninput=e=>{clearTimeout(t);const q=e.target.value.trim();t=setTimeout(async()=>{const o=$("#chsrr");if(q.length<2){o.innerHTML="";return}
+  try{const r=await chRpc("sohbet_ara",{p_q:q,p_konusma:CH.cur,p_limit:30});o.innerHTML=r.length?r.map(m=>`<button type="button" data-ch="goto" data-id="${m.id}"><b>${esc(m.gad||"")}</b><time>${esc(chDayLbl(m.at))} ${chHM(m.at)}</time><span>${esc(String(m.metin||(m.vaka&&m.vaka.ad)||"").slice(0,100))}</span></button>`).join(""):`<div class="empty sm">Sonuç yok.</div>`}catch(er){o.innerHTML=`<div class="empty sm">Arama yapılamadı.</div>`}},300)};
+ setTimeout(()=>$("#chsq").focus(),30)}
+/* ----- tıklamalar ----- */
+function chClick(e){const b=e.target.closest("[data-ch]");if(!b){const mn=$("#chmenu");if(mn&&!e.target.closest("#chmenu"))chMenuClose();return}
+ const a=b.dataset.ch,id=b.dataset.id;
+ if(a!=="menu"&&a!=="react-m")chMenuClose();
+ if(a==="open"){chOpen(id)}
+ else if(a==="back")chClose();
+ else if(a==="dm")chDm(id);
+ else if(a==="down"){chScrollEnd();const mm=CH.M[CH.cur];if(mm)mm.below=0;b.hidden=true;chReadSoon()}
+ else if(a==="more")chMore();
+ else if(a==="reload")chOpen(CH.cur,{nopush:true});
+ else if(a==="tsearch")chSearchBar();
+ else if(a==="goto")chGoto(id);
+ else if(a==="info")chInfo();
+ else if(a==="attach")chAttachMenu(b);
+ else if(a==="menu")chMenu(id,b.closest(".chm"));
+ else if(a==="react")chReact(id,b.dataset.e);
+ else if(a==="img")chLight(id,+b.dataset.i);
+ else if(a==="file")chOpenFile(b.dataset.p,b.dataset.n);
+ else if(a==="case")chOpenCase(b.dataset.pid,b.dataset.vid);
+ else if(a==="retry")chRetry(id);
+ else if(a==="discard")chDiscard(id);
+ else if(a==="seen")chSeenDlg(id);
+ else if(a==="ntf")chNtfAsk();
+ else if(a==="ntfx"){CH.set.asked=true;chSaveSet();chNtBanner()}
+ else if(a==="rm-tray")chTrayRm(+b.dataset.i);
+ else if(a==="tag")chTag(b.dataset.t);
+ else if(a==="rp-x"){CH.reply=null;if(CH.edit){CH.edit=null;const tx=$("#chtx");if(tx){tx.value=chDraftGet();tx.dispatchEvent(new Event("input"))}}chReplyDraw()}}
+async function chDm(uid){try{const id=await chRpc("sohbet_birebir",{p_kisi:uid});await chLoadList();CH.q="";const q=$("#chq");if(q)q.value="";chOpen(id)}catch(e){toast(e.message||"Sohbet açılamadı.")}}
+/* ----- ileti menüsü (tepki, yanıtla, kopyala, düzenle, sil) ----- */
+function chFind(id){const mm=CH.M[CH.cur];return mm&&mm.msgs.find(x=>String(x.id)===String(id))}
+function chMenuClose(){const m=$("#chmenu");if(m)m.remove()}
+function chMenu(id,anchor,ev){chMenuClose();const m=chFind(id);if(!m||m.pending||m.sil)return;const r=$("#chr");if(!r)return;
+ const mine=m.g===CH.me.id,ed=mine&&["metin","gorsel","vaka"].includes(m.tur)&&Date.now()-chD(m.at)<864e5,del=mine||ME.admin;
+ const el=document.createElement("div");el.id="chmenu";el.className="chmenu";
+ el.innerHTML=`<div class="chem">${CHEMO.map(e=>`<button type="button" data-ch="react" data-id="${esc(m.id)}" data-e="${e}">${e}</button>`).join("")}</div>
+<button type="button" data-ch="m-reply" data-id="${esc(m.id)}">${chIc("reply")}Yanıtla</button>${m.metin?`<button type="button" data-ch="m-copy" data-id="${esc(m.id)}">${chIc("copy")}Kopyala</button>`:""}${ed?`<button type="button" data-ch="m-edit" data-id="${esc(m.id)}">${chIc("edit")}Düzenle</button>`:""}${del?`<button type="button" class="dng" data-ch="m-del" data-id="${esc(m.id)}">${chIc("trash")}Sil</button>`:""}`;
+ r.appendChild(el);const rr=r.getBoundingClientRect(),ar=(ev?{left:ev.clientX,right:ev.clientX,top:ev.clientY,bottom:ev.clientY}:anchor.getBoundingClientRect());
+ const w=el.offsetWidth,h=el.offsetHeight;let x=Math.min(Math.max(8,(mine?ar.right-w:ar.left)-rr.left),rr.width-w-8),y=ar.bottom-rr.top+6;if(y+h>rr.height-8)y=ar.top-rr.top-h-6;y=Math.min(Math.max(8,y),Math.max(8,rr.height-h-8));
+ el.style.left=x+"px";el.style.top=y+"px";el.addEventListener("click",ev2=>{const b=ev2.target.closest("[data-ch]");if(!b)return;ev2.stopPropagation();const a=b.dataset.ch;
+  if(a==="react"){chMenuClose();chReact(b.dataset.id,b.dataset.e)}else if(a==="m-reply"){chMenuClose();chReplyTo(m)}else if(a==="m-copy"){chMenuClose();try{navigator.clipboard.writeText(m.metin);toast("Kopyalandı")}catch(e){toast("Kopyalanamadı")}}
+  else if(a==="m-edit"){chMenuClose();chEditStart(m)}else if(a==="m-del"){chMenuClose();chDelAsk(m)}})}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")chMenuClose()});
+async function chReact(id,emo){const m=chFind(id);if(!m)return;const me=CH.me.id;
+ /* anında göster, sunucu yanıtıyla doğrula */
+ const old=JSON.stringify(m.tepki||{});const t={};Object.keys(m.tepki||{}).forEach(k=>{const a=m.tepki[k].filter(u=>u!==me);if(a.length)t[k]=a});const had=(m.tepki[emo]||[]).includes(me);if(!had)t[emo]=(t[emo]||[]).concat(me);m.tepki=t;chDrawThread();
+ try{const r=await chRpc("mesaj_tepki",{p_id:+id,p_emoji:emo});chIn(r,false)}catch(e){m.tepki=JSON.parse(old);chDrawThread();toast("Tepki gönderilemedi.")}}
+function chReplyTo(m){CH.edit=null;CH.reply={id:m.id,ad:m.gad,tur:m.tur,ozet:chPrev(m).slice(0,120)};chReplyDraw();const tx=$("#chtx");if(tx)tx.focus()}
+function chReplyDraw(){const b=$("#chrp");if(!b)return;if(CH.edit){b.hidden=false;b.innerHTML=`<span class="chrp-i">${chIc("edit")}</span><div><b>İletiyi düzenliyorsunuz</b></div><button class="chib" type="button" data-ch="rp-x" aria-label="Vazgeç">${chIc("x")}</button>`;return}
+ if(!CH.reply){b.hidden=true;b.innerHTML="";return}b.hidden=false;b.innerHTML=`<span class="chrp-i">${chIc("reply")}</span><div><b>${esc(CH.reply.ad||"")}</b><span>${esc((CH.reply.tur==="gorsel"?"📷 ":CH.reply.tur==="vaka"?"🩺 ":"")+CH.reply.ozet)}</span></div><button class="chib" type="button" data-ch="rp-x" aria-label="Yanıtı iptal et">${chIc("x")}</button>`}
+function chEditStart(m){CH.reply=null;CH.edit={id:m.id};const tx=$("#chtx");tx.value=m.metin||"";tx.dispatchEvent(new Event("input"));chReplyDraw();chSndState();tx.focus()}
+function chConfirm(title,text,ok,danger){return new Promise(res=>{const m=vkModal("chcf",`<h2 style="margin:0 0 6px">${esc(title)}</h2><p class="lead" style="margin:0 0 14px">${esc(text)}</p><div class="gbt"><button class="btn s" type="button" data-x data-r="0">Vazgeç</button><button class="btn ${danger?"p dngb":"p"}" type="button" data-r="1">${esc(ok)}</button></div>`);
+ m.onclick=e=>{const b=e.target.closest("[data-r]");if(b){m.hidden=true;res(b.dataset.r==="1")}else if(e.target===m){m.hidden=true;res(false)}}})}
+async function chDelAsk(m){if(!await chConfirm("İleti silinsin mi?",m.g===CH.me.id?"İleti herkes için silinir. Eklenen dosyalar da kaldırılır.":"Bu ileti herkes için silinir.","Sil",true))return;
+ try{const r=await chRpc("mesaj_sil",{p_id:+m.id});const yol=(r&&r.yollar)||[];if(yol.length){try{await sb.storage.from("sohbet").remove(yol)}catch(e){}}
+  m.sil=new Date().toISOString();m.metin=null;m.ek=null;m.vaka=null;m.yanit=null;m.tepki={};chDrawThread();chListSoon()}catch(e){toast(e.message||"Silinemedi.")}}
+/* ----- gönder: metin ----- */
+let chSeq=0;
+async function chSend(){const c=chCur();if(!c)return;const tx=$("#chtx");let t=(tx.value||"").trim();
+ if(CH.edit){if(!t&&!(chFind(CH.edit.id)||{}).ek)return;try{const r=await chRpc("mesaj_duzenle",{p_id:+CH.edit.id,p_metin:t});CH.edit=null;tx.value=chDraftGet();tx.dispatchEvent(new Event("input"));chReplyDraw();chIn(r,false)}catch(e){toast(e.message||"Düzenlenemedi.")}return}
+ const files=(CH.tray||[]).slice();if(!t&&!files.length)return;
+ const reply=CH.reply;CH.reply=null;tx.value="";try{localStorage.removeItem(chDK())}catch(e){}tx.dispatchEvent(new Event("input"));chReplyDraw();
+ if(files.length){CH.tray=[];chTrayDraw();chSendFiles(c,t,files,reply);return}
+ chPush(c,{tur:"metin",metin:t,yanit:reply},{p_tur:"metin",p_metin:t,p_yanit_id:reply?+reply.id:null})}
+function chPush(c,part,args){const mm=CH.M[c.id];if(!mm||!mm.loaded)return null;const ic=chNew();
+ const m=Object.assign({id:"p"+ic,ic,k:c.id,g:CH.me.id,gad:CH.me.ad,tepki:{},at:new Date().toISOString(),pending:true,n:++chSeq},part,{yanit:part.yanit?{id:part.yanit.id,ad:part.yanit.ad,tur:part.yanit.tur,ozet:part.yanit.ozet}:null});
+ m._args=args;mm.msgs.push(m);chDrawThread(false,true);chTry(m);return m}
+async function chTry(m){const c=CH.convs.find(x=>x.id===m.k),mm=CH.M[m.k];m.pending=true;m.fail=false;
+ try{const r=await chRpc("mesaj_gonder",Object.assign({p_konusma:m.k,p_istemci_id:m.ic,p_metin:null,p_ek:null,p_vaka:null,p_yanit_id:null},m._args));
+  const i=mm.msgs.findIndex(x=>x===m||x.ic===m.ic);r.ic=m.ic;if(i>=0){const dup=mm.msgs.findIndex((x,j)=>j!==i&&x.id===r.id);if(dup>=0)mm.msgs.splice(i,1);else mm.msgs[i]=r}
+  mm.msgs.sort((a,b)=>chOrd(a)-chOrd(b));if(c){c.son_at=r.at;c.ozet=chPrev(r);c.son_gonderen=CH.me.ad}
+  if(CH.cur===m.k)chDrawThread(false,true);chDrawList();chReadSoon()}
+ catch(e){m.pending=false;m.fail=true;m.err=(e&&e.message)||"";if(CH.cur===m.k)chDrawThread(false,true);if(/hızlı|sınır|erişim/i.test(m.err))toast(m.err)}}
+function chRetry(id){const mm=CH.M[CH.cur],m=mm&&mm.msgs.find(x=>String(x.id)===String(id));if(m){m.fail=false;m.pending=true;chDrawThread();if(m._upload)chUploadMsg(m);else chTry(m)}}
+function chDiscard(id){const mm=CH.M[CH.cur];if(!mm)return;mm.msgs=mm.msgs.filter(x=>String(x.id)!==String(id));chDrawThread()}
+/* görüntü alanı (mobil klavye) */
+function chViewport(){const r=$("#chr");if(!r||!chMob()||!window.visualViewport)return;const vv=window.visualViewport;
+ const set=()=>{if(!document.body.classList.contains("chat-th")){r.style.height="";r.style.top="";return}r.style.height=vv.height+"px";r.style.top=vv.offsetTop+"px";if(chNearBottom())chScrollEnd()};
+ if(!CH._vv){CH._vv=true;vv.addEventListener("resize",()=>{const r2=$("#chr");if(r2)set2()});vv.addEventListener("scroll",()=>{set2()})}
+ function set2(){const r2=$("#chr");if(!r2||!document.body.classList.contains("chat-th")){if(r2){r2.style.height="";r2.style.top=""}return}r2.style.height=vv.height+"px";r2.style.top=vv.offsetTop+"px"}
+ set()}
+
+/* ---------- v30: sohbet — ek yükleme, görüntü büyütücü, vaka paylaşımı, pencereler ---------- */
+const CHTAGS=["Fotoğraf","Röntgen","USG","EKG","Tahlil"];CH.tag="Fotoğraf";CH.tray=[];
+const chUuid=()=>(crypto.randomUUID?crypto.randomUUID():"f"+Date.now().toString(36)+Math.random().toString(36).slice(2,10));
+/* ----- ek menüsü ----- */
+function chAttachMenu(btn){chMenuClose();const r=$("#chr");if(!r)return;const el=document.createElement("div");el.id="chmenu";el.className="chmenu up";
+ const touch=matchMedia("(pointer:coarse)").matches;
+ el.innerHTML=`<button type="button" data-a="img">${chIc("img")}Fotoğraf veya röntgen</button>${touch?`<button type="button" data-a="cam">${chIc("camera")}Kamera ile çek</button>`:""}<button type="button" data-a="pdf">${chIc("file")}PDF dosyası</button><button type="button" data-a="case">${chIc("steth")}Vaka paylaş</button>`;
+ r.appendChild(el);const rr=r.getBoundingClientRect(),ar=btn.getBoundingClientRect();el.style.left=Math.max(8,ar.left-rr.left)+"px";el.style.bottom=(rr.bottom-ar.top+8)+"px";
+ el.onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;chMenuClose();if(a==="img")$("#chf1").click();else if(a==="cam")$("#chf2").click();else if(a==="pdf")$("#chf3").click();else chCasePick()}}
+/* ----- dosya ekleme ----- */
+function chAddFiles(files){if(!CH.cur)return;const t=CH.tray=CH.tray||[];let skip=0;
+ for(const f of files){
+  if(t.length>=8){toast("Bir iletide en fazla 8 dosya gönderebilirsiniz.");break}
+  const nm=f.name||"";
+  if(/\.(dcm|dicom)$/i.test(nm)){toast("DICOM dosyaları desteklenmiyor. Görüntüyü JPEG/PNG olarak dışa aktarıp gönderin.");continue}
+  if(f.type==="application/pdf"||/\.pdf$/i.test(nm)){if(f.size>5.5*1048576){toast("PDF en fazla 5 MB olabilir: "+nm);continue}t.push({f,kind:"pdf"});continue}
+  if(f.type.startsWith("image/")){if(f.size>25*1048576){toast("Görüntü çok büyük (en fazla 25 MB): "+nm);continue}t.push({f,kind:"img",url:URL.createObjectURL(f)});continue}
+  skip++}
+ if(skip)toast("Yalnızca görüntü ve PDF gönderilebilir.");chTrayDraw();const tx=$("#chtx");if(tx&&matchMedia("(pointer:fine)").matches)tx.focus()}
+function chTrayDraw(){const b=$("#chtray");if(!b)return;const t=CH.tray||[];if(!t.length){b.hidden=true;b.innerHTML="";chSndState();return}
+ const imgs=t.filter(x=>x.kind==="img").length;
+ b.hidden=false;b.innerHTML=`<div class="chtr-i">${t.map((x,i)=>x.kind==="img"?`<div class="chtr"><img src="${x.url}" alt="Seçilen görüntü ${i+1}"><button type="button" data-ch="rm-tray" data-i="${i}" aria-label="Kaldır">${chIc("x")}</button></div>`:`<div class="chtr pdf">${chIc("file")}<small>${esc(x.f.name)}</small><button type="button" data-ch="rm-tray" data-i="${i}" aria-label="Kaldır">${chIc("x")}</button></div>`).join("")}</div>${imgs?`<div class="chtr-t"><small>Görüntü türü</small>${CHTAGS.map(k=>`<button type="button" class="chip" aria-pressed="${CH.tag===k}" data-ch="tag" data-t="${k}">${k}</button>`).join("")}</div>`:""}`;chSndState()}
+function chTrayRm(i){const t=CH.tray||[];const x=t[i];if(x&&x.url)URL.revokeObjectURL(x.url);t.splice(i,1);chTrayDraw()}
+function chTag(k){CH.tag=k;chTrayDraw()}
+/* ----- görüntü sıkıştırma (depolama ve hız için) ----- */
+async function chBitmap(file){try{return await createImageBitmap(file,{imageOrientation:"from-image"})}catch(e){return await new Promise((res,rej)=>{const i=new Image();const u=URL.createObjectURL(file);i.onload=()=>{res(i)};i.onerror=()=>rej(new Error("Bu görüntü açılamadı (biçim desteklenmiyor olabilir)."));i.src=u})}}
+async function chShrink(bmp,max,q){const w0=bmp.width||bmp.naturalWidth,h0=bmp.height||bmp.naturalHeight,s=Math.min(1,max/Math.max(w0,h0)),w=Math.max(1,Math.round(w0*s)),h=Math.max(1,Math.round(h0*s));
+ const cv=document.createElement("canvas");cv.width=w;cv.height=h;const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,w,h);cx.drawImage(bmp,0,0,w,h);
+ const blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",q));if(!blob)throw new Error("Görüntü işlenemedi.");return{blob,w,h}}
+async function chPrepImg(file,tag){const hi=tag!=="Fotoğraf",max=hi?2400:1600,q=hi?.9:.82,bmp=await chBitmap(file);const w0=bmp.width||bmp.naturalWidth,h0=bmp.height||bmp.naturalHeight;
+ let big;if(file.type==="image/jpeg"&&file.size<650000&&Math.max(w0,h0)<=max)big={blob:file,w:w0,h:h0};else big=await chShrink(bmp,max,q);
+ if(big.blob.size>5.6*1048576)big=await chShrink(bmp,1800,.72);
+ if(big.blob.size>5.6*1048576)throw new Error("Görüntü sıkıştırılsa bile çok büyük.");
+ const th=await chShrink(bmp,420,.72);return{big,th}}
+/* ----- gönderme (yükleme + ileti) ----- */
+function chSendFiles(c,text,files,reply){const imgs=files.filter(x=>x.kind==="img"),pdfs=files.filter(x=>x.kind==="pdf"),tag=CH.tag;
+ const mm=CH.M[c.id];if(!mm||!mm.loaded)return;
+ if(imgs.length){const m=chMkUp(c,"gorsel",imgs,text,reply,tag);mm.msgs.push(m)}
+ if(pdfs.length){const m=chMkUp(c,"dosya",pdfs,imgs.length?"":text,imgs.length?null:reply,tag);mm.msgs.push(m)}
+ CH.tag="Fotoğraf";chDrawThread(false,true);mm.msgs.filter(m=>m._upload&&m.pending&&!m._started).forEach(m=>{m._started=true;chUploadMsg(m)})}
+function chMkUp(c,tur,list,text,reply,tag){const ic=chNew();
+ const ek=list.map((x,i)=>({y:"local:"+i,local:x.url||"",ad:x.f.name,m:x.kind==="pdf"?"application/pdf":"image/jpeg",e:x.kind==="img"?tag:"",b:x.f.size}));
+ return{id:"p"+ic,ic,k:c.id,g:CH.me.id,gad:CH.me.ad,tur,metin:text||null,ek,tepki:{},at:new Date().toISOString(),pending:true,n:++chSeq,up:.02,yanit:reply?{id:reply.id,ad:reply.ad,tur:reply.tur,ozet:reply.ozet}:null,
+  _upload:{files:list,tag,done:[]},_args:{}}}
+async function chUploadMsg(m){const U=m._upload,n=U.files.length,st=sb.storage.from("sohbet");m.pending=true;m.fail=false;
+ try{for(let i=U.done.length;i<n;i++){const x=U.files[i];let item;
+   if(x.kind==="img"){const {big,th}=await chPrepImg(x.f,U.tag);const id=chUuid(),y=`${CH.kid}/${m.k}/${id}.jpg`,k=`${CH.kid}/${m.k}/${id}_k.jpg`;
+    m.up=(i+.35)/n;chDrawUp(m);
+    let r=await st.upload(y,big.blob,{contentType:"image/jpeg",upsert:false});if(r.error)throw r.error;
+    m.up=(i+.8)/n;chDrawUp(m);
+    r=await st.upload(k,th.blob,{contentType:"image/jpeg",upsert:false});if(r.error){try{await st.remove([y])}catch(e){}throw r.error}
+    item={y,k,ad:(x.f.name||"foto.jpg").slice(0,100),b:big.blob.size,m:"image/jpeg",w:big.w,h:big.h,e:U.tag}}
+   else{const id=chUuid(),y=`${CH.kid}/${m.k}/${id}.pdf`;m.up=(i+.5)/n;chDrawUp(m);const r=await st.upload(y,x.f,{contentType:"application/pdf",upsert:false});if(r.error)throw r.error;item={y,ad:(x.f.name||"dosya.pdf").slice(0,100),b:x.f.size,m:"application/pdf"}}
+   U.done.push(item)}
+  m.up=.98;chDrawUp(m);
+  m._args={p_tur:m.tur,p_metin:m.metin,p_ek:U.done,p_yanit_id:m.yanit?+m.yanit.id:null};
+  const loc=(m.ek||[]).map(e=>e.local).filter(Boolean);
+  await chTry(m);if(!m.fail){loc.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});U.files.forEach(x=>{if(x.url)try{URL.revokeObjectURL(x.url)}catch(e){}})}}
+ catch(e){m.pending=false;m.fail=true;m.err=(e&&e.message)||"Yükleme başarısız.";if(CH.cur===m.k)chDrawThread(false,true);toast(/size|large|büyük|exceed/i.test(m.err)?"Dosya çok büyük.":"Dosya yüklenemedi. Tekrar deneyin.")}}
+function chDrawUp(m){const b=document.querySelector(`#chms [data-mid="${m.id}"] .chup i`);if(b)b.style.width=Math.round((m.up||0)*100)+"%"}
+/* ----- dosya aç (PDF) ----- */
+async function chOpenFile(path,name){const w=window.open("","_blank");try{const u=await chUrl(path);if(w){w.opener=null;w.location=u}else location.href=u}catch(e){if(w)w.close();toast("Dosya açılamadı.")}}
+/* ----- görüntü büyütücü (röntgen için parlaklık, kontrast, negatif, yakınlaştırma) ----- */
+function chLight(mid,idx){const mm=CH.M[CH.cur];if(!mm)return;const list=[];mm.msgs.forEach(m=>{if(m.sil||m.tur!=="gorsel"||!m.ek)return;m.ek.forEach((e,i)=>{if(/^image\//.test(e.m||"image/")&&!e.local)list.push({m,e,key:m.id+":"+i})})});
+ let cur=Math.max(0,list.findIndex(x=>x.key===mid+":"+idx));if(!list.length)return;
+ let sc=1,tx=0,ty=0,br=1,ct=1,inv=0;const ptr=new Map();let pd=0,ps=1;
+ let o=$("#chlb");if(o)o.remove();o=document.createElement("div");o.id="chlb";o.className="chlb";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Görüntü büyütücü");
+ o.innerHTML=`<div class="chlb-t"><div><b id="chlt"></b><small id="chls"></small></div><div class="chlb-b"><a id="chld" class="chib" title="İndir" aria-label="İndir" download>${chIc("download")}</a><button class="chib" id="chlx" type="button" aria-label="Kapat">${chIc("x")}</button></div></div>
+<div class="chlb-s" id="chlst"><img id="chli" alt="" draggable="false"></div><button class="chlb-n p" id="chlp" type="button" aria-label="Önceki">${chIc("back")}</button><button class="chlb-n n" id="chln" type="button" aria-label="Sonraki">${chIc("back")}</button>
+<div class="chlb-c"><label>Parlaklık<input type="range" id="chlbr" min="40" max="220" value="100"></label><label>Kontrast<input type="range" id="chlct" min="40" max="260" value="100"></label><button type="button" class="chip" id="chlin" aria-pressed="false">Negatif</button><button type="button" class="chip" id="chlrs">Sıfırla</button><span class="chlb-z"><button class="chib" type="button" id="chlm" aria-label="Uzaklaştır">−</button><button class="chib" type="button" id="chlpz" aria-label="Yakınlaştır">+</button></span></div>`;
+ document.body.appendChild(o);document.body.classList.add("chlb-open");
+ const img=o.querySelector("#chli"),st=o.querySelector("#chlst");
+ const apply=()=>{img.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;img.style.filter=`brightness(${br}) contrast(${ct}) invert(${inv})`;st.classList.toggle("zm",sc>1)};
+ const reset=(f)=>{sc=1;tx=0;ty=0;if(f){br=1;ct=1;inv=0;o.querySelector("#chlbr").value=100;o.querySelector("#chlct").value=100;o.querySelector("#chlin").setAttribute("aria-pressed","false")}apply()};
+ const zoom=(f,cx,cy)=>{const n=Math.min(8,Math.max(1,sc*f));if(n===1){tx=0;ty=0}else if(cx!=null){const r=st.getBoundingClientRect(),dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height/2);tx=dx-(dx-tx)*(n/sc);ty=dy-(dy-ty)*(n/sc)}sc=n;apply()};
+ let tok=0;const show=async i=>{cur=(i+list.length)%list.length;const it=list[cur],tk=++tok;reset(false);const e=it.e;
+  o.querySelector("#chlt").textContent=(e.e&&e.e!=="Fotoğraf"?e.e+" · ":"")+(it.m.gad||"");o.querySelector("#chls").textContent=chDayLbl(it.m.at)+" "+chHM(it.m.at)+" · "+(cur+1)+"/"+list.length+(it.m.metin?" · "+it.m.metin.slice(0,60):"");
+  o.querySelector("#chlp").hidden=o.querySelector("#chln").hidden=list.length<2;img.classList.add("ld");
+  const th=chPath(e.k||e.y);if(th)img.src=th;
+  try{const u=await chUrl(e.y);if(tk!==tok)return;const pre=new Image();pre.onload=()=>{if(tk===tok){img.src=u;img.classList.remove("ld")}};pre.onerror=()=>{if(tk===tok)img.classList.remove("ld")};pre.src=u;
+   const d=o.querySelector("#chld");chUrl(e.y,e.ad||"goruntu.jpg").then(du=>{if(tk===tok)d.href=du}).catch(()=>{})}catch(er){img.classList.remove("ld");toast("Görüntü yüklenemedi.")}};
+ const close=()=>{o.remove();document.body.classList.remove("chlb-open");document.removeEventListener("keydown",key)};
+ const key=e=>{if(e.key==="Escape")close();else if(e.key==="ArrowLeft")show(cur-1);else if(e.key==="ArrowRight")show(cur+1);else if(e.key==="+"||e.key==="=")zoom(1.3);else if(e.key==="-")zoom(1/1.3)};
+ document.addEventListener("keydown",key);
+ o.querySelector("#chlx").onclick=close;o.querySelector("#chlp").onclick=()=>show(cur-1);o.querySelector("#chln").onclick=()=>show(cur+1);
+ o.querySelector("#chlbr").oninput=e=>{br=e.target.value/100;apply()};o.querySelector("#chlct").oninput=e=>{ct=e.target.value/100;apply()};
+ o.querySelector("#chlin").onclick=e=>{inv=inv?0:1;e.currentTarget.setAttribute("aria-pressed",inv?"true":"false");apply()};o.querySelector("#chlrs").onclick=()=>reset(true);
+ o.querySelector("#chlpz").onclick=()=>zoom(1.4);o.querySelector("#chlm").onclick=()=>zoom(1/1.4);
+ st.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
+ st.addEventListener("dblclick",e=>{if(sc>1)reset(false);else zoom(2.5,e.clientX,e.clientY)});
+ let lastTap=0;st.addEventListener("pointerdown",e=>{st.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptr.size===2){const [a,b]=[...ptr.values()];pd=Math.hypot(a.x-b.x,a.y-b.y);ps=sc}
+  if(e.pointerType==="touch"&&ptr.size===1){const n=Date.now();if(n-lastTap<300){if(sc>1)reset(false);else zoom(2.5,e.clientX,e.clientY)}lastTap=n}});
+ st.addEventListener("pointermove",e=>{const p=ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pd){const n=Math.min(8,Math.max(1,ps*d/pd));sc=n;if(n===1){tx=0;ty=0}apply()}}
+  else if(sc>1){tx+=dx;ty+=dy;apply()}});
+ const up=e=>{ptr.delete(e.pointerId);if(ptr.size<2)pd=0};st.addEventListener("pointerup",e=>{const p=ptr.get(e.pointerId);up(e)});st.addEventListener("pointercancel",up);
+ /* kaydırarak önceki/sonraki (yakınlaştırılmamışken) */
+ let sx=null;st.addEventListener("touchstart",e=>{sx=e.touches.length===1&&sc===1?e.touches[0].clientX:null},{passive:true});st.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>70&&list.length>1)show(cur+(dx<0?1:-1))},{passive:true});
+ show(cur);o.querySelector("#chlx").focus()}
+/* ----- vaka paylaşımı ----- */
+function chCaseSnap(p,v){v=v||lastV(p);const dx=((v&&v.dx)||[]).slice(0,4).map(d=>({n:d.n,p:d.p})),sy=((v&&v.sym)||[]).slice(0,8);
+ return{pid:p.id,vid:v&&v.ai?v.id:"",ad:p.name,tur:p.species,irk:p.breed||"",yas:fmtAge(p.age),kilo:p.weight||"",cins:(p.sex||"")+(p.neut?", kısır":""),urg:v?(aciliyetOf(v)||""):"",dx,bulgu:sy,
+  ozet:v&&v.ai&&v.ai.ozet?String(v.ai.ozet).slice(0,260):(v&&v.anam?String(v.anam).slice(0,200):"")}}
+async function chSendCase(convId,p,v,note){const snap=chCaseSnap(p,v);
+ const c=CH.convs.find(x=>x.id===convId);if(!c)throw new Error("Sohbet bulunamadı.");
+ const r=await chRpc("mesaj_gonder",{p_konusma:convId,p_tur:"vaka",p_metin:note||null,p_ek:null,p_vaka:snap,p_yanit_id:null,p_istemci_id:chNew()});
+ c.son_at=r.at;c.ozet=chPrev(r);c.son_gonderen=CH.me.ad;const mm=CH.M[convId];if(mm&&mm.loaded){if(!mm.msgs.some(x=>x.id===r.id))mm.msgs.push(r);mm.msgs.sort((a,b)=>chOrd(a)-chOrd(b))}
+ chDrawList();if(CH.cur===convId)chDrawThread(false,true);return r}
+function chCasePick(){const c=chCur();if(!c)return;
+ const m=vkModal("chcp",`<div class="mdh"><div><h2 style="margin:0">Vaka paylaş</h2><div class="sub">${esc(chName(c))} sohbetine kart olarak gider</div></div><button class="btn s sm" data-x type="button">Kapat</button></div><div id="chcpk"></div><div id="chcps" hidden></div>`);
+ const pk=m.querySelector("#chcpk"),st=m.querySelector("#chcps");let sel=null;
+ const step2=p=>{sel=p;const vs=[...p.visits].reverse();pk.hidden=true;st.hidden=false;
+  st.innerHTML=`<div class="chcp-p">${avHtml(p,"sm")}<div><b>${esc(p.name)}</b><small>${esc(p.species)}${p.breed?", "+esc(p.breed):""}, ${esc(fmtAge(p.age))}</small></div><button class="link" type="button" id="chcpb">Değiştir</button></div>
+${vs.length?`<label class="lbl">Hangi konsültasyon?</label><select id="chcpv" class="sel">${vs.map((v,i)=>`<option value="${esc(v.id)}">${esc(fmtDate(v.date))} · ${esc(dxn(v))}${v.dx&&v.dx[0]?" %"+v.dx[0].p:""}</option>`).join("")}<option value="">Yalnızca hasta bilgisi</option></select>`:`<p class="sub">Bu hastanın henüz konsültasyonu yok; yalnızca hasta bilgisi paylaşılır.</p>`}
+<label class="lbl" for="chcpn">Not (isteğe bağlı)</label><textarea id="chcpn" class="inp" rows="2" maxlength="300" placeholder="Örn. Sizce ek tetkik gerekir mi?"></textarea>
+<p class="note">Hasta sahibinin adı ve telefonu karta eklenmez.</p><div class="gbt"><button class="btn s" type="button" data-x>Vazgeç</button><button class="btn p big" id="chcpg" type="button">${chIc("send")} Gönder</button></div>`;
+  st.querySelector("#chcpb").onclick=()=>{st.hidden=true;pk.hidden=false};
+  st.querySelector("#chcpg").onclick=async e=>{const b=e.currentTarget;b.disabled=true;const sv=st.querySelector("#chcpv"),v=sv?(sv.value?p.visits.find(x=>x.id===sv.value):null):null;
+   try{await chSendCase(c.id,p,v||{ai:null,dx:[],sym:[],id:""},(st.querySelector("#chcpn").value||"").trim());m.hidden=true;toast("Vaka paylaşıldı")}catch(er){b.disabled=false;toast(er.message||"Paylaşılamadı.")}}};
+ picker(pk,id=>{const p=P.find(x=>x.id===id);if(p)step2(p)},{ph:"Hasta adı veya protokol no yazın"})}
+/* hasta/sonuç sayfasından "Sohbette paylaş" */
+function chShareOpen(pid,vid){const p=P.find(x=>x.id===pid);if(!p)return;if(!CH.ready){toast("Sohbet hazır değil.");return}
+ const v=vid?p.visits.find(x=>x.id===vid):lastV(p);
+ const convs=CH.convs.slice().sort((a,b)=>(b.tur==="klinik")-(a.tur==="klinik")||chD(b.son_at)-chD(a.son_at));
+ const dmIds=new Set(convs.filter(c=>c.tur==="birebir"&&c.karsi).map(c=>c.karsi.id));
+ const m=vkModal("chsh",`<div class="mdh"><div><h2 style="margin:0">Sohbette paylaş</h2><div class="sub">${esc(p.name)}${v&&v.dx&&v.dx[0]?" · "+esc(v.dx[0].n)+" %"+esc(v.dx[0].p):""}</div></div><button class="btn s sm" data-x type="button">Kapat</button></div>
+<label class="lbl" for="chshn">Not (isteğe bağlı)</label><textarea id="chshn" class="inp" rows="2" maxlength="300" placeholder="Örn. Bu bulgulara göre ne düşünürsünüz?"></textarea>
+<div class="chsh-l">${convs.map(c=>`<button type="button" class="cht" data-c="${esc(c.id)}">${c.tur==="klinik"?`<span class="cha chk sm"><b>${chIc("users")}</b></span>`:c.tur==="grup"?chAv(c.ad,c.id,"cg sm"):chAv(chName(c),c.karsi&&c.karsi.id,"sm",c.karsi?chIsOn(c.karsi.id):false)}<span><b>${esc(chName(c))}</b><small>${c.tur==="klinik"?"Tüm ekip":c.tur==="grup"?"Grup":"Birebir"}</small></span></button>`).join("")}
+${CH.team.filter(x=>x.id!==CH.me.id&&!dmIds.has(x.id)).map(x=>`<button type="button" class="cht" data-u="${esc(x.id)}">${chAv(x.ad,x.id,"sm",chIsOn(x.id))}<span><b>${esc(x.ad)}</b><small>${esc(CHROLE[x.rol]||"")} · yeni birebir sohbet</small></span></button>`).join("")}</div><p class="note">Hasta sahibinin adı ve telefonu paylaşılmaz.</p>`);
+ m.querySelector(".chsh-l").onclick=async e=>{const b=e.target.closest(".cht");if(!b)return;b.disabled=true;let cid=b.dataset.c;
+  try{if(!cid){cid=await chRpc("sohbet_birebir",{p_kisi:b.dataset.u});await chLoadList()}
+   const note=(m.querySelector("#chshn").value||"").trim();const mmx=CH.M[cid];if(!mmx||!mmx.loaded){await chLoadMsgs(cid)}
+   await chSendCase(cid,p,v||{ai:null,dx:[],sym:[],id:""},note);m.hidden=true;toast("Vaka sohbette paylaşıldı");GO.chat();chOpen(cid)}
+  catch(er){b.disabled=false;toast(er.message||"Paylaşılamadı.")}}}
+async function chOpenCase(pid,vid){let p=P.find(x=>x.id===pid);if(!p){toast("Hasta bilgileri yenileniyor…");try{await loadAll()}catch(e){}p=P.find(x=>x.id===pid)}
+ if(!p){toast("Bu hasta listenizde bulunamadı. Silinmiş olabilir.");return}document.body.classList.remove("chat-th");
+ if(vid&&p.visits.some(x=>x.id===vid))openResult(pid,vid);else openPatient(pid)}
+/* ----- pencereler: yeni sohbet, bilgi, ayarlar, görenler ----- */
+function chPick(list,sel,multi){return list.map(p=>`<label class="chpk"><input type="${multi?"checkbox":"radio"}" name="chpk" value="${esc(p.id)}" ${sel&&sel.has(p.id)?"checked":""}>${chAv(p.ad,p.id,"sm",chIsOn(p.id))}<span><b>${esc(p.ad)}</b><small>${esc(CHROLE[p.rol]||"")} · ${esc(chStat(p.id))}</small></span></label>`).join("")}
+function chNewDlg(){const others=CH.team.filter(p=>p.id!==CH.me.id);let mode="dm";
+ const m=vkModal("chnw",`<div class="mdh"><div><h2 style="margin:0">Yeni sohbet</h2><div class="sub">Kliniğinizdeki biriyle yazışın ya da grup kurun</div></div><button class="btn s sm" data-x type="button">Kapat</button></div>
+<div class="seg2" id="chnwt"><button type="button" data-m="dm" aria-pressed="true">Birebir</button><button type="button" data-m="grp" aria-pressed="false">Grup</button></div><div id="chnwb"></div>`);
+ const b=m.querySelector("#chnwb");
+ const draw=()=>{m.querySelectorAll("#chnwt button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===mode));
+  if(!others.length){b.innerHTML=`<div class="empty sm">Kliniğinizde başka kullanıcı yok. Klinik Yönetimi'nden ekip arkadaşı ekleyin.</div>`;return}
+  if(mode==="dm"){b.innerHTML=`<div class="chpks">${others.map(p=>`<button type="button" class="cht" data-u="${esc(p.id)}">${chAv(p.ad,p.id,"",chIsOn(p.id))}<span><b>${esc(p.ad)}</b><small>${esc(CHROLE[p.rol]||"")} · ${esc(chStat(p.id))}</small></span></button>`).join("")}</div>`;
+   b.querySelector(".chpks").onclick=e=>{const x=e.target.closest("[data-u]");if(x){m.hidden=true;chDm(x.dataset.u)}}}
+  else{b.innerHTML=`<label class="lbl" for="chgn">Grup adı</label><input id="chgn" class="inp" maxlength="60" placeholder="Örn. Acil vakalar" autocomplete="off"><label class="lbl">Üyeler</label><div class="chpks">${chPick(others,null,true)}</div><div class="gbt"><button class="btn s" type="button" data-x>Vazgeç</button><button class="btn p big" id="chgc" type="button">Grubu oluştur</button></div>`;
+   b.querySelector("#chgc").onclick=async e=>{const btn=e.currentTarget,ad=b.querySelector("#chgn").value.trim(),ids=[...b.querySelectorAll("input:checked")].map(i=>i.value);
+    if(ad.length<2){toast("Grup adı en az 2 harf olmalı.");return}if(!ids.length){toast("En az bir kişi seçin.");return}btn.disabled=true;
+    try{const id=await chRpc("sohbet_grup_olustur",{p_ad:ad,p_uyeler:ids});await chLoadList();m.hidden=true;chOpen(id)}catch(er){btn.disabled=false;toast(er.message||"Grup kurulamadı.")}}}};
+ m.querySelector("#chnwt").onclick=e=>{const x=e.target.closest("[data-m]");if(x){mode=x.dataset.m;draw()}};draw()}
+async function chInfo(){const c=chCur();if(!c)return;const mm=CH.M[c.id],ul=(mm&&mm.uyeler)||[];const men=ul.find(u=>u.id===CH.me.id),yon=(men&&men.rol==="yonetici")||ME.admin;
+ const head=c.tur==="birebir"&&c.karsi?(()=>{const p=chPerson(c.karsi.id)||{ad:c.karsi.ad,rol:""};return`<div class="chinf-h">${chAv(p.ad,p.id,"lg",chIsOn(p.id))}<div><h2 style="margin:0">${esc(p.ad)}</h2><div class="sub">${esc(CHROLE[p.rol]||"")} · ${esc(chStat(p.id))}</div></div></div>`})()
+  :`<div class="chinf-h">${c.tur==="klinik"?`<span class="cha chk lg"><b>${chIc("users")}</b></span>`:chAv(c.ad,c.id,"cg lg")}<div><h2 style="margin:0">${esc(chName(c))}</h2><div class="sub">${ul.length||c.uye_sayi} üye</div></div></div>`;
+ const members=c.tur==="birebir"?"":`<h3 class="h0">Üyeler</h3><div class="chpks">${ul.slice().sort((a,b)=>chIsOn(b.id)-chIsOn(a.id)||a.ad.localeCompare(b.ad,"tr")).map(u=>`<div class="cht static">${chAv(u.ad,u.id,"",chIsOn(u.id))}<span><b>${esc(u.ad)}${u.id===CH.me.id?" (siz)":""}${u.rol==="yonetici"&&c.tur==="grup"?' <i class="chyon">yönetici</i>':""}</b><small>${esc(CHROLE[(chPerson(u.id)||{}).rol]||"")} · ${esc(chStat(u.id))}</small></span>${c.tur==="grup"&&yon&&u.id!==CH.me.id&&u.id!==c.olusturan?`<button class="btn s sm" data-rm="${esc(u.id)}" type="button">Çıkar</button>`:""}</div>`).join("")}</div>`;
+ const add=c.tur==="grup"&&yon?`<button class="btn s" id="chia" type="button">${chIc("plus")} Üye ekle</button><button class="btn s" id="chir" type="button">${chIc("edit")} Adı değiştir</button>`:"";
+ const m=vkModal("chin",`<div class="mdh"><div></div><button class="btn s sm" data-x type="button">Kapat</button></div>${head}
+<label class="chsw"><input type="checkbox" id="chmu" ${c.sessiz?"checked":""}><span><b>Sessize al</b><small>Bildirim ve ses gelmez; okunmamış sayısı toplamda sayılmaz.</small></span></label>
+${c.tur==="birebir"?`<div class="row"><button class="btn s" id="chic" type="button">${chIc("steth")} Vaka paylaş</button></div>`:""}${members}<div class="row chinf-a">${add}</div>
+${c.tur==="grup"?`<div class="row chinf-a"><button class="btn s dng" id="chil" type="button">Gruptan ayrıl</button>${(c.olusturan===CH.me.id||ME.admin)?`<button class="btn s dng" id="chid" type="button">Grubu sil</button>`:""}</div>`:""}`,true);
+ m.querySelector("#chmu").onchange=async e=>{c.sessiz=e.target.checked;try{await chRpc("sohbet_sessiz",{p_konusma:c.id,p_sessiz:c.sessiz})}catch(er){toast("Kaydedilemedi.")}chBadge();chDrawList()};
+ const ic=m.querySelector("#chic");if(ic)ic.onclick=()=>{m.hidden=true;chCasePick()};
+ m.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{if(!await chConfirm("Üye çıkarılsın mı?","Bu kişi gruptan çıkarılır ve yeni iletileri göremez.","Çıkar",true))return;try{await chRpc("sohbet_grup_uye",{p_konusma:c.id,p_ekle:null,p_cikar:[b.dataset.rm]});await chLoadMsgs(c.id);chDrawThread();chInfo()}catch(er){toast(er.message||"İşlem yapılamadı.")}});
+ const ia=m.querySelector("#chia");if(ia)ia.onclick=()=>{const have=new Set(ul.map(u=>u.id)),cand=CH.team.filter(p=>!have.has(p.id));
+  const mm2=vkModal("chad",`<div class="mdh"><div><h2 style="margin:0">Gruba üye ekle</h2><div class="sub">Eklenenler yalnızca katıldıktan sonraki iletileri görür</div></div><button class="btn s sm" data-x type="button">Kapat</button></div>${cand.length?`<div class="chpks">${chPick(cand,null,true)}</div><div class="gbt"><button class="btn s" type="button" data-x>Vazgeç</button><button class="btn p big" id="chag" type="button">Ekle</button></div>`:`<div class="empty sm">Eklenebilecek başka kişi yok.</div>`}`);
+  const g=mm2.querySelector("#chag");if(g)g.onclick=async()=>{const ids=[...mm2.querySelectorAll("input:checked")].map(i=>i.value);if(!ids.length){toast("Kişi seçin.");return}g.disabled=true;try{await chRpc("sohbet_grup_uye",{p_konusma:c.id,p_ekle:ids,p_cikar:null});mm2.hidden=true;await chLoadMsgs(c.id);chDrawThread();chInfo()}catch(er){g.disabled=false;toast(er.message||"Eklenemedi.")}}};
+ const ir=m.querySelector("#chir");if(ir)ir.onclick=()=>{const m3=vkModal("chrn",`<h2 style="margin:0 0 10px">Grup adı</h2><input id="chrnv" class="inp" maxlength="60" value="${esc(c.ad||"")}"><div class="gbt"><button class="btn s" data-x type="button">Vazgeç</button><button class="btn p" id="chrng" type="button">Kaydet</button></div>`);
+  m3.querySelector("#chrng").onclick=async()=>{const v=m3.querySelector("#chrnv").value.trim();if(v.length<2){toast("Ad en az 2 harf olmalı.");return}try{await chRpc("sohbet_grup_duzenle",{p_konusma:c.id,p_ad:v});c.ad=v;m3.hidden=true;$("#chin").hidden=true;chDrawList();chDrawThreadFull();chDrawThread(false,true)}catch(er){toast(er.message||"Kaydedilemedi.")}}};
+ const il=m.querySelector("#chil");if(il)il.onclick=async()=>{if(!await chConfirm("Gruptan ayrılınsın mı?","Bu gruba yeniden eklenmeniz gerekir.","Ayrıl",true))return;try{await chRpc("sohbet_ayril",{p_konusma:c.id});m.hidden=true;delete CH.M[c.id];CH.convs=CH.convs.filter(x=>x.id!==c.id);chClose();chDrawList()}catch(er){toast(er.message||"İşlem yapılamadı.")}};
+ const id2=m.querySelector("#chid");if(id2)id2.onclick=async()=>{if(!await chConfirm("Grup silinsin mi?","Tüm iletiler ve dosyalar herkes için silinir. Bu geri alınamaz.","Grubu sil",true))return;try{const r=await chRpc("sohbet_grup_sil",{p_konusma:c.id});await chRmPaths((r&&r.yollar)||[]);m.hidden=true;delete CH.M[c.id];CH.convs=CH.convs.filter(x=>x.id!==c.id);chClose();chDrawList()}catch(er){toast(er.message||"Silinemedi.")}}}
+async function chRmPaths(paths){for(let i=0;i<paths.length;i+=100){try{await sb.storage.from("sohbet").remove(paths.slice(i,i+100))}catch(e){}}}
+function chSeenDlg(id){const mm=CH.M[CH.cur];const m=chFind(id);if(!mm||!m)return;const oth=(mm.uyeler||[]).filter(u=>u.id!==CH.me.id),seen=oth.filter(u=>u.okuma>=m.id),not=oth.filter(u=>u.okuma<m.id);
+ vkModal("chse",`<div class="mdh"><div><h2 style="margin:0">İleti durumu</h2></div><button class="btn s sm" data-x type="button">Kapat</button></div><h3 class="h0">Gördü (${seen.length})</h3><div class="chpks">${seen.map(u=>`<div class="cht static">${chAv(u.ad,u.id,"sm",chIsOn(u.id))}<span><b>${esc(u.ad)}</b></span></div>`).join("")||'<div class="empty sm">Henüz kimse görmedi.</div>'}</div>${not.length?`<h3 class="h0">Henüz görmedi (${not.length})</h3><div class="chpks">${not.map(u=>`<div class="cht static">${chAv(u.ad,u.id,"sm",chIsOn(u.id))}<span><b>${esc(u.ad)}</b></span></div>`).join("")}</div>`:""}`)}
+async function chNtfAsk(){try{const r=await Notification.requestPermission();CH.set.asked=true;CH.set.ntf=r==="granted";chSaveSet();chNtBanner();if(r==="granted")toast("Bildirimler açıldı");else if(r==="denied")toast("Tarayıcı bildirimi engelledi. Adres çubuğundaki kilit simgesinden izin verebilirsiniz.")}catch(e){toast("Bu tarayıcı bildirimi desteklemiyor.")}}
+async function chSetDlg(){const hasN=typeof Notification!=="undefined";let oz=null;if(ME.admin){try{oz=await chRpc("sohbet_ozet")}catch(e){}}
+ const m=vkModal("chst2",`<div class="mdh"><div><h2 style="margin:0">Sohbet ayarları</h2><div class="sub">Yalnızca bu cihaz ve hesabınız için</div></div><button class="btn s sm" data-x type="button">Kapat</button></div>
+<label class="chsw"><input type="checkbox" id="chs1" ${CH.set.snd?"checked":""}><span><b>Bildirim sesi</b><small>Yeni ileti geldiğinde kısa bir ses çalar.</small></span></label>
+${hasN?`<label class="chsw"><input type="checkbox" id="chs2" ${CH.set.ntf?"checked":""}><span><b>Masaüstü bildirimi</b><small>Başka sekmedeyken yeni iletileri bildirir. Uygulama tamamen kapalıyken bildirim gelmez.</small></span></label>`:""}
+<label class="chsw"><input type="checkbox" id="chs3" ${CH.gizli?"checked":""}><span><b>Son görülmemi gizle</b><small>Açıkken ekip arkadaşlarınız en son ne zaman aktif olduğunuzu göremez; çevrimiçi olduğunuzda yine "Çevrimiçi" görünürsünüz.</small></span></label>
+${oz?`<h3 class="h0" style="margin-top:14px">Klinik sohbet verisi</h3><p class="sub" id="chozt">${oz.mesaj} ileti, ${oz.konusma} sohbet, ${oz.ek_adet} dosya (${chSz(+oz.ek_bayt||0)}).${oz.en_eski?" En eski ileti: "+esc(chDayLbl(oz.en_eski))+".":""}</p><p class="note">Ücretsiz depolama sınırlıdır; eski iletileri ve dosyaları temizlemek yer açar. Silinenler geri alınamaz.</p><div class="row"><button class="btn s" data-cl="30" type="button">30 günden eskileri sil</button><button class="btn s" data-cl="90" type="button">90 günden eskileri sil</button><button class="btn s dng" data-cl="0" type="button">Tüm sohbetleri sil</button></div>`:""}`);
+ m.querySelector("#chs1").onchange=e=>{CH.set.snd=e.target.checked;chSaveSet();if(CH.set.snd)chBeep()};
+ const n2=m.querySelector("#chs2");if(n2)n2.onchange=async e=>{if(e.target.checked){if(Notification.permission!=="granted"){const r=await Notification.requestPermission();if(r!=="granted"){e.target.checked=false;toast("Bildirim izni verilmedi.");return}}CH.set.ntf=true}else CH.set.ntf=false;CH.set.asked=true;chSaveSet();chNtBanner()};
+ m.querySelector("#chs3").onchange=async e=>{CH.gizli=e.target.checked;try{await sb.rpc("nabiz",{p_gizli:CH.gizli});chLoadTeam()}catch(er){toast("Kaydedilemedi.")}};
+ m.querySelectorAll("[data-cl]").forEach(b=>b.onclick=async()=>{const g=+b.dataset.cl;if(!await chConfirm(g?g+" günden eski iletiler silinsin mi?":"Tüm sohbet iletileri silinsin mi?",g?"Bu iletiler ve ekli dosyalar tüm klinik için kalıcı olarak silinir.":"Kliniğinizdeki bütün sohbet iletileri ve dosyalar kalıcı olarak silinir. Bu geri alınamaz.","Sil",true))return;
+  b.disabled=true;let top=0;try{for(let i=0;i<12;i++){const r=await chRpc("sohbet_temizle",{p_gun:g});top+=r.silinen||0;await chRmPaths(r.yollar||[]);if(!r.kalan)break}
+   CH.M={};await chLoadList();if(CH.cur)await chOpen(CH.cur,{nopush:true});toast(top+" ileti silindi");m.hidden=true}catch(er){b.disabled=false;toast(er.message||"Silinemedi.")}})}
+/* ----- yönlendirme ve yerleşim ----- */
+GO.chat=()=>{if(!ME||ME.guest)return;show("chat");renderChat();const s=history.state;
+ if(s&&s.v==="chat"&&s.c&&s.c!==CH.cur&&CH.ready)chOpen(s.c,{nopush:true});
+ else if(!(s&&s.c)&&CH.cur&&chMob())chClose()}
+PT.chat="Sohbet";
+{const _show=show;show=function(v){_show(v);if(v!=="chat")document.body.classList.remove("chat-th");if(v==="detail"||v==="res")setTimeout(chShareBtn,0)}}
+function chShareBtn(){if(!CH.ready||!ME||ME.guest)return;
+ if(curV==="detail"&&cur&&!$("#d-chat")){const a=$("#v-detail .pf-act");if(a){const b=document.createElement("button");b.className="btn s";b.id="d-chat";b.type="button";b.innerHTML=chIc("chat")+" Sohbette paylaş";const pid=cur.id;b.onclick=()=>chShareOpen(pid,null);a.appendChild(b)}}
+ if(curV==="res"&&typeof RES!=="undefined"&&RES&&RES.p&&!$("#r-chat")){const a=$("#r-act");if(a){const d=document.createElement("div");d.className="row chsr-row";d.innerHTML=`<button class="btn s" id="r-chat" type="button">${chIc("chat")} Bu vakayı sohbette paylaş</button>`;const pid=RES.p.id,vid=RES.v&&RES.v.id;d.firstChild.onclick=()=>chShareOpen(pid,vid);a.appendChild(d)}}}
+
+/* Escape: açık sohbet penceresini kapat */
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.getElementById("chlb"))return;const ms=[...document.querySelectorAll(".ntc.mdt:not([hidden])")].filter(x=>/^ch/.test(x.id));const t=ms[ms.length-1];if(!t)return;
+ if(t.id==="chcf"){const b=t.querySelector('[data-r="0"]');if(b)b.click()}else t.hidden=true});
+/* hasta ve sonuç sayfaları yeniden çizilince paylaş düğmesini geri koy */
+(function(){let t=0;const go=()=>{clearTimeout(t);t=setTimeout(chShareBtn,30)};
+ const ob=()=>{["v-detail","v-res"].forEach(id=>{const el=document.getElementById(id);if(el&&!el._chob){el._chob=1;new MutationObserver(go).observe(el,{childList:true})}})};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ob);else ob()})();
+
+/* v23: mobil alt menü (Genel · Hastalar · + · Sohbet · Menü) ve alttan açılan paneller */
 (function(){
 const q=s=>document.querySelector(s);
 const ico=v=>{const e=q('#side .nv[data-v="'+v+'"] .ic');return e?e.innerHTML:""};
@@ -2634,7 +3434,7 @@ function fill(kind){
  const dark=(document.documentElement.getAttribute("data-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark";
  const g=(v,t)=>'<button type="button" class="msh-t" data-go="'+v+'"><span class="mi">'+ico(v)+'</span>'+t+'</button>';
  b.innerHTML='<div class="msh-u"><span class="avs">'+av+'</span><div><b>'+nm+'</b><small>'+rl+'</small></div></div>'+
-  '<div class="msh-gr">'+g("cons","Konsültasyonlar")+g("rep","Raporlar")+g("arch","Dosya arşivi")+g("fb","Geri bildirim")+g("acc","Hesabım")+(ME&&ME.owner?g("mon","Pilot izleme"+(typeof HN==="number"&&HN>0?'<i class="nbadge">'+(HN>99?"99+":HN)+"</i>":"")):"")+(ME&&ME.admin?g("adm","Klinik yönetimi"):"")+'</div>'+
+  '<div class="msh-gr">'+g("cal","Takvim")+g("cons","Konsültasyonlar")+g("rep","Raporlar")+g("arch","Dosya arşivi")+g("fb","Geri bildirim")+g("acc","Hesabım")+(ME&&ME.owner?g("mon","Pilot izleme"+(typeof HN==="number"&&HN>0?'<i class="nbadge">'+(HN>99?"99+":HN)+"</i>":"")):"")+(ME&&ME.admin?g("adm","Klinik yönetimi"):"")+'</div>'+
   '<div class="msh-l">'+
   '<button type="button" class="msh-a" data-act="theme"><span class="mi">'+q("#thm").innerHTML+'</span>Tema: '+(dark?"koyu":"açık")+'<small>değiştir</small></button>'+
   '<button type="button" class="msh-a" data-act="refresh"><span class="mi">'+q("#rfr").innerHTML+'</span>Verileri yenile</button>'+

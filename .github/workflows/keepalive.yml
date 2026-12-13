@@ -1,1 +1,18 @@
-
+# Supabase ücretsiz projeler 1 hafta hiç işlem görmezse duraklatılır.
+# Bu dosya her gün veritabanına küçük bir istek gönderir. (Kesin garanti vermez.)
+# Gerekli ayar: GitHub > depo > Settings > Secrets and variables > Actions > New repository secret
+#   Ad: SUPABASE_PUBLISHABLE_KEY   Değer: Supabase'deki "publishable" (anon) anahtar. Gizli (secret/service_role) anahtarı ASLA yazmayın.
+name: keepalive
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Supabase'e küçük istek
+        env:
+          KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          curl -sS "https://nmywsxirpuzilhqvunhr.supabase.co/rest/v1/clinics?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" > /dev/null || true

@@ -1593,6 +1593,52 @@ body.plsh-open{overflow:hidden}
 @keyframes micp{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.mic-b.on svg{animation:none}}
 @media print{.mic-r{display:none}}
+/* v42: sadeleştirme */
+.dq-main{display:grid;gap:14px;margin:14px 0}
+@media (min-width:900px){.dq-main{grid-template-columns:1fr 1fr;align-items:start}}
+.dq-main>.card{margin:0}
+.dq-more{margin:6px 0 18px;border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;background:var(--card,#fff)}
+.dq-more>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;flex-direction:column;gap:2px;font-weight:700}
+.dq-more>summary::-webkit-details-marker{display:none}
+.dq-more>summary small{font-weight:400;opacity:.7}
+.dq-more>summary::after{content:"+";position:absolute;right:18px;font-size:1.3rem;line-height:1}
+.dq-more{position:relative}
+.dq-more[open]>summary::after{content:"–"}
+.dq-more>.cols{padding:0 12px 12px}
+.gd42{margin:14px 0}
+.gd42 .gd-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.gd-s{list-style:none;counter-reset:gd;margin:0;padding:0;display:grid;gap:10px}
+.gd-s li{counter-increment:gd;display:grid;grid-template-columns:30px 1fr;column-gap:10px;align-items:start}
+.gd-s li::before{content:counter(gd);grid-row:1/3;width:28px;height:28px;border-radius:50%;background:var(--pri,#0f7b6c);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.gd-s li span{opacity:.75;font-size:.92rem}
+@media (min-width:900px){.gd-s{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){
+ #v-detail .pf{display:flex;flex-direction:column}
+ #v-detail .pf-top{order:0}
+ #v-detail .pf-act{order:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+ #v-detail .pf-act .big{grid-column:1/3}
+ #v-detail .facts{order:2;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+ #v-detail .facts>span{padding:8px 10px}
+ #v-detail .facts small{font-size:.72rem}
+ #v-detail .facts b{font-size:.92rem}
+ #v-detail .pf-last{order:3}
+}
+@media (max-width:760px){
+ #v-detail .pf-top #d-edit{width:auto;align-self:flex-start;padding:6px 12px;font-size:.86rem;min-height:0}
+ #v-dash .stats5 .stat:nth-child(5){display:none}
+}
+/* v44: telefonda parmakla rahat dokunma (en az ~40-44 px) ve okunur küçük yazı */
+@media (max-width:760px){
+ .link{min-height:44px;display:inline-flex;align-items:center}
+ #v-detail .pf-top #d-edit{min-height:40px;padding:8px 14px}
+ #v-detail #d-lastopen{min-height:44px;min-width:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center}
+ .tpl-b{min-height:40px}
+ #v-res summary{min-height:44px;box-sizing:border-box;padding-top:12px;padding-bottom:12px}
+ #v-res .dx-td{min-height:44px}
+ .nv{font-size:12px}
+ #v-detail .facts small,#v-detail .pf-last small,#v-res small{font-size:12px}
+}
+@media (max-width:760px){.tpl .tpl-b.chip,#v-consult .chip.tpl-b{min-height:40px;height:auto;padding-top:8px;padding-bottom:8px}}
 /* ===== v27 koyu tema ([data-theme="dark"] = [data-theme=dark] ve işletim sistemi koyu iken) ===== */
 [data-theme="dark"]{color-scheme:dark;--bg:#0d1b1a;--card:#132624;--ink:#e6f3f0;--mute:#9bb8b2;--line:#264743;--pri:#3fd0bd;--pri-ink:#062622;--soft:#163a36;--bar:#24504a;--c1:#3fd0bd;--shadow:none;--warn:#ffc46b;--warn-bg:#3a2a14;--sun-soft:#3a2f14}
 [data-theme="dark"] .hero{background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.1),transparent 42%),linear-gradient(120deg,#0b3f3a 0%,#0e6b60 100%);box-shadow:none}
@@ -1680,6 +1726,7 @@ body.plsh-open{overflow:hidden}
 [data-theme="dark"] .plsh-bg{background:rgba(0,0,0,.6)}
 [data-theme="dark"] .plsh-p{box-shadow:-12px 0 40px rgba(0,0,0,.5)}
 [data-theme="dark"] .mic-b.on{background:#e0645c;border-color:#e0645c;color:#1a0a09}
+[data-theme="dark"] .dq-more{border-color:rgba(255,255,255,.14)}
 @media (prefers-color-scheme:dark){/* ===== v27 koyu tema (:root:not([data-theme="light"]) = [data-theme=dark] ve işletim sistemi koyu iken) ===== */
 :root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1b1a;--card:#132624;--ink:#e6f3f0;--mute:#9bb8b2;--line:#264743;--pri:#3fd0bd;--pri-ink:#062622;--soft:#163a36;--bar:#24504a;--c1:#3fd0bd;--shadow:none;--warn:#ffc46b;--warn-bg:#3a2a14;--sun-soft:#3a2f14}
 :root:not([data-theme="light"]) .hero{background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.1),transparent 42%),linear-gradient(120deg,#0b3f3a 0%,#0e6b60 100%);box-shadow:none}
@@ -1767,6 +1814,7 @@ body.plsh-open{overflow:hidden}
 :root:not([data-theme="light"]) .plsh-bg{background:rgba(0,0,0,.6)}
 :root:not([data-theme="light"]) .plsh-p{box-shadow:-12px 0 40px rgba(0,0,0,.5)}
 :root:not([data-theme="light"]) .mic-b.on{background:#e0645c;border-color:#e0645c;color:#1a0a09}
+:root:not([data-theme="light"]) .dq-more{border-color:rgba(255,255,255,.14)}
 }</style>
 <script>(function(){try{var RX=/^sb-.+-auth-token$/;if(localStorage.getItem("vk_rm")!=="1"){Object.keys(localStorage).forEach(function(k){if(RX.test(k))localStorage.removeItem(k)})}
 var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(function(k){return RX.test(k)});if(has)document.documentElement.classList.add("resume")}catch(e){}})()</script>
@@ -1838,7 +1886,7 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
    </form>
    <div class="ln-or"><span>veya</span></div><button class="btn s" id="lg" type="button" style="width:100%">Misafir olarak dene (kayıt yok)</button><p class="ln-gn">Misafir modunda hasta kaydı tutulmaz; yalnızca hızlı konsültasyon alabilirsiniz. Günlük hakkınız sınırlıdır.</p>
    <p class="ln-foot" id="lforg"></p><p class="ln-foot"><a href="#" data-legal>Kullanım koşulları ve aydınlatma</a></p>
-   <p class="ln-foot">Pilot sürüm: gerçek hasta sahibi bilgisi girmeyin. Şimdilik yalnızca kedi ve köpek vakaları desteklenir. <span style="opacity:.7">Sürüm: pilot-v41</span></p>
+   <p class="ln-foot">Pilot sürüm: gerçek hasta sahibi bilgisi girmeyin. Şimdilik yalnızca kedi ve köpek vakaları desteklenir. <span style="opacity:.7">Sürüm: pilot-v44</span></p>
   </div>
   <div class="ln-more"><h3>Nasıl çalışır?</h3><ol class="ln-st"><li><b>Bulguları girin</b><span>Anamnez, muayene, tahlil ve görüntüleme bulgularını yazın.</span></li><li><b>İkinci görüşü alın</b><span>Yapay zeka olası tanıları yüzdeleriyle ve atlanmaması gerekenlerle sıralar.</span></li><li><b>Siz karar verin</b><span>Sonuç yalnızca destektir; tanı ve tedavi kararı hekime aittir.</span></li></ol><h3>Güvenlik ve sınırlar</h3><ul class="ln-sf"><li>Her klinik yalnızca kendi kayıtlarını görür.</li><li>Hasta sahibinin adı ve telefonu yapay zekaya gönderilmez.</li><li>Görüntüler yapay zekaya gönderilmez; yalnızca yazdığınız bulgular değerlendirilir.</li><li>Pilot süresince kullanım kayıtları (bulgular, sonuçlar, IP ve yaklaşık konum) iyileştirme için saklanır.</li><li>Şimdilik yalnızca kedi ve köpek için konsültasyon verilir.</li></ul></div>
  </section>
@@ -1860,7 +1908,7 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
  <button class="nv" data-v="adm" type="button" title="Klinik Yönetimi" hidden><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.4-3.2 7.8-8 9-4.8-1.2-8-4.6-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Klinik Yönetimi</button>
  <button class="nv" data-v="acc" type="button" title="Hesabım"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>Hesabım</button>
  <div class="sbf"><div class="usr"><span class="avs" data-av>A</span><div><b id="un">Yönetici</b><span id="ur">admin</span></div></div>
- <button class="nv" id="lo" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/></svg></span>Çıkış yap</button><small>Yapay Zeka Konsültasyon Sistemi · pilot-v41</small></div>
+ <button class="nv" id="lo" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/></svg></span>Çıkış yap</button><small>Yapay Zeka Konsültasyon Sistemi · pilot-v44</small></div>
 </aside>
 <div class="content">
 <header class="tb"><div class="tbl"><div class="brand"><div class="logo sm"><svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0c7f73"/><g fill="#fff"><ellipse cx="24" cy="30" rx="9.5" ry="7.6"/><circle cx="12.4" cy="21.5" r="3.6"/><circle cx="19.8" cy="14.6" r="3.8"/><circle cx="28.2" cy="14.6" r="3.8"/><circle cx="35.6" cy="21.5" r="3.6"/></g><path d="M14.5 30.5h5.5l2-5 3 9 2.5-6 1.5 2h5" fill="none" stroke="#0c7f73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>Vet Konsültasyon</b></div><span class="tsep"></span><div><h2 id="ptitle">Genel Bakış</h2><div class="sub">Yapay Zeka Konsültasyon Sistemi</div></div></div>
@@ -2846,7 +2894,7 @@ bx.onchange=async e=>{const t=e.target.closest('select[data-act="role"]');if(!t)
 try{await admCall({action:"update_user",clinic_id:ADM.clinic,user_id:t.dataset.id,role:t.value});toast("Rol güncellendi.")}catch(er){toast(er.message)}admLoad()}}
 
 /* sürüm, güncelleme bandı, bağlantı durumu, başlarken rehberi */
-const APP_VER="pilot-v41";
+const APP_VER="pilot-v44";
 function hardReload(){const ps=[];if(navigator.serviceWorker)ps.push(navigator.serviceWorker.getRegistrations().then(r=>Promise.all(r.map(x=>x.unregister()))));if(window.caches)ps.push(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))));return Promise.all(ps).catch(()=>{}).then(()=>location.replace(location.pathname+"?t="+Date.now()))}
 let updShown=false,lastChk=0;
 function showUpd(){if(updShown)return;updShown=true;$("#upd").hidden=false}
@@ -4775,7 +4823,7 @@ function plOpen(mod){const src=document.getElementById("plc-"+mod);if(!src||!RES
  if(!sh){sh=document.createElement("div");sh.id="plsh";sh.className="plsh";sh.hidden=true;sh.setAttribute("role","dialog");sh.setAttribute("aria-modal","true");sh.setAttribute("aria-labelledby","plsh-t");
   sh.innerHTML='<div class="plsh-bg" data-x></div><div class="plsh-p" tabindex="-1"><div class="plsh-h"><button type="button" class="btn s plsh-b" data-x>‹ Tanılara dön</button><b id="plsh-t"></b></div><div class="plsh-body"></div><div class="plsh-f"><button type="button" class="btn s" id="plsh-re">Yeniden oluştur</button><button type="button" class="btn p" data-x>Tanılara dön</button></div></div>';
   document.body.appendChild(sh);
-  sh.addEventListener("click",e=>{if(e.target.closest("[data-x]"))plClose();else if(e.target.closest("#plsh-re")){const m=sh.dataset.mod,p=RES&&RES.p,v=RES&&RES.v;if(!p||!v)return;const t=(v.ai||{})[m]||{};plClose();setTimeout(()=>runAI(p,v,m,{hedef:m==="tedavi"?t.hedef_tani:t.hedef}),550)}})}
+  sh.addEventListener("click",e=>{if(e.target.closest("[data-x]"))plClose();else if(e.target.closest("#plsh-re")){const m=sh.dataset.mod,p=RES&&RES.p,v=RES&&RES.v;if(!p||!v)return;const t=(v.ai||{})[m]||{};plClose();setTimeout(()=>runAI(p,v,m,{hedef:m==="tedavi"?t.hedef_tani:t.hedef,force:1}),550)}})}
  const cl=src.cloneNode(true);cl.removeAttribute("id");cl.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));
  const bd=sh.querySelector(".plsh-body");bd.innerHTML="";bd.appendChild(cl);bd.scrollTop=0;
  sh.dataset.mod=mod;sh.querySelector("#plsh-t").textContent=mod==="tedavi"?"Tedavi planı":"Tetkik planı";
@@ -4829,6 +4877,72 @@ new MutationObserver(()=>{if(!q)q=requestAnimationFrame(scan)}).observe(document
 const _sh41=window.show;if(typeof _sh41==="function")window.show=function(){if(want)stop("");return _sh41.apply(this,arguments)};
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&want)stop("")});
 scan();
+})();
+
+/* ---------- sadeleştirme (v42): genel bakış önce işe yarayanları gösterir, grafikler "İstatistikler" altında toplanır; ilk kullanım rehberi ---------- */
+(function(){
+const KEEP=/^(Acil takip listesi|Son konsültasyonlar|Yaklaşan işler)/;
+function guideHtml(){return `<div class="card gd42" id="gd42"><div class="gd-h"><b>Nasıl çalışır?</b><button type="button" class="link" id="gd42-x">Anladım, gizle</button></div><ol class="gd-s"><li><b>Hasta seçin veya ekleyin.</b><span>Hızlı denemek için "Hızlı konsültasyon" yeterli.</span></li><li><b>Bulguları yazın.</b><span>Anamnez ve klinik bulgular. Sesle de yazabilirsiniz.</span></li><li><b>İkinci görüşü okuyun.</b><span>Olası tanılar, tetkik ve tedavi planı. Karar sizindir.</span></li></ol></div>`}
+function simplify(){
+ const root=document.getElementById("v-dash");if(!root||root.dataset.simp==="1"&&!root.querySelector(".cols"))return;
+ const cols=root.querySelector(".cols");
+ if(cols){
+  const all=[...cols.querySelectorAll(":scope>div>.card")],keep=[],rest=[];
+  all.forEach(c=>{const h=c.querySelector("h3");(h&&KEEP.test(h.textContent.trim())&&!(/^Yaklaşan/.test(h.textContent.trim())&&!c.querySelector("button,.li,li"))?keep:rest).push(c)});
+  const ord=x=>{const t=(x.querySelector("h3")||{}).textContent||"";return /^Acil/.test(t)?0:/^Son/.test(t)?1:2};
+  keep.sort((a,b)=>ord(a)-ord(b));
+  const main=document.createElement("div");main.className="dq-main";keep.forEach(c=>main.appendChild(c));
+  const det=document.createElement("details");det.className="dq-more";
+  det.innerHTML='<summary><span>İstatistikler ve grafikler</span><small>Haftalık sayı, tür, yaş, en sık bulgular</small></summary><div class="cols"><div></div><div></div></div>';
+  const cc=det.querySelectorAll(".cols>div");rest.forEach((c,i)=>cc[i%2].appendChild(c));
+  cols.replaceWith(main);main.insertAdjacentElement("afterend",det);
+ }
+ root.dataset.simp="1";
+ try{if(!document.getElementById("gd42")&&P.length<=60&&allV().length<3&&localStorage.getItem("vk_gd42")!=="1"&&!(ME&&ME.guest)){
+  const st=root.querySelector(".stats5");if(st){st.insertAdjacentHTML("beforebegin",guideHtml());const x=document.getElementById("gd42-x");if(x)x.onclick=()=>{try{localStorage.setItem("vk_gd42","1")}catch(e){}const g=document.getElementById("gd42");if(g)g.remove()}}}}catch(e){}
+}
+const _rd42=window.renderDash;window.renderDash=function(){_rd42.apply(this,arguments);try{simplify()}catch(e){}};
+})();
+
+/* ---------- tam yedek (v43): pilot sahibi, izleme kayıtlarını ayrıntılarıyla bilgisayarına indirir; silme kararı kendisinindir ---------- */
+(function(){
+async function monFull(){
+ const b=document.getElementById("mon-json"),rows=(typeof MON!=="undefined"&&MON.rows)||[];
+ if(!rows.length){toast("İndirilecek kayıt yok.");return}
+ if(b&&b.disabled)return;if(b)b.disabled=true;
+ const q=rows.slice(),out=[];let done=0,fail=0;
+ const tick=()=>{if(b)b.textContent="İndiriliyor… "+done+"/"+rows.length};tick();
+ async function w(){while(q.length){const r=q.shift();let d=null;try{const x=await sb.rpc("ai_log_detay",{p_id:r.id});if(x.error)fail++;else d=x.data}catch(e){fail++}out.push(Object.assign({},r,{detay:d}));done++;tick()}}
+ try{await Promise.all([w(),w(),w(),w(),w(),w()]);
+  out.sort((a,c)=>String(c.created_at).localeCompare(String(a.created_at)));
+  const js=JSON.stringify({aciklama:"Vet Konsültasyon pilot izleme yedeği. 'detay' alanı, yapay zekaya giden girdiyi ve gelen sonucu içerir.",indirilen:new Date().toISOString(),donem_gun:MON.days,adet:out.length,detay_alinamayan:fail,kayitlar:out,hata_kayitlari:MON.hrows||[]},null,1);
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([js],{type:"application/json"}));a.download="pilot-tam-yedek-"+(typeof localDay==="function"?localDay():localDay())+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+  toast(out.length+" kayıt indirildi."+(fail?" "+fail+" kaydın ayrıntısı alınamadı.":""))}
+ catch(e){toast("İndirilemedi: "+((e&&e.message)||"bilinmeyen hata"))}
+ if(b){b.disabled=false;b.textContent="Tam yedek indir (JSON)"}}
+const _mf43=window.monFoot;
+if(typeof _mf43==="function")window.monFoot=function(c,append){_mf43.apply(this,arguments);try{const csv=document.getElementById("mon-csv");if(!csv||document.getElementById("mon-json"))return;
+ const b=document.createElement("button");b.className="btn s";b.id="mon-json";b.type="button";b.textContent="Tam yedek indir (JSON)";b.onclick=monFull;csv.insertAdjacentElement("afterend",b);
+ const row=csv.parentElement;if(row&&!document.getElementById("mon-hint")){const p=document.createElement("p");p.className="sub";p.id="mon-hint";p.textContent="Önce bilgisayarınıza indirin, sonra eski kayıtları silin. Tam yedek, yapay zekaya giden girdiyi ve sonucu da içerir.";row.insertAdjacentElement("afterend",p)}}catch(e){}};
+})();
+
+/* ---------- v44: tedavi planı tanı başına saklanır; aynı tanı için yapay zekaya tekrar gidilmez (hak harcanmaz) ---------- */
+(function(){
+const key=x=>String(x||"").trim().toLocaleLowerCase("tr");
+function planFor(v,k){const a=v&&v.ai;if(!a||!k)return null;if(a.tedaviler&&a.tedaviler[k])return a.tedaviler[k];if(a.tedavi&&key(a.tedavi.hedef_tani)===k)return a.tedavi;return null}
+window.vkPlanFor=planFor;
+const _run=window.runAI;
+if(typeof _run==="function")window.runAI=async function(p,v,mod,x){x=x||{};
+ if(mod!=="tedavi")return _run.apply(this,arguments);
+ if(!RES||RES.v!==v)return;
+ const k=key(x.hedef);
+ if(!x.force){const pl=planFor(v,k);if(pl){v.ai.tedavi=pl;try{store()}catch(e){}renderResult(p,v);if(window.planOpen)window.planOpen("tedavi");return}}
+ const before=v.ai&&v.ai.tedavi;
+ const r=await _run.apply(this,arguments);
+ try{if(v.ai&&v.ai.tedavi&&v.ai.tedavi!==before){const kk=key(v.ai.tedavi.hedef_tani)||k;if(!v.ai.tedaviler)v.ai.tedaviler={};v.ai.tedaviler[kk]=v.ai.tedavi;if(k&&k!==kk)v.ai.tedaviler[k]=v.ai.tedavi;store()}}catch(e){}
+ return r};
+const _rr=window.renderResult;
+window.renderResult=function(p,v){_rr.apply(this,arguments);try{document.querySelectorAll("#v-res .dx-td").forEach(b=>{if(planFor(v,key(b.dataset.tx)))b.textContent="Tedavi planını aç"})}catch(e){}};
 })();
 </script>
 </body>

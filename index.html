@@ -2080,6 +2080,204 @@ html[data-theme="dark"] .dm-ek em{background:#401a18;color:#ff9a92}
 .xt-a .btn{width:100%}
 @media (max-width:520px){.xt-ov{align-items:flex-end}.xt-c{border-radius:24px 24px 18px 18px}}
 @media (prefers-reduced-motion:reduce){.xt-c{animation:none}}
+
+.yedek-n{margin:10px 0;padding:9px 12px;border:1px solid var(--line,#cfd8dc);border-left:4px solid #b7791f;border-radius:8px;background:#fff8e6;color:#5c4a1a;font-size:.9rem;line-height:1.4}
+/* ===== v56: eğitim penceresi öne alındı, sahte imleç, kilit, davet kutusu ===== */
+.tut:not(.tut-intro){position:fixed!important;left:50%;right:auto;top:auto!important;bottom:18px;transform:translateX(-50%);width:min(700px,calc(100vw - 28px));z-index:2100!important;margin:0;padding:0 0 16px;border:0!important;border-radius:22px;overflow:hidden;max-height:min(58vh,520px);overflow-y:auto;background:var(--card);box-shadow:0 26px 70px rgba(8,40,48,.5),0 0 0 2.5px var(--pri);animation:tutUp .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes tutUp{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}
+.tut:not(.tut-intro)>*{margin-left:18px;margin-right:18px}
+.tut:not(.tut-intro) .tut-h{margin:0;padding:11px 18px;background:linear-gradient(100deg,var(--pri),var(--a2,#6a5acd));display:flex;align-items:center;gap:10px}
+.tut:not(.tut-intro) .tut-b{background:rgba(255,255,255,.22);color:#fff}
+.tut:not(.tut-intro) .tut-c{color:#fff;opacity:.92}
+.tut:not(.tut-intro) .tut-x{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.tut:not(.tut-intro) .tut-x:hover{background:rgba(255,255,255,.3)}
+.tut:not(.tut-intro) .tut-bar{margin:0 0 12px;border-radius:0;height:5px}
+.tut:not(.tut-intro) b.tt{font-size:18px;margin-top:2px}
+.tut:not(.tut-intro) p{font-size:15.5px;line-height:1.6;opacity:.92}
+.tut:not(.tut-intro) .tut-a{margin-top:12px}
+.tut:not(.tut-intro) .tut-a .btn{min-height:44px;font-size:15px}
+.tut:not(.tut-intro) .tut-nt{margin-top:10px}
+.tut.shake{animation:tutShake .5s}
+@keyframes tutShake{0%,100%{transform:translateX(-50%)}20%{transform:translateX(calc(-50% - 9px))}40%{transform:translateX(calc(-50% + 9px))}60%{transform:translateX(calc(-50% - 6px))}80%{transform:translateX(calc(-50% + 6px))}}
+.tut-lk{margin-top:10px;padding:9px 12px;border-radius:12px;background:#fff1d6;color:#6b3d00;border-left:4px solid #f0a23c;font-size:14px;font-weight:600;animation:tutUp2 .25s}
+@keyframes tutUp2{from{opacity:0}to{opacity:1}}
+html[data-theme="dark"] .tut-lk{background:#3a2c10;color:#ffd9a0}
+body.tut-on #app{pointer-events:none}
+body.tut-on.tut-task #app .tut-hl,body.tut-on.tut-task #app .tut-hl *{pointer-events:auto}
+body.tut-on #tut{pointer-events:auto}
+#tut-cur{position:fixed;left:0;top:0;z-index:2200;pointer-events:none;opacity:0;transition:transform .8s cubic-bezier(.2,.75,.2,1),opacity .25s;will-change:transform}
+#tut-cur.on{opacity:1}
+#tut-cur svg{display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4));margin:-4px 0 0 -6px}
+#tut-cur .tut-cl{position:absolute;left:26px;top:24px;white-space:nowrap;background:#0b3b3a;color:#fff;font:700 13px var(--f);padding:5px 12px;border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+#tut-cur.nl .tut-cl{display:none}
+#tut-cur .tut-rp{position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;border:3px solid #ffd24a;opacity:0}
+#tut-cur.clk .tut-rp{animation:tutRp .6s ease-out}
+@keyframes tutRp{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(2.2)}}
+.tut-hl{outline-width:4px!important}
+@media (max-width:899px){
+ .tut:not(.tut-intro){bottom:10px;width:calc(100vw - 20px);max-height:50vh;border-radius:18px}
+ .tut:not(.tut-intro)>*{margin-left:14px;margin-right:14px}
+ .tut:not(.tut-intro) .tut-h{padding:9px 14px}
+ .tut:not(.tut-intro) b.tt{font-size:16.5px}
+ .tut:not(.tut-intro) p{font-size:14px;line-height:1.5}
+ #tut-cur .tut-cl{font-size:12px;padding:4px 9px}
+}
+@media (prefers-reduced-motion:reduce){.tut:not(.tut-intro){animation:none}.tut.shake{animation:none}#tut-cur{transition:opacity .2s}}
+/* davet kutusu */
+.qx-h [data-sample]{display:none}
+.qx-inv{display:flex;align-items:center;gap:16px;margin:0 0 16px;padding:16px 18px;border-radius:20px;color:#fff;background:linear-gradient(110deg,#0e7c86 0%,#2a6fd0 55%,#7a4fd0 100%);box-shadow:0 14px 34px rgba(42,111,208,.28);position:relative;overflow:hidden;animation:invIn .5s cubic-bezier(.2,.8,.2,1)}
+.qx-inv:before{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.12)}
+.qx-inv .iv-i{flex:none;width:48px;height:48px;border-radius:15px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:24px}
+.qx-inv .iv-t{flex:1;min-width:0;position:relative}
+.qx-inv .iv-t b{display:block;font-size:17px;line-height:1.25}
+.qx-inv .iv-t span{display:block;margin-top:3px;font-size:14px;opacity:.92;line-height:1.45}
+.qx-inv .iv-a{display:flex;gap:8px;flex:none;position:relative;flex-wrap:wrap;justify-content:flex-end}
+.qx-inv .btn{min-height:42px;border:0;font-weight:700}
+.qx-inv .btn.iv-go{background:#fff;color:#1a4fa0;animation:ivPulse 2.4s ease-in-out infinite}
+.qx-inv .btn.iv-no{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45)}
+@keyframes invIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes ivPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}
+@media (max-width:700px){.qx-inv{flex-wrap:wrap;padding:14px}.qx-inv .iv-a{width:100%}.qx-inv .iv-a .btn{flex:1}}
+@media (prefers-reduced-motion:reduce){.qx-inv,.qx-inv .btn.iv-go{animation:none}}
+#tut-cur.fl .tut-cl{left:auto;right:18px}
+@media (max-width:899px){.tut:not(.tut-intro).tut-top{top:64px!important;bottom:auto!important;max-height:42vh}}
+.tut:not(.tut-intro).tut-top{top:70px!important;bottom:auto!important;animation:tutDn .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes tutDn{from{opacity:0;transform:translate(-50%,-20px)}to{opacity:1;transform:translate(-50%,0)}}
+body.tut-on #app{padding-bottom:var(--tut-h,0px)}
+/* ===== sonuç ekranı ===== */
+.qsv2{background:var(--soft);border:1px dashed var(--line);box-shadow:none}
+.qsv2 h3{font-size:15px}
+.qsv2 .lead{font-size:13.5px;margin:4px 0 10px}
+.dxc .pct.pr{font-size:16px;white-space:nowrap}
+.dxd{margin-top:8px}
+.dxd-s{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;background:color-mix(in srgb,var(--dc,var(--pri)) 9%,var(--card));color:var(--ink);font:600 13.5px var(--f);padding:10px 14px;border-radius:12px;cursor:pointer;text-align:left;min-height:44px;transition:background .2s}
+.dxd-s:hover{background:color-mix(in srgb,var(--dc,var(--pri)) 16%,var(--card))}
+.dxd .chev{width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);transition:transform .3s;margin:-3px 4px 0 0;flex:none}
+.dxd.open .chev{transform:rotate(-135deg);margin-top:3px}
+.dxd-w{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.3,.7,.2,1)}
+.dxd.open .dxd-w{grid-template-rows:1fr}
+.dxd-b{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .38s}
+.dxd.open .dxd-b{visibility:visible;transition-delay:0s}
+.dxd-b>*{opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.dxd.open .dxd-b>*{opacity:1;transform:none}
+.dxd.open .dxd-b>*:nth-child(1){transition-delay:.08s}.dxd.open .dxd-b>*:nth-child(2){transition-delay:.15s}.dxd.open .dxd-b>*:nth-child(3){transition-delay:.22s}.dxd.open .dxd-b>*:nth-child(4){transition-delay:.29s}.dxd.open .dxd-b>*:nth-child(5){transition-delay:.36s}
+.dxd-b{padding-top:0}.dxd.open .dxd-b{padding-top:10px}
+.evb{margin:0 0 10px}
+.evb-b{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--line);gap:2px}
+.evb-b i{display:block;min-width:0}.evb-b .s{background:#2f9e6b}.evb-b .c{background:#e0715f}
+.evb small{display:block;margin-top:5px;color:var(--mute);font-size:12.5px}
+.evb b.s{color:#237a52}.evb b.c{color:#c0503f}
+.vx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.vx>div:only-child{grid-column:1/-1}
+.vx-y,.vx-n{border-radius:14px;padding:10px 12px}
+.vx-y{background:color-mix(in srgb,#2f9e6b 10%,var(--card));border:1px solid color-mix(in srgb,#2f9e6b 30%,var(--line))}
+.vx-n{background:color-mix(in srgb,#e0715f 10%,var(--card));border:1px solid color-mix(in srgb,#e0715f 30%,var(--line))}
+.vx b{display:flex;align-items:center;gap:7px;font-size:13px;margin-bottom:6px}
+.vx .vi{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-style:normal;font-size:12px;color:#fff;flex:none}
+.vx-y .vi{background:#2f9e6b}.vx-n .vi{background:#e0715f}
+.vx ul{margin:0;padding-left:16px;font-size:13.5px;line-height:1.5}.vx li{margin:3px 0}
+@media (max-width:700px){.vx{grid-template-columns:1fr}}
+/* atlanmaması gerekenler */
+.card.warn .wl{display:grid;gap:10px;margin-top:10px}
+.wi{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid color-mix(in srgb,#d9892b 35%,var(--line));border-left:5px solid #e0833a;animation:wiIn .45s both}
+.wi .wn{flex:none;width:26px;height:26px;border-radius:50%;background:#e0833a;color:#fff;font:700 13px var(--f);display:grid;place-items:center;margin-top:1px}
+.wi b{display:block;font-size:14.5px;margin-bottom:2px}.wi span:not(.wn){display:block;font-size:14px;line-height:1.5;opacity:.9}
+.wcnt{margin-left:auto;font:600 12px var(--f);background:#fff;color:#9a4a06;border-radius:99px;padding:3px 10px}
+.card.warn h3.h0{display:flex;align-items:center;gap:8px}
+@keyframes wiIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+/* ek tetkikler */
+.ekb{margin:12px 0 4px}
+.ekb-b{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px;background:var(--line)}
+.ekb-b i{display:block}.ekb-b .g{background:#e0833a}.ekb-b .o{background:#0e7c86}.ekb-b .x{background:#8c9aa5}
+.ekb small{display:block;margin-top:5px;color:var(--mute);font-size:12.5px}.ekb b.g{color:#b9611a}.ekb b.o{color:#0e7c86}
+.ek-l>li{animation:wiIn .45s both;border-left:4px solid var(--line);padding-left:12px!important}
+.ek-l>li[data-p="g"]{border-left-color:#e0833a}.ek-l>li[data-p="o"]{border-left-color:#0e7c86}
+/* yıldızlar: üzerine gelince ekran titremesin */
+.stars{position:relative;flex-wrap:nowrap!important;padding-bottom:28px;min-height:76px}
+.stl{position:absolute;left:2px;bottom:2px;margin:0!important;min-height:20px;line-height:20px;white-space:nowrap}
+.stb:hover{transform:none!important;box-shadow:0 0 0 2px color-mix(in srgb,#e89b0c 45%,transparent)}
+.stb svg{transition:transform .15s}.stb:hover svg{transform:scale(1.15)}
+.stb.hv{border-color:#f3c46b}
+@media (max-width:480px){.stars{gap:4px}.stb{width:44px!important;height:44px!important}}
+@media (prefers-reduced-motion:reduce){.dxd-w,.dxd-b>*,.wi,.ek-l>li{transition:none;animation:none}}
+/* referans aralığı çubuğu */
+.lbw{margin:6px 0 2px}
+.lbar{position:relative;height:10px;margin:4px 0 0}
+.lb-t{position:absolute;left:0;right:0;top:3px;height:4px;border-radius:99px;background:var(--line)}
+.lb-ok{position:absolute;top:1px;height:8px;border-radius:99px;background:color-mix(in srgb,#2f9e6b 55%,var(--card));opacity:.55;transition:left .25s,width .25s}
+.lbar.has .lb-ok{opacity:.9}
+.lb-m{position:absolute;top:-3px;width:5px;height:16px;margin-left:-2.5px;border-radius:3px;background:#2f9e6b;box-shadow:0 0 0 2px var(--card);transition:left .3s cubic-bezier(.3,.8,.3,1),background .2s;text-decoration:none}
+.lb-m.hi{background:#d9483b}.lb-m.lo{background:#2a6fd0}
+.lbs{position:relative;height:13px;margin:1px 0 0;font-size:11px;color:var(--mute)}
+.lbs span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.lbs span:first-child{transform:translateX(-35%)}.lbs span:last-child{transform:translateX(-65%)}
+.lab small.hi{color:#d9483b}.lab small.ok{color:#237a52}
+@media (prefers-reduced-motion:reduce){.lb-m,.lb-ok{transition:none}}
+/* ===== renkli tema: uyumlu çok renkli palet ===== */
+:root{--a-vio:#7a5ad6;--a-blu:#2f7be0;--a-amb:#e59a2d;--a-ros:#e0577a;--a-grn:#2f9e6b;--a2:#6a5acd}
+html[data-theme="dark"]{--a-vio:#a28df0;--a-blu:#6ea0f0;--a-amb:#f0a550;--a-ros:#ef7f9f;--a-grn:#4cc891;--a2:#8b7ae6}
+body{background:radial-gradient(900px 420px at 100% -8%,color-mix(in srgb,var(--a-vio) 9%,transparent),transparent 62%),radial-gradient(800px 380px at 0% 0%,color-mix(in srgb,var(--a-blu) 8%,transparent),transparent 58%),radial-gradient(700px 400px at 50% 110%,color-mix(in srgb,var(--a-amb) 7%,transparent),transparent 60%),var(--bg);background-attachment:fixed}
+/* yan menü */
+#side .nv .ic{transition:transform .2s}
+#side .nv:hover .ic{transform:scale(1.1)}
+.nv[data-v="dash"] .ic{color:var(--a-blu)}.nv[data-v="list"] .ic{color:var(--a-vio)}.nv[data-v="quick"] .ic{color:var(--a-amb)}.nv[data-v="chat"] .ic{color:var(--a-ros)}.nv[data-v="edu"] .ic{color:var(--a-grn)}.nv[data-v="acc"] .ic{color:var(--a2)}.nv[data-v="cal"] .ic{color:var(--a-grn)}.nv[data-v="rep"] .ic{color:var(--a-blu)}.nv[data-v="arch"] .ic{color:var(--a-amb)}
+#side .nv.on[data-v="dash"]{background:color-mix(in srgb,var(--a-blu) 13%,var(--card));color:var(--a-blu)}
+#side .nv.on[data-v="list"]{background:color-mix(in srgb,var(--a-vio) 13%,var(--card));color:var(--a-vio)}
+#side .nv.on[data-v="quick"]{background:color-mix(in srgb,var(--a-amb) 15%,var(--card));color:#b9701a}
+#side .nv.on[data-v="chat"]{background:color-mix(in srgb,var(--a-ros) 13%,var(--card));color:var(--a-ros)}
+#side .nv.on[data-v="edu"]{background:color-mix(in srgb,var(--a-grn) 14%,var(--card));color:#237a52}
+#side .nv.on[data-v="acc"]{background:color-mix(in srgb,var(--a2) 13%,var(--card));color:var(--a2)}
+html[data-theme="dark"] #side .nv.on[data-v="quick"],html[data-theme="dark"] #side .nv.on[data-v="edu"]{color:inherit}
+/* üst panel tur düğmesi */
+header.tb .tourb{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:99px;font-size:13px;font-weight:700;color:#fff;border:0;background:linear-gradient(100deg,var(--pri),var(--a-blu) 60%,var(--a-vio));box-shadow:0 4px 12px color-mix(in srgb,var(--a-blu) 35%,transparent);cursor:pointer;white-space:nowrap}
+header.tb .tourb:hover{filter:brightness(1.06)}
+header.tb .tourb svg{flex:none}
+@media (max-width:1100px) and (min-width:700px){header.tb .tourb .tbt{display:none}header.tb .tourb{width:34px;padding:0;justify-content:center}}
+@media (max-width:699px){header.tb .tourb .tbt{display:none}header.tb .tourb{width:36px;height:36px;padding:0;justify-content:center}}
+#ctp{display:none!important}
+/* konsültasyon seçenek kartları */
+.cx-alt.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cx-t.quick .cx-ti{background:color-mix(in srgb,var(--a-amb) 20%,var(--card));color:#b9701a}
+.cx-t.pat .cx-ti{background:color-mix(in srgb,var(--a-vio) 17%,var(--card));color:var(--a-vio)}
+.cx-t.add .cx-ti{background:color-mix(in srgb,var(--a-blu) 16%,var(--card));color:var(--a-blu)}
+.cx-t.edu .cx-ti{background:color-mix(in srgb,var(--a-grn) 18%,var(--card));color:#237a52}
+.cx-t.quick:hover{border-color:var(--a-amb)}.cx-t.pat:hover{border-color:var(--a-vio)}.cx-t.add:hover{border-color:var(--a-blu)}.cx-t.edu:hover{border-color:var(--a-grn)}
+.cx-t.edu{background:linear-gradient(135deg,color-mix(in srgb,var(--a-grn) 8%,var(--card)),var(--card))}
+@media (max-width:640px){.cx-alt.big{grid-template-columns:1fr}}
+/* gösterge kartları */
+.stat .si{border-radius:14px}
+.stat[data-c="vio"] .si{background:color-mix(in srgb,var(--a-vio) 15%,var(--card));color:var(--a-vio)}
+.stat[data-c="blu"] .si{background:color-mix(in srgb,var(--a-blu) 15%,var(--card));color:var(--a-blu)}
+.stat[data-c="grn"] .si{background:color-mix(in srgb,var(--a-grn) 16%,var(--card));color:#237a52}
+.stat[data-c="ros"] .si{background:color-mix(in srgb,var(--a-ros) 15%,var(--card));color:var(--a-ros)}
+.stat[data-c="amb"] .si{background:color-mix(in srgb,var(--a-amb) 18%,var(--card));color:#b9701a}
+.stat[data-c]{border-top:3px solid transparent}
+.stat[data-c="vio"]{border-top-color:var(--a-vio)}.stat[data-c="blu"]{border-top-color:var(--a-blu)}.stat[data-c="grn"]{border-top-color:var(--a-grn)}.stat[data-c="ros"]{border-top-color:var(--a-ros)}.stat[data-c="amb"]{border-top-color:var(--a-amb)}
+/* ana düğmeler */
+.btn.p{background:linear-gradient(100deg,var(--pri),color-mix(in srgb,var(--pri) 55%,var(--a-blu)))}
+/* kart başlık ikonları farklı renkler */
+.card h3.h0 .hi{color:var(--pri)}
+.card.warn h3.h0 .hi{color:var(--a-amb)}
+/* renk güçlendirme */
+#side .nv[data-v="dash"] .ic,#side .nv[data-v="dash"] .ic svg{color:var(--a-blu)}
+#side .nv[data-v="list"] .ic,#side .nv[data-v="list"] .ic svg{color:var(--a-vio)}
+#side .nv[data-v="quick"] .ic,#side .nv[data-v="quick"] .ic svg{color:var(--a-amb)}
+#side .nv[data-v="chat"] .ic,#side .nv[data-v="chat"] .ic svg{color:var(--a-ros)}
+#side .nv[data-v="edu"] .ic,#side .nv[data-v="edu"] .ic svg{color:var(--a-grn)}
+#side .nv[data-v="acc"] .ic,#side .nv[data-v="acc"] .ic svg{color:var(--a2)}
+#v-dash .hero{background:radial-gradient(circle at 96% 8%,rgba(255,205,100,.5),transparent 24%),linear-gradient(122deg,#0a766b 0%,#0e8d92 42%,#2f6fd0 78%,#6a4fcf 100%)!important;box-shadow:0 14px 34px rgba(47,111,208,.28)}
+.tabs .tab.on,.seg2 button[aria-pressed="true"]{background:linear-gradient(100deg,var(--pri),var(--a-blu));color:#fff}
+em.na{font-style:normal;font-size:11px;font-weight:700;margin-left:8px;padding:2px 8px;border-radius:99px;background:#fff1d6;color:#8a4b00;white-space:nowrap}
+html[data-theme="dark"] em.na{background:#3a2c10;color:#ffd9a0}
+header.tb .tourb{font-family:var(--f)}
+@media (max-width:700px){
+ .dxc-h{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;row-gap:4px;align-items:start}
+ .dxc-h .rk{grid-row:1;grid-column:1}
+ .dxc-h>b{grid-column:2;grid-row:1;min-width:0;overflow-wrap:anywhere;line-height:1.3}
+ .dxc-h .pct{grid-column:3;grid-row:1;align-self:start}
+ .dxc-h .dx-k,.dxc-h .dx-d{grid-column:2;grid-row:2;justify-self:start}
+ .dxc-h .dx-k+.dx-d{grid-row:3}
+}
 /* ===== v27 koyu tema ([data-theme="dark"] = [data-theme=dark] ve işletim sistemi koyu iken) ===== */
 [data-theme="dark"]{color-scheme:dark;--bg:#0d1b1a;--card:#132624;--ink:#e6f3f0;--mute:#9bb8b2;--line:#264743;--pri:#3fd0bd;--pri-ink:#062622;--soft:#163a36;--bar:#24504a;--c1:#3fd0bd;--shadow:none;--warn:#ffc46b;--warn-bg:#3a2a14;--sun-soft:#3a2f14}
 [data-theme="dark"] .hero{background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.1),transparent 42%),linear-gradient(120deg,#0b3f3a 0%,#0e6b60 100%);box-shadow:none}
@@ -2339,7 +2537,7 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
    </form>
    <div class="ln-or"><span>veya</span></div><button class="btn s" id="lg" type="button" style="width:100%">Misafir olarak dene (kayıt yok)</button><p class="ln-gn">Misafir modunda hasta kaydı tutulmaz; yalnızca hızlı konsültasyon alabilirsiniz. Günlük hakkınız sınırlıdır.</p>
    <p class="ln-foot" id="lforg"></p><p class="ln-foot"><a href="#" data-legal>Kullanım koşulları ve aydınlatma</a></p>
-   <p class="ln-foot">Pilot sürüm: gerçek hasta sahibi bilgisi girmeyin. Şimdilik yalnızca kedi ve köpek vakaları desteklenir. <span style="opacity:.7">Sürüm: pilot-v54</span></p>
+   <p class="ln-foot">Pilot sürüm: gerçek hasta sahibi bilgisi girmeyin. Şimdilik yalnızca kedi ve köpek vakaları desteklenir. <span style="opacity:.7">Sürüm: pilot-v56</span></p>
   </div>
   <div class="ln-more"><h3>Nasıl çalışır?</h3><ol class="ln-st"><li><b>Bulguları girin</b><span>Anamnez, muayene, tahlil ve görüntüleme bulgularını yazın.</span></li><li><b>İkinci görüşü alın</b><span>Yapay zeka olası tanıları yüzdeleriyle ve atlanmaması gerekenlerle sıralar.</span></li><li><b>Siz karar verin</b><span>Sonuç yalnızca destektir; tanı ve tedavi kararı hekime aittir.</span></li></ol><h3>Güvenlik ve sınırlar</h3><ul class="ln-sf"><li>Her klinik yalnızca kendi kayıtlarını görür.</li><li>Hasta sahibinin adı ve telefonu yapay zekaya gönderilmez.</li><li>Görüntüler yapay zekaya gönderilmez; yalnızca yazdığınız bulgular değerlendirilir.</li><li>Pilot süresince kullanım kayıtları (bulgular, sonuçlar, IP ve yaklaşık konum) iyileştirme için saklanır.</li><li>Şimdilik yalnızca kedi ve köpek için konsültasyon verilir.</li></ul></div>
  </section>
@@ -2361,7 +2559,7 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
  <button class="nv" data-v="adm" type="button" title="Klinik Yönetimi" hidden><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.4-3.2 7.8-8 9-4.8-1.2-8-4.6-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Klinik Yönetimi</button>
  <button class="nv" data-v="acc" type="button" title="Hesabım"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>Hesabım</button>
  <div class="sbf"><div class="usr"><span class="avs" data-av>A</span><div><b id="un">Yönetici</b><span id="ur">admin</span></div></div>
- <button class="nv" id="lo" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/></svg></span>Çıkış yap</button><small>Yapay Zeka Konsültasyon Sistemi · pilot-v54</small></div>
+ <button class="nv" id="lo" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/></svg></span>Çıkış yap</button><small>Yapay Zeka Konsültasyon Sistemi · pilot-v56</small></div>
 </aside>
 <div class="content">
 <header class="tb"><div class="tbl"><div class="brand"><div class="logo sm"><svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0c7f73"/><g fill="#fff"><ellipse cx="24" cy="30" rx="9.5" ry="7.6"/><circle cx="12.4" cy="21.5" r="3.6"/><circle cx="19.8" cy="14.6" r="3.8"/><circle cx="28.2" cy="14.6" r="3.8"/><circle cx="35.6" cy="21.5" r="3.6"/></g><path d="M14.5 30.5h5.5l2-5 3 9 2.5-6 1.5 2h5" fill="none" stroke="#0c7f73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>Vet Konsültasyon</b></div><span class="tsep"></span><div><h2 id="ptitle">Genel Bakış</h2><div class="sub">Yapay Zeka Konsültasyon Sistemi</div></div></div>
@@ -2657,7 +2855,7 @@ const STEPS=["Anamnez","Bulgular","Muayene","Tahlil ve görüntü"];
 const IMGM=()=>Object.keys(MODS).filter(m=>!NOIMG.includes(m));
 const LG=[["kan","Tam kan (hemogram)","lökosit, hematokrit, trombosit…"],["bio","Biyokimya","böbrek, karaciğer, glukoz, elektrolit…"]];
 const TPL=["Şikayet süresi","İştah ve su tüketimi","Beslenme","Aşı ve parazit","Önceki tedavi","Ev ortamı, toksin maruziyeti"];
-const NOTE_AI='Geliştirme sürecinde yapay zeka henüz PDF ve görsel okuma özelliğine sahip değil. Yüklenen dosyalar kayıt olarak saklanır. Gördüklerinizi veya sonuçları yazarak girin.';
+const NOTE_AI='Şu an kullanılamıyor: yapay zeka PDF ve görselleri okuyamıyor. Yüklediğiniz dosya yalnızca kayıt olarak saklanır, yapay zekaya gönderilmez. Sonuçları ve yorumunuzu yazarak girin.';
 let QP=null,DRAFT_T=0;
 const detPh=s=>{const g=(SYMG.find(x=>x[1].includes(s))||[])[0];return g==="Deri ve tüy"?"Yeri, görünümü, ne zamandır (ör. karın ve kasıkta, kızarık, 2 hafta)":g==="Kulak"?"Hangi kulak, akıntının rengi ve kokusu, süre":g==="Göz"?"Hangi göz, akıntı, ne zamandır":g==="Sindirim"?"Sıklığı, içeriği (kanlı, safralı…), süre":g==="Kas-iskelet"?"Hangi bacak, ne zaman başladı, derecesi":"Yeri, süresi, şiddeti (isteğe bağlı)"};
 function startConsult(id,vid){if(!can("consult")){toast("Asistan rolü konsültasyon başlatamaz.");return}
@@ -2680,7 +2878,7 @@ $("#v-consult").innerHTML=`<button class="link" id="c-cancel" type="button">← 
 <div class="g3"><div class="fld"><label for="v-temp">Vücut ısısı (°C)</label><input id="v-temp" type="number" step="0.1" inputmode="decimal"></div><div class="fld"><label for="v-pulse">Nabız (/dk)</label><input id="v-pulse" type="number" inputmode="numeric"></div><div class="fld"><label for="v-resp">Solunum (/dk)</label><input id="v-resp" type="number" inputmode="numeric"></div><div class="fld"><label for="v-crt">KDZ (sn)</label><input id="v-crt" type="number" step="0.5" inputmode="decimal"></div><div class="fld"><label for="v-w">Güncel kilo (kg)</label><input id="v-w" type="number" step="0.01" inputmode="decimal" placeholder="${esc(p.weight||"")}"></div><div class="fld"><label for="v-mm">Mukoza rengi</label><select id="v-mm"><option value="">Belirtilmedi</option><option>Pembe</option><option>Soluk</option><option>Sarı</option><option>Hiperemik</option><option>Siyanotik</option></select></div></div><div class="hint" id="h-vit"></div></div>
 <div class="cs" id="cs3">
 <div class="card optc"><div class="optc-h"><span class="oi lab">K</span><div><h3>Kan tahlili</h3><p>Tanıyı en çok daraltan veri budur. Sonuç varsa ekleyin; yoksa boş geçin, yapay zeka hangi tetkiklerin gerektiğini söyler.</p></div><span class="opt-t">isteğe bağlı</span></div>
-${LG.map(([g,t,sb])=>`<div class="lgrp"><div class="lgrp-h"><b>${t}</b><span class="sub">${sb}</span></div><div class="optb"><button class="btn s" id="lvals-${g}" type="button">Değerleri yaz</button><button class="btn s" id="lfile-${g}" type="button">Dosya yükle (PDF / foto)</button></div><ul class="files" id="lfl-${g}"></ul><div id="lp-${g}" hidden><div class="labg" id="labs-${g}"></div></div></div>`).join("")}
+${LG.map(([g,t,sb])=>`<div class="lgrp"><div class="lgrp-h"><b>${t}</b><span class="sub">${sb}</span></div><div class="optb"><button class="btn s" id="lvals-${g}" type="button">Değerleri yaz</button><button class="btn s" id="lfile-${g}" type="button">Dosya yükle (PDF / foto)<em class="na">yapay zeka okumaz</em></button></div><ul class="files" id="lfl-${g}"></ul><div id="lp-${g}" hidden><div class="labg" id="labs-${g}"></div></div></div>`).join("")}
 <div class="lgrp"><div class="lgrp-h"><b>Diğer tahlil</b><span class="sub">idrar, hormon, listede olmayanlar</span></div><div id="xl"></div><button class="btn s" id="xl-add" type="button">+ Tahlil ekle</button></div>
 <p class="sub" style="margin:10px 0 0">Referans aralıkları ${esc(p.species.toLowerCase())} için yaklaşık değerlerdir; kendi laboratuvarınızın aralığı geçerlidir.${labNote(p.species,p)?" <b>Irk ve yaş ayarı:</b> "+esc(labNote(p.species,p)):""}</p>
 <div class="nt-i" id="lab-nt" hidden><b>Bilgi:</b> ${NOTE_AI}</div></div>
@@ -2765,7 +2963,7 @@ IMGM().forEach(m=>{const n=C.img[m].size+C.imgc[m].length+C.files.filter(f=>f.m=
 const M=MODS[C.mod],pn=$("#mpanel");
 pn.innerHTML=(M.r?`<label for="reg">Bölge</label><select id="reg" style="margin-bottom:12px">${M.r.map(r=>`<option${C.reg[C.mod]===r?" selected":""}>${r}</option>`).join("")}</select>`:"")+`<label>Bulgular</label><div class="chips" id="fch"></div>
 <div class="addrow"><input id="fc-q" placeholder="Listede olmayan bir bulgu yazın" maxlength="80" aria-label="Elle bulgu"><button class="btn s" id="fc-add" type="button">Ekle</button></div><div id="fcc" class="chips"></div>
-<button class="btn s" id="addf" type="button">${C.mod} dosyası yükle</button><ul class="files" id="flist"></ul>`;
+<button class="btn s" id="addf" type="button">${C.mod} dosyası yükle<em class="na">yapay zeka okumaz</em></button><ul class="files" id="flist"></ul>`;
 if(M.r){C.reg[C.mod]=C.reg[C.mod]||M.r[0];$("#reg").onchange=e=>C.reg[C.mod]=e.target.value}
 M.f.forEach(f=>chip($("#fch"),f,C.img[C.mod].has(f),()=>{const r=tog(C.img[C.mod],f)();drawMods();return r}));
 C.imgc[C.mod].forEach(t=>{const b=chip($("#fcc"),t+" ×",true,()=>{C.imgc[C.mod]=C.imgc[C.mod].filter(x=>x!==t);drawMods();return false})});
@@ -3355,7 +3553,7 @@ bx.onchange=async e=>{const t=e.target.closest('select[data-act="role"]');if(!t)
 try{await admCall({action:"update_user",clinic_id:ADM.clinic,user_id:t.dataset.id,role:t.value});toast("Rol güncellendi.")}catch(er){toast(er.message)}admLoad()}}
 
 /* sürüm, güncelleme bandı, bağlantı durumu, başlarken rehberi */
-const APP_VER="pilot-v54";
+const APP_VER="pilot-v56";
 function hardReload(){const ps=[];if(navigator.serviceWorker)ps.push(navigator.serviceWorker.getRegistrations().then(r=>Promise.all(r.map(x=>x.unregister()))));if(window.caches)ps.push(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))));return Promise.all(ps).catch(()=>{}).then(()=>location.replace(location.pathname+"?t="+Date.now()))}
 let updShown=false,lastChk=0;
 function showUpd(){if(updShown)return;updShown=true;$("#upd").hidden=false}
@@ -4676,7 +4874,8 @@ function fill(kind){
   b.innerHTML='<h3>Ne yapmak istiyorsunuz?</h3>'+
    item("cons",ico("cons"),"Yeni konsültasyon","Kayıtlı hastayı seçin, yapay zekadan görüş alın")+
    item("quick",ico("quick"),"Hızlı konsültasyon","Kayıt açmadan yapay zekadan ikinci görüş")+
-   item("new",ico("new"),"Yeni hasta ekle","Sadece hasta kartı oluşturur");
+   item("new",ico("new"),"Yeni hasta ekle","Sadece hasta kartı oluşturur")+
+   item("edu",ico("quick"),"Eğitim","Örnek vakayla adım adım öğrenin");
   return}
  const nm=esc((q("#un")||{}).textContent||""),rl=esc((q("#ur")||{}).textContent||""),av=(ME&&!ME.guest&&typeof avMe==="function")?avMe():esc(((q("#un")||{}).textContent||"?").trim().charAt(0).toUpperCase());
  const dark=(document.documentElement.getAttribute("data-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark";
@@ -5734,20 +5933,34 @@ let T=null;
 const CANCEL=new Error("tut-cancel");
 const wait=ms=>new Promise((res,rej)=>{const tok=T&&T.tok;if(!T)return rej(CANCEL);if(T.fast)return res();const id=setTimeout(()=>{(T&&T.tok===tok)?res():rej(CANCEL)},ms);T.timers.push(id)});
 const setVal=(el,v)=>{el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}))};
-const hl=(el,on)=>{if(!el)return;el.classList.toggle("tut-hl",on!==false)};
-const look=(el)=>{if(!el)return;try{el.scrollIntoView({block:"center",behavior:T&&T.fast?"auto":"smooth"})}catch(e){}};
-async function typeTo(el,txt,ms){if(!el)return;hl(el);look(el);await wait(350);
+/* sahte imleç: işaretlenen öğeyi takip eder, tıklayınca halka çıkarır */
+let CUR=null,CURT=null,CURR=0;
+function curEl(){if(CUR&&CUR.isConnected)return CUR;CUR=document.createElement("div");CUR.id="tut-cur";CUR.setAttribute("aria-hidden","true");
+ CUR.innerHTML='<i class="tut-rp"></i><svg viewBox="0 0 24 24" width="38" height="38"><path d="M5 3l14 7.2-6.3 1.9-2.2 6.4z" fill="#fff" stroke="#0b3b3a" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="tut-cl"></span>';document.body.appendChild(CUR);return CUR}
+function curLoop(){if(CURR)return;const f=()=>{if(!T||!CURT||!CURT.isConnected||T.fast){CURR=0;const c=document.getElementById("tut-cur");if(c)c.classList.remove("on");return}
+ const c=curEl(),r=CURT.getBoundingClientRect();if(r.width<2&&r.height<2){CURR=requestAnimationFrame(f);return}
+ const tag=CURT.tagName,isIn=tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT";
+ let x=isIn?r.left+Math.min(46,r.width*.4):r.left+r.width*.62,y=isIn?r.top+r.height*.55:r.top+r.height*.58;
+ x=Math.max(12,Math.min(innerWidth-48,x));y=Math.max(60,Math.min(innerHeight-90,y));
+ c.classList.toggle("fl",x>innerWidth-190);c.style.transform="translate("+Math.round(x)+"px,"+Math.round(y)+"px)";c.classList.add("on");CURR=requestAnimationFrame(f)};CURR=requestAnimationFrame(f)}
+function curTo(el,label){if(!T||T.fast||!el)return;CURT=el;const c=curEl();c.querySelector(".tut-cl").textContent=label||"";c.classList.toggle("nl",!label);curLoop()}
+function curOff(){CURT=null;const c=document.getElementById("tut-cur");if(c)c.classList.remove("on","clk")}
+function curClick(){const c=document.getElementById("tut-cur");if(!c)return;c.classList.remove("clk");void c.offsetWidth;c.classList.add("clk")}
+const isFixed=el=>{for(let e=el;e&&e!==document.body;e=e.parentElement){try{if(getComputedStyle(e).position==="fixed")return true}catch(x){}}return false};
+const hl=(el,on,label)=>{if(!el)return;el.classList.toggle("tut-hl",on!==false);if(on!==false){if(T){T.top=isFixed(el);const c=document.getElementById("tut");if(c&&T.i>0)c.classList.toggle("tut-top",!!T.top)}curTo(el,label)}};
+const look=(el)=>{if(!el)return;try{const c=document.getElementById("tut"),ch=c&&c.offsetHeight||0,top=70,bot=ch+24,vis=Math.max(120,innerHeight-top-bot),r=el.getBoundingClientRect();
+ if(isFixed(el))return;const y=scrollY+r.top-top-Math.max(8,(vis-Math.min(r.height,vis))/2);window.scrollTo({top:Math.max(0,y),behavior:T&&T.fast?"auto":"smooth"})}catch(e){}};
+async function typeTo(el,txt,ms,label){if(!el)return;hl(el,true,label||"Yazıyor");look(el);await wait(650);
  if(T.fast){setVal(el,txt)}else{for(let i=1;i<=txt.length;i++){setVal(el,txt.slice(0,i));if(el.tagName==="TEXTAREA")el.scrollTop=el.scrollHeight;await wait(ms);if(T.fast){setVal(el,txt);break}}}
  hl(el,false)}
-async function tap(el){if(!el)return;hl(el);look(el);await wait(650);el.click();await wait(250);hl(el,false)}
+async function tap(el,label){if(!el)return;hl(el,true,label||"Seçiyor");look(el);await wait(900);if(T&&!T.fast){curClick();await wait(260)}el.click();await wait(350);hl(el,false)}
 const msStep=()=>{const b=q("#v-quick .ms-t b");const m=b&&b.textContent.match(/(\d+)\s*\/\s*(\d+)/);return m?+m[1]-1:-1};
 async function msTo(n){let g=0;while(q("#v-quick .qx-f.ms-on")&&msStep()!==n&&g++<8){const k=msStep();const b=k<n?q("#v-quick .ms-next:not([hidden])"):(q("#v-quick .ms-prev:not([hidden])")||q("#v-quick .ms-bk:not([hidden])"));if(!b)break;b.click();await wait(220)}}
 const viewEl=id=>document.getElementById(id);
 const activeView=()=>{const v=q(".view.on");return v?v.id:""};
 function mount(){let c=document.getElementById("tut");const v=q(".view.on");if(!v)return null;
  if(!c){c=document.createElement("div");c.id="tut";c.className="tut";c.setAttribute("role","status");c.setAttribute("aria-live","polite")}
- if(T&&T.i===0){if(c.parentNode!==document.body)document.body.appendChild(c)}
- else if(c.parentNode!==v)v.insertBefore(c,v.firstChild);return c}
+ if(c.parentNode!==document.body)document.body.appendChild(c);return c}
 const qTitle=on=>{const h=q("#v-quick .qx-h h2");if(h)h.textContent=on?"Eğitim: örnek vaka":"Hızlı konsültasyon"};
 
 /* eğitimde gerçek yapay zeka çağrılmaz: hazır örnek sonuç gösterilir (kota harcanmaz, beklemek gerekmez) */
@@ -5792,15 +6005,15 @@ function draw(){if(!T)return;const S=STEPS[T.i],c=mount();if(!c)return;const n=S
   c.innerHTML=`<div class="tut-card"><span class="tut-b">Eğitim</span><h2 class="tt">Örnek vakayla deneyin</h2><p class="tut-lead">Kurgusal bir hastayı baştan sona birlikte girecek, yapay zekanın değerlendirmesini okuyacağız. Gerçek bir bilgi kullanılmaz.</p><ul class="tut-li"><li><b>Hasta ve bulgular</b><span>Tür, yaş, öykü ve muayene nasıl girilir</span></li><li><b>Tahlil ve görüntüleme</b><span>Değerler ve dosyalar nasıl eklenir</span></li><li><b>Sonucu okumak</b><span>Aciliyet, ayırıcı tanı ve ek tetkik önerileri</span></li></ul><p class="tut-meta">12 adım · yaklaşık 3 dakika · acele yok</p><div class="tut-a"><button class="btn p big" id="tut-n" type="button">Hadi başlayalım</button><button class="btn s" id="tut-q" type="button">Vazgeç</button></div></div>`;
   const g0=id=>c.querySelector(id);g0("#tut-n").onclick=()=>go(1);g0("#tut-q").onclick=()=>tutEnd(true,true);setTimeout(()=>{try{g0("#tut-n").focus({preventScroll:true})}catch(e){}},50);return}
  c.className="tut";c.setAttribute("role","status");c.removeAttribute("aria-modal");c.removeAttribute("aria-label");qTitle(true);
- document.body.classList.add("tut-on");spotStart();
+ document.body.classList.add("tut-on");document.body.classList.toggle("tut-task",st==="task");c.classList.toggle("tut-top",!!T.top);try{document.documentElement.style.setProperty("--tut-h",(c.offsetHeight+34)+"px")}catch(e){}spotStart();
  const tx=st==="ready"&&S.after?S.after:S.tx;
- c.innerHTML=`<div class="tut-h"><span class="tut-b">Eğitim</span>${T.i>0?`<span class="tut-c">Adım ${T.i} / ${n-1}</span>`:""}<button class="tut-x" id="tut-q" type="button">Eğitimi bitir</button></div><div class="tut-bar" aria-hidden="true"><i style="width:${T.i/(n-1)*100}%"></i></div><b class="tt">${esc(S.t)}</b><p>${esc(tx)}</p>${st==="ready"&&S.note?`<div class="tut-nt" role="note"><b>Erken sürüm</b><span>${esc(S.note)}</span></div>`:""}<div class="tut-a">${btns}</div>`;
+ c.innerHTML=`<div class="tut-h"><span class="tut-b">Eğitim</span>${T.i>0?`<span class="tut-c">Adım ${T.i} / ${n-1}</span>`:""}<button class="tut-x" id="tut-q" type="button">Eğitimi bitir</button></div><div class="tut-bar" aria-hidden="true"><i style="width:${T.i/(n-1)*100}%"></i></div><b class="tt">${esc(S.t)}</b><p>${esc(tx)}</p>${S.note?`<div class="tut-nt" role="note"><b>Erken sürüm</b><span>${esc(S.note)}</span></div>`:""}<div class="tut-a">${btns}</div>`;
  const g=id=>c.querySelector(id);
  if(g("#tut-q"))g("#tut-q").onclick=()=>tutEnd(true,true);
  if(g("#tut-f"))g("#tut-f").onclick=()=>{if(T)T.fast=true};
  if(g("#tut-do"))g("#tut-do").onclick=()=>{if(T&&S.task&&!T.doing){T.doing=true;T.fast=true;Promise.resolve(S.task.auto()).catch(()=>{}).finally(()=>{if(T)T.doing=false})}};
  if(g("#tut-n"))g("#tut-n").onclick=()=>go(T.i+1)}
-async function go(i){if(!T)return;if(i>=STEPS.length){tutEnd(false);return}
+async function go(i){if(!T)return;if(i>=STEPS.length){tutEnd(false);return}curOff();
  T.tok++;T.timers.forEach(clearTimeout);T.timers=[];T.fast=false;T.i=i;const S=STEPS[i],tok=T.tok;
  T.state=S.task?"task":S.run?"play":S.wait?"wait":"ready";draw();
  try{
@@ -5815,58 +6028,65 @@ async function go(i){if(!T)return;if(i>=STEPS.length){tutEnd(false);return}
   } else if(S.wait){T.state="wait";draw();await S.wait(tok);return}
   T.state="ready";draw();
  }catch(e){if(e!==CANCEL)console.error(e)}}
+const LASTI=()=>STEPS.length-1;
 const STEPS=[
- {t:"Örnek vaka: Duman",tx:"Kurgusal bir hasta ile baştan sona ilerleyeceğiz. Yaklaşık 3 dakika sürer. Gerçek bir bilgi kullanılmaz. Her adımı siz ilerletirsiniz, acele yok.",next:"Başlayalım"},
- {t:"1 · Hayvanın türü",tx:"Her konsültasyon türle başlar. Duman bir köpek; Köpek kutusunu sizin için seçiyoruz.",after:"Köpek seçildi. Sırada cinsiyet ve üreme durumu var; bu iki bilgi tanı ihtimallerini doğrudan etkiler.",busy:"Seçiliyor…",
-  run:async()=>{const b=q('#q-species .sgb[data-v="Köpek"]');await tap(b);await wait(500)}},
- {t:"2 · Cinsiyet ve üreme durumu",tx:"Duman dişi ve kısır değil. Bu bilgi önemlidir: kısır olmayan dişilerde rahim iltihabı gibi hastalıklar akla gelir. Yapay zeka bunu hesaba katar.",busy:"İşaretleniyor…",
-  run:async()=>{await msTo(1);await tap(q('#q-sex .sgb[data-v="Dişi"]'));await tap(q('#q-neut .sgb[data-v="0"]'));await wait(500)}},
- {t:"3 · Yaş, kilo ve ırk",tx:"Yaş ve kilo tanı ihtimallerini ve ilaç dozlarını etkiler. Irk isteğe bağlıdır; yazarken listeden de seçebilirsiniz.",
-  run:async()=>{await msTo(2);await typeTo(q("#q-ay"),"8",160);await typeTo(q("#q-am"),"6",160);await typeTo(q("#q-weight"),"31.4",140);await typeTo(q("#q-breed"),"Labrador Retriever",60);await wait(400)}},
- {t:"4 · Sağlık öyküsü",tx:"Alerji, süregelen hastalık ve kullanılan ilaç buraya yazılır. Hepsi isteğe bağlıdır; bu örnekte yalnızca alerji ve ilaç dolduruldu. Alerji bilgisi sonraki ekranlarda uyarı olarak görünür.",next:"Konsültasyona geç",
-  run:async()=>{await msTo(3);const d=q("#v-quick details.fold");if(d)d.open=true;await typeTo(q("#q-alerji"),"Tavuk eti (hafif kaşıntı)",45);await typeTo(q("#q-ilac"),"Aylık kene-pire damlası",45);await wait(400)}},
- {t:"5 · Anamnez",tx:"Sahibinin anlattıkları buraya yazılır: ne zaman başladı, iştah, su, kusma, aşı, ilaç… Ne kadar ayrıntı yazarsanız yapay zeka o kadar isabetli olur. Sesle de yazabilirsiniz.",after:"Uzun ve ayrıntılı bir anamnez böyle görünür. Kendi vakalarınızda kısa da yazabilirsiniz; ama ayrıntı değerlidir.",
+ {t:"Örnek vaka: Duman",tx:"Kurgusal bir hasta ile baştan sona ilerleyeceğiz. Yaklaşık 4 dakika sürer. Gerçek bir bilgi kullanılmaz.",next:"Başlayalım"},
+ {t:"Hayvan türü seçme ekranı",tx:"Burası hayvan türü seçme ekranı. Kedi ve Köpek kutuları var. Örnek vakamız Duman bir köpek; imleç Köpek kutusunu sizin için seçiyor.",after:"Köpek seçildi. Sağdaki özet kartı da değişti: hayvanın resmi ve hazırlık yüzdesi orada görünür.",busy:"Seçiliyor…",
+  run:async()=>{await tap(q('#q-species .sgb[data-v="Köpek"]'),"Köpek seçiliyor");await wait(500)}},
+ {t:"Cinsiyet ve üreme durumu",tx:"Şimdi cinsiyet ve üreme durumu. Duman dişi ve kısır değil. Bu bilgi tanıyı değiştirir: kısır olmayan dişide rahim iltihabı gibi hastalıklar akla gelir. Yapay zeka bunu hesaba katar.",busy:"İşaretleniyor…",
+  run:async()=>{await msTo(1);await tap(q('#q-sex .sgb[data-v="Dişi"]'),"Dişi seçiliyor");await tap(q('#q-neut .sgb[data-v="0"]'),"Kısır değil seçiliyor");await wait(500)}},
+ {t:"Yaş, kilo ve ırk",tx:"Duman 8 yıl 6 aylık, 31,4 kg ve Labrador. Kilo zorunludur; ırk isteğe bağlıdır, yazarken listeden de seçebilirsiniz. Sağdaki çubuklar yazdığınız değerin normal aralıkta olup olmadığını gösterir.",
+  run:async()=>{await msTo(2);await typeTo(q("#q-ay"),"8",160,"Yaş (yıl)");await typeTo(q("#q-am"),"6",160,"Yaş (ay)");await typeTo(q("#q-weight"),"31.4",140,"Kilo");await typeTo(q("#q-breed"),"Labrador Retriever",60,"Irk");await wait(500)}},
+ {t:"Sağlık öyküsü (isteğe bağlı)",tx:"Bu bölüm kapalı gelir. Hastanın sağlık öyküsünü biliyorsanız «Sağlık öyküsü» satırına basıp alerji, süregelen hastalık ve ilaç yazabilirsiniz; bilmiyorsanız boş bırakın. Duman için örnek bilgileri dolduruyoruz. Alerji bilgisi sonraki ekranlarda uyarı olarak görünür.",busy:"Dolduruluyor…",
+  run:async()=>{await msTo(3);const d=q("#v-quick details.fold");if(d&&!d.open){await tap(d.querySelector("summary"),"Bölümü açıyor")}await typeTo(q("#q-alerji"),"Tavuk eti (hafif kaşıntı)",45,"Alerji");await typeTo(q("#q-ilac"),"Aylık kene-pire damlası",45,"İlaç");await wait(500)}},
+ {t:"Konsültasyona başla",tx:"Tür, yaş ve kilo girilmeden «Konsültasyona başla» düğmesi çalışmaz; eksik varsa sizi uyarır. Duman için her şey hazır, imleç şimdi düğmeye basıyor.",busy:"Başlatılıyor…",
+  run:async()=>{await msTo(3);await tap(q("#q-go"),"Konsültasyona başla");await wait(800);if(typeof QP!=="undefined"&&QP)QP.name="Örnek vaka"}},
+ {t:"Konsültasyon ekranı",tx:"Burası konsültasyon ekranı. Amacı, vakayı yapay zekaya dört adımda anlatmaktır: Anamnez, Bulgular, Muayene, Tahlil ve görüntü. Üstteki çubuk hangi adımda olduğunuzu gösterir. Altta Geri ve İleri düğmeleri var; son adımda İleri yerine «Yapay zekaya gönder» çıkar. Bu eğitimde ilerlemeyi biz yapıyoruz.",busy:"Gösteriliyor…",
   pre:async()=>{if(activeView()!=="v-consult"){const g=q("#q-go");if(g)g.click();await wait(500)}if(typeof QP!=="undefined"&&QP)QP.name="Örnek vaka";mount();if(typeof cgo==="function")cgo(0)},
-  run:async()=>{await typeTo(q("#notes"),CASE.anam,16);await wait(400)}},
- {t:"6 · Bulgular",tx:"Gördüğünüz belirtileri gruplardan seçin; listede yoksa kendiniz yazabilirsiniz. Her bulguya yer, süre ve şiddet gibi ayrıntı da ekleyebilirsiniz.",busy:"Seçiliyor…",
-  pre:async()=>{mount();cgo(1)},
-  run:async()=>{for(const [s,g] of CASE.sym){C.open.add(g);C.sym.add(s);if(CASE.symd[s])C.symd[s]=CASE.symd[s];drawSym();await wait(750);look(q("#selbar"))}await wait(500)}},
- {t:"7 · Muayene",tx:"Ölçtüğünüz değerleri yazın, ölçmediklerinizi boş bırakın. Uç değerlerde uyarılırsınız. Duman'ın ateşi ve nabzı yüksek, mukozası soluk.",
-  pre:async()=>{mount();cgo(2)},
-  run:async()=>{for(const [id,v] of CASE.vit){await typeTo(q("#"+id),v,150);await wait(200)}const mm=q("#v-mm");if(mm){hl(mm);look(mm);await wait(500);mm.value="Soluk";mm.dispatchEvent(new Event("change",{bubbles:true}));mm.dispatchEvent(new Event("input",{bubbles:true}));await wait(400);hl(mm,false)}}},
- {t:"8 · Tahlil raporu",tx:"Elinizde laboratuvar raporu varsa PDF ya da fotoğrafını ekleyebilirsiniz.",note:"Erken sürümde bu özellik henüz yok: yapay zeka PDF ve görselleri okumaz, dosya yalnızca kayıt olarak saklanır. Şimdilik yalnızca elle veri girişi var; değerleri bir sonraki adımda yazacağız.",busy:"Rapor ekleniyor…",
-  pre:async()=>{mount();cgo(3)},
-  run:async()=>{const b=q("#lfile-kan");hl(b);look(b);await wait(900);hl(b,false);const ul=q("#lfl-kan");if(!ul)return;
+  run:async()=>{const st=q("#steps"),wn=q("#wn"),wb=q("#wb");hl(st,true,"Adım çubuğu");look(st);await wait(1700);hl(st,false);if(wb&&wb.style.visibility!=="hidden"){hl(wb,true,"Geri");await wait(900);hl(wb,false)}hl(wn,true,"İleri");look(wn);await wait(1700);hl(wn,false)}},
+ {t:"Anamnez",tx:"Anamnez, sahibinin anlattığı hikâyedir: ne zaman başladı, iştah, su, kusma, aşı… Kutuya yazarsınız ya da mikrofonla söylersiniz. Ne kadar ayrıntı yazarsanız yapay zeka o kadar isabetli olur. Duman'ın hikâyesi yazılıyor.",after:"Uzun ve ayrıntılı bir anamnez böyle görünür. Kendi vakalarınızda kısa da yazabilirsiniz; ama ayrıntı değerlidir.",
+  pre:async()=>{mount();cgo(0)},
+  run:async()=>{await typeTo(q("#notes"),CASE.anam,16,"Anamnez yazıyor");await wait(400)}},
+ {t:"Bulgular",tx:"Gördüğünüz belirtileri gruplardan seçersiniz; listede yoksa kendiniz yazabilirsiniz. Her bulguya yer, süre ve şiddet gibi ayrıntı da ekleyebilirsiniz. Duman için altı bulgu seçiliyor.",busy:"Seçiliyor…",
+  pre:async()=>{mount();await tap(q("#wn"),"İleri")},
+  run:async()=>{for(const [s,g] of CASE.sym){C.open.add(g);C.sym.add(s);if(CASE.symd[s])C.symd[s]=CASE.symd[s];drawSym();const chip=qa("#v-consult .sym,#v-consult .chip,#v-consult button").find(x=>x.textContent.trim().startsWith(s));if(chip)hl(chip,true,s);look(chip||q("#selbar"));await wait(850);if(chip)hl(chip,false)}await wait(500)}},
+ {t:"Muayene",tx:"Ölçtüğünüz değerleri yazın, ölçmediklerinizi boş bırakın. Uç değerlerde uyarılırsınız. Duman'ın ateşi ve nabzı yüksek, mukozası soluk.",
+  pre:async()=>{mount();await tap(q("#wn"),"İleri")},
+  run:async()=>{for(const [id,v] of CASE.vit){await typeTo(q("#"+id),v,150,"Değer yazıyor");await wait(200)}const mm=q("#v-mm");if(mm){hl(mm,true,"Mukoza rengi");look(mm);await wait(700);mm.value="Soluk";mm.dispatchEvent(new Event("change",{bubbles:true}));mm.dispatchEvent(new Event("input",{bubbles:true}));await wait(500);hl(mm,false)}}},
+ {t:"Tahlil raporu yükleme",tx:"Elinizde laboratuvar raporu varsa PDF ya da fotoğrafını buradan eklemek istersiniz. Aşağıda yükleme çubuğunun nasıl görüneceğini gösteriyoruz.",note:"Şu an kullanılamıyor: yapay zeka PDF ve görselleri okumaz, dosya yalnızca kayıt olarak saklanır. Şimdilik değerleri elle yazın; bir sonraki adımda yazacağız.",busy:"Rapor ekleniyor…",
+  pre:async()=>{mount();await tap(q("#wn"),"İleri")},
+  run:async()=>{const b=q("#lfile-kan");hl(b,true,"Dosya ekle");look(b);await wait(1000);hl(b,false);const ul=q("#lfl-kan");if(!ul)return;
    const li=document.createElement("li");li.className="tut-up";li.innerHTML=`<span class="fl"><span class="th"><span class="ph0">PDF</span></span><span class="fn">Tam kan: kan-tahlili-duman.pdf</span></span><span class="tut-pb"><i></i></span><small class="tut-pc">%0</small>`;ul.appendChild(li);
    const bar=li.querySelector("i"),pc=li.querySelector(".tut-pc");
    for(let p=0;p<=100;p+=4){bar.style.width=p+"%";pc.textContent="%"+p;await wait(70)}
    await wait(200);li.remove();C.files.push({m:"Tam kan",n:"kan-tahlili-duman.pdf",r:"",sample:true});drawFl();await wait(600)}},
- {t:"9 · Tahlil değerleri",tx:"Rapordaki değerleri tek tek girin. Normal aralığın dışındakiler işaretlenir. Duman'da lökosit, BUN, kreatinin ve ALP yüksek; hematokrit düşük.",busy:"Değerler giriliyor…",
-  run:async()=>{for(const g of ["kan","bio"]){const b=q("#lvals-"+g);hl(b);look(b);await wait(600);hl(b,false);setLab(g,true);await wait(300);for(const [k,v] of CASE[g]){const el=q("#l-"+k);if(!el)continue;look(el);await typeTo(el,v,110);await wait(160)}}await wait(300)}},
- {t:"10 · Görüntüleme",tx:"Vakaya göre gerekli görüntüleme yöntemini seçersiniz. Duman için karın röntgeni (abdomen) uygun.",note:"Şimdilik görüntü yüklemenize gerek yok. Röntgen ya da USG yorumunuz varsa yazın veya bulguyu işaretleyin; yapay zekaya görüntünün kendisi değil, sizin yorumunuz gider.",busy:"Ekleniyor…",
-  run:async()=>{const b=q("#img-on");hl(b);look(b);await wait(700);hl(b,false);setImg(true);await wait(500);
+ {t:"Tahlil değerleri",tx:"Rapordaki değerleri tek tek girin. Normal aralığın dışındakiler işaretlenir. Duman'da lökosit, BUN, kreatinin ve ALP yüksek; hematokrit düşük.",busy:"Değerler giriliyor…",
+  run:async()=>{for(const g of ["kan","bio"]){const b=q("#lvals-"+g);hl(b,true,g==="kan"?"Tam kan":"Biyokimya");look(b);await wait(800);hl(b,false);setLab(g,true);await wait(300);for(const [k,v] of CASE[g]){const el=q("#l-"+k);if(!el)continue;look(el);await typeTo(el,v,110,"Değer yazıyor");await wait(160)}}await wait(300)}},
+ {t:"Görüntüleme",tx:"Vakaya göre gerekli görüntüleme yöntemini seçersiniz. Duman için karın röntgeni (abdomen) uygun. Görüntüyü yüklemek yerine kendi yorumunuzu işaretlersiniz.",note:"Şu an kullanılamıyor: görüntü dosyaları yapay zekaya gönderilmez. Röntgen ya da USG yorumunuzu yazın veya bulguyu işaretleyin; yapay zekaya sizin yorumunuz gider.",busy:"Ekleniyor…",
+  run:async()=>{const b=q("#img-on");hl(b,true,"Görüntüleme ekle");look(b);await wait(900);hl(b,false);setImg(true);await wait(500);
    C.mod="Röntgen";C.reg["Röntgen"]="Abdomen";drawMods();await wait(500);
    const ul=q("#flist");if(ul){const li=document.createElement("li");li.className="tut-up";li.innerHTML=`<span class="fl"><span class="th"><span class="ph0">JPG</span></span><span class="fn">Röntgen abdomen: abdomen-rontgen.jpg</span></span><span class="tut-pb"><i></i></span><small class="tut-pc">%0</small>`;ul.appendChild(li);look(li);
     const bar=li.querySelector("i"),pc=li.querySelector(".tut-pc");for(let p=0;p<=100;p+=4){bar.style.width=p+"%";pc.textContent="%"+p;await wait(70)}
     await wait(200);li.remove();C.files.push({m:"Röntgen",n:"abdomen-rontgen.jpg",r:"Abdomen",sample:true});drawMods();await wait(500)}
-   const ch=qa("#fch button,#fch .chip").find(x=>/Uterus genişlemesi/.test(x.textContent));if(ch){look(ch);await tap(ch)}await wait(500)}},
- {t:"11 · Gönderin",tx:"Hepsi hazır. Şimdi siz deneyin: «Yapay zekaya gönder» düğmesine basın. Eğitimde gerçek yapay zeka çağrılmaz; hazır bir örnek sonuç gösterilir ve günlük hakkınızdan düşmez.",
-  pre:async()=>{mount();cgo(3)},
-  task:{show:()=>hl(q("#wn")),clear:()=>hl(q("#wn"),false),done:()=>{const r=q("#v-res.on");return !!r||(typeof RES!=="undefined"&&RES&&RES.p&&RES.p.quick&&activeView()!=="v-consult")||!!q("#v-consult .busy,#v-consult .ld")},auto:async()=>{const w=q("#wn");if(w)w.click()}},
-  wait:async(tok)=>{ /* sonuç gelene kadar bekle */
+   const ch=qa("#fch button,#fch .chip").find(x=>/Uterus genişlemesi/.test(x.textContent));if(ch){look(ch);await tap(ch,"Bulguyu işaretliyor")}await wait(500)}},
+ {t:"Gönderin",tx:"Hepsi hazır. Şimdi sıra sizde: «Yapay zekaya gönder» düğmesine basın. Eğitimde gerçek yapay zeka çağrılmaz; hazır bir örnek sonuç gösterilir ve günlük hakkınızdan düşmez.",
+  pre:async()=>{mount();await msGoto3()},
+  task:{show:()=>hl(q("#wn"),true,"Buna basın"),clear:()=>hl(q("#wn"),false),done:()=>{const r=q("#v-res.on");return !!r||(typeof RES!=="undefined"&&RES&&RES.p&&RES.p.quick&&activeView()!=="v-consult")||!!q("#v-consult .busy,#v-consult .ld")},auto:async()=>{const w=q("#wn");if(w)w.click()}},
+  wait:async(tok)=>{
    const t0=Date.now();
    while(T&&T.tok===tok){await new Promise(r=>{const id=setTimeout(r,500);if(T)T.timers.push(id)});if(!T||T.tok!==tok)return;
     const ok=typeof RES!=="undefined"&&RES&&RES.v&&RES.v.ai&&activeView()==="v-res";
     const err=typeof RES!=="undefined"&&RES&&RES.err&&activeView()==="v-res";
-    if(ok||err||Date.now()-t0>240000){if(err||!ok){STEPS[12].tx="Yapay zeka şu an yanıt vermedi. Sonuç ekranındaki «Yeniden dene» düğmesine basabilirsiniz. Girdiğiniz bilgiler kaybolmaz.";}go(12);return}}},
+    if(ok||err||Date.now()-t0>240000){if(err||!ok){STEPS[LASTI()].tx="Yapay zeka şu an yanıt vermedi. Sonuç ekranındaki «Yeniden dene» düğmesine basabilirsiniz. Girdiğiniz bilgiler kaybolmaz.";}go(LASTI());return}}},
   waitTx:"Vaka değerlendiriliyor. Birkaç saniye sürer."},
- {t:"12 · Sonucu okuyun",tx:"Bu, eğitim için hazırlanmış örnek bir sonuçtur; kendi vakalarınızda yapay zeka vakayı gerçekten değerlendirir. Üstte aciliyet düzeyi, altında ayırıcı tanılar yüzdeleriyle gelir. Bir tanıya dokunarak neden önerildiğini, hangi bulguların desteklediğini ve çeliştiğini görürsünüz. «Atlanmaması gerekenler» tehlikeli ama gözden kaçabilecek durumlardır. «Eksik veri» ve «Takip soruları» vakayı derinleştirmenize yardım eder. Bu bir karar destek aracıdır; son karar sizindir.",next:"Eğitimi bitir",
+ {t:"Sonucu okuyun",tx:"Bu, eğitim için hazırlanmış örnek bir sonuçtur; kendi vakalarınızda yapay zeka vakayı gerçekten değerlendirir. Üstte aciliyet düzeyi, altında ayırıcı tanılar gelir. Bir tanıya dokunarak neden önerildiğini, hangi bulguların desteklediğini ve çeliştiğini görürsünüz. «Atlanmaması gerekenler» tehlikeli ama gözden kaçabilecek durumlardır. «Eksik veri» ve «Takip soruları» vakayı derinleştirmenize yardım eder. Bu bir karar destek aracıdır; son karar sizindir.",next:"Eğitimi bitir",
   pre:async()=>{mount()}}
 ];
+async function msGoto3(){let g=0;while(typeof C!=="undefined"&&C&&C.step<3&&g++<5){cgo(C.step+1);await wait(120)}}
 function tutEnd(clean,back){if(!T)return;qTitle(false);const wasIntro=T.i===0;T.timers.forEach(clearTimeout);T=null;const c=document.getElementById("tut");if(c)c.remove();qa(".tut-hl").forEach(e=>e.classList.remove("tut-hl"));qa(".tut-up").forEach(e=>e.remove());
  try{if(clean&&activeView()==="v-consult"&&typeof QP!=="undefined"&&QP&&QP.name==="Örnek vaka"&&typeof draftClear==="function")draftClear()}catch(e){}
  if(back&&typeof QP!=="undefined"&&QP&&QP.name==="Örnek vaka"&&activeView()!=="v-res"&&typeof quickClear==="function")quickClear();
- if(back&&!(typeof ME!=="undefined"&&ME&&ME.guest)&&activeView()!=="v-res"){try{GO.cons()}catch(e){}}document.body.classList.remove("tut-on")}
+ if(back&&!(typeof ME!=="undefined"&&ME&&ME.guest)&&activeView()!=="v-res"){try{GO.cons()}catch(e){}}document.body.classList.remove("tut-on","tut-task");curOff();{const c2=document.getElementById("tut-cur");if(c2)c2.remove()}}
 function tutStart(){if(typeof can==="function"&&!can("consult")){toast("Bu hesapta konsültasyon başlatma yetkisi yok.");return}
  tutEnd(false);try{const hh=document.getElementById("hlp");if(hh)hh.hidden=true}catch(e){}try{if(typeof sgStop==="function")sgStop();const o=document.getElementById("sg");if(o)o.remove();const tp=document.getElementById("ctp");if(tp)tp.hidden=true}catch(e){}
  QP=null;GO.quick();T={i:0,tok:0,timers:[],fast:false,state:"ready",doing:false};draw();window.scrollTo({top:0});
@@ -5875,6 +6095,20 @@ function tutStart(){if(typeof can==="function"&&!can("consult")){toast("Bu hesap
 window.vkTutorial=tutStart;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&T&&T.i===0)tutEnd(true,true)});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sample]");if(b){e.preventDefault();e.stopImmediatePropagation();tutStart()}},true);
+
+/* ---------- kilit: eğitim sürerken kendi başınıza tıklayıp eğitimi geride bırakamazsınız ---------- */
+let NUD=0;
+function nudge(){const c=document.getElementById("tut");if(!c)return;c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");
+ let m=c.querySelector(".tut-lk");if(!m){m=document.createElement("div");m.className="tut-lk";m.setAttribute("role","status");c.appendChild(m)}
+ m.textContent=T&&T.state==="task"?"Şimdi sıra sizde: ışıklı düğmeye basın.":"Bu adımda eğitim sizin yerinize yapıyor. Bitince «Sonraki adım» düğmesine basın.";clearTimeout(NUD);NUD=setTimeout(()=>{const x=c.querySelector(".tut-lk");if(x)x.remove()},2600)}
+["click","mousedown","dblclick","keydown","keypress","input","change","paste","cut","drop","contextmenu","submit"].forEach(ev=>document.addEventListener(ev,e=>{
+ if(!T||T.i===0||!e.isTrusted)return;const t=e.target;if(!t||!t.closest)return;
+ if(t.closest("#tut"))return;
+ if(T.state==="task"&&t.closest(".tut-hl"))return;
+ if(ev.indexOf("key")===0&&(t===document.body||t===document.documentElement))return;
+ if(ev==="keydown"&&e.key==="Tab")return;
+ if(ev==="input"||ev==="change"){e.stopImmediatePropagation();return}
+ e.preventDefault();e.stopImmediatePropagation();if(ev==="click"||ev==="keydown")nudge()},true));
 })();
 
 /* v51: yeni yardım merkezi */
@@ -6029,6 +6263,103 @@ window.addEventListener("popstate",e=>{const s=e.state;if(!ME||!s||!s.vkroot||wi
 const L=document.getElementById("login");
 if(L)new MutationObserver(()=>{if(!L.hidden){HFIRST=true;close()}}).observe(L,{attributes:true,attributeFilter:["hidden"]});
 window.vkExitAsk=ask;
+})();
+
+/* v56: eğitim davet kutusu (isteğe bağlı), ek düzeltmeler */
+(function(){
+const q=s=>document.querySelector(s);
+const KEY=()=>{try{return "vk_inv_off_"+((typeof ME!=="undefined"&&ME&&ME.id)||"g")}catch(e){return "vk_inv_off"}};
+const off=()=>{try{return localStorage.getItem(KEY())==="1"}catch(e){return false}};
+function invite(){const x=q("#v-quick .qx");if(!x||x.querySelector(".qx-inv")||off()||document.getElementById("tut"))return;
+ const d=document.createElement("div");d.className="qx-inv";d.setAttribute("role","region");d.setAttribute("aria-label","Eğitim daveti");
+ d.innerHTML='<div class="iv-i" aria-hidden="true">🎓</div><div class="iv-t"><b>Yeni misiniz? Örnek vakayla 4 dakikada öğrenin</b><span>Kurgusal bir hastayı birlikte baştan sona gireriz. Gerçek bilgi kullanılmaz, günlük hakkınızdan düşmez.</span></div><div class="iv-a"><button class="btn iv-go" type="button" data-sample>Eğitimi başlat</button><button class="btn iv-no" type="button" id="iv-no">Gerek yok</button></div>';
+ x.insertBefore(d,x.firstChild);
+ d.querySelector("#iv-no").onclick=()=>{try{localStorage.setItem(KEY(),"1")}catch(e){}d.remove()}}
+const _o=window.openQuick;
+window.openQuick=function(){const r=_o.apply(this,arguments);try{invite()}catch(e){console.error(e)}return r};
+
+/* ---------- sonuç ekranı: sıra, yüzde aralığı, animasyonlu ayrıntı, grafikli uyarılar ---------- */
+const esc2=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function resOrder(b){const kids=[...b.children];const ac=kids.find(e=>e.classList&&e.classList.contains("ac-b"));if(!ac)return;
+ const dxc=kids.find(e=>e.classList.contains("card")&&e.querySelector(".dxw"));const imp=kids.find(e=>e.classList.contains("card")&&e.querySelector(".imp"));const rk=kids.find(e=>e.classList.contains("rkc"));
+ let ref=ac;[dxc,imp,rk].forEach(e=>{if(e&&e.previousElementSibling!==ref){ref.after(e)}if(e)ref=e});
+ const qsv=b.querySelector(":scope>.qsv");
+ if(qsv&&!qsv.dataset.v56){qsv.dataset.v56="1";const h=qsv.querySelector("h3.h0"),ld=qsv.querySelector("p.lead");
+  if(h)h.lastChild.textContent="Bu vaka kaydedilmedi";if(ld)ld.textContent="Hızlı konsültasyonla yapıldığı için hasta kaydı açılmadı. Kayıt açmak isterseniz bir ad verip hasta olarak ekleyebilirsiniz.";qsv.classList.add("qsv2");
+  const an=b.querySelector(":scope>details.fold")||b.querySelector(":scope>.aic");if(an)an.before(qsv);else b.appendChild(qsv)}}
+function pctRange(b){b.querySelectorAll(".dxc .pct").forEach(e=>{if(e.dataset.v56)return;e.dataset.v56="1";const m=e.textContent.match(/(\d+)/);if(!m)return;const v=+m[1];
+  const lo=Math.max(1,v-5),hi=Math.min(99,v+5);e.textContent="%"+lo+"–"+hi;e.title="Yapay zeka tahmini: yaklaşık %"+v+". Kesin bir oran değildir.";e.classList.add("pr")});
+ b.querySelectorAll(".dsv .dc").forEach(e=>{if(e.dataset.v56)return;e.dataset.v56="1";e.textContent=e.textContent.replace("%","~%")})}
+function dxDetails(b){b.querySelectorAll(".dxc>details").forEach((d,ix)=>{if(d.dataset.v56)return;d.dataset.v56="1";
+  const sum=d.querySelector("summary"),label=sum?sum.textContent.trim():"Ayrıntı";
+  const sup=d.querySelectorAll(".tgs .tg.y").length,con=d.querySelectorAll(".tgs .tg.n").length;
+  const box=document.createElement("div");box.className="dxd";
+  const body=document.createElement("div");body.className="dxd-b";
+  const rest=[...d.childNodes].filter(n=>n!==sum);
+  if(sup+con>0){const e=document.createElement("div");e.className="evb";e.innerHTML='<div class="evb-b"><i class="s" style="flex:'+(sup||.001)+'"></i><i class="c" style="flex:'+(con||.001)+'"></i></div><small><b class="s">'+sup+'</b> destekleyen · <b class="c">'+con+'</b> uymayan bulgu</small>';body.appendChild(e)}
+  const vx=document.createElement("div");vx.className="vx";let hasV=false;
+  const ys=[...rest].filter(n=>n.nodeType===1);
+  ys.forEach(n=>{if(n.matches&&n.matches("p.tagx")){const ul=n.nextElementSibling;if(ul&&ul.matches("ul.dx-t")){const isY=ul.classList.contains("y");const w=document.createElement("div");w.className=isY?"vx-y":"vx-n";
+     w.innerHTML='<b><i class="vi">'+(isY?"✓":"✕")+'</i>'+esc2(n.textContent)+'</b>';w.appendChild(ul);n.remove();vx.appendChild(w);hasV=true}}});
+  ys.forEach(n=>{if(n.isConnected&&n.parentNode===d&&n!==sum&&!n.matches("p.tagx+ul.dx-t")&&!(vx.contains(n)))body.appendChild(n)});
+  if(hasV){body.insertBefore(vx,body.querySelector(".dx-td")||null)}
+  const btn=document.createElement("button");btn.type="button";btn.className="dxd-s";btn.setAttribute("aria-expanded","false");btn.innerHTML='<span>'+esc2(label)+'</span><i class="chev" aria-hidden="true"></i>';
+  const wr=document.createElement("div");wr.className="dxd-w";wr.appendChild(body);box.appendChild(btn);box.appendChild(wr);d.replaceWith(box);
+  if(ix===0){box.classList.add("open");btn.setAttribute("aria-expanded","true")}})}
+function warnCard(b){const c=b.querySelector(":scope>.card.warn");if(!c||c.dataset.v56)return;c.dataset.v56="1";const ul=c.querySelector("ul.ul");if(!ul)return;
+ const items=[...ul.children].map(li=>li.textContent.trim());const w=document.createElement("div");w.className="wl";
+ items.forEach((t,i)=>{const m=t.match(/^([^:]{3,70}):\s*([\s\S]+)$/);const ti=m?m[1]:"",tx0=m?m[2]:t,tx=tx0.charAt(0).toLocaleUpperCase("tr")+tx0.slice(1);const el=document.createElement("div");el.className="wi";el.style.animationDelay=(i*90)+"ms";
+  el.innerHTML='<span class="wn">'+(i+1)+'</span><div>'+(ti?'<b>'+esc2(ti)+'</b>':"")+'<span>'+esc2(tx)+'</span></div>';w.appendChild(el)});
+ ul.replaceWith(w);const h=c.querySelector("h3");if(h&&items.length){const n=document.createElement("span");n.className="wcnt";n.textContent=items.length+" madde";h.appendChild(n)}}
+function ekCard(b){const c=b.querySelector(":scope>.card.ek");if(!c||c.dataset.v56)return;c.dataset.v56="1";const lis=[...c.querySelectorAll(".ek-l>li")];if(!lis.length)return;
+ let g=0,o=0,x=0;lis.forEach((li,i)=>{const p=li.querySelector(".ek-p");const cl=p?(p.classList.contains("g")?"g":p.classList.contains("o")?"o":"x"):"x";li.dataset.p=cl;if(cl==="g")g++;else if(cl==="o")o++;else x++;li.style.animationDelay=(i*90)+"ms"});
+ const e=document.createElement("div");e.className="ekb";e.innerHTML='<div class="ekb-b"><i class="g" style="flex:'+(g||.001)+'"></i><i class="o" style="flex:'+(o||.001)+'"></i><i class="x" style="flex:'+(x||.001)+'"></i></div><small>'+[g?'<b class="g">'+g+' gerekli</b>':"",o?'<b class="o">'+o+' önerilir</b>':"",x?'<b>'+x+' diğer</b>':""].filter(Boolean).join(" · ")+'</small>';
+ const h=c.querySelector(".ek-h");if(h)h.after(e)}
+function v56Res(){const b=document.getElementById("v-res");if(!b||!b.querySelector(".ac-b"))return;resOrder(b);pctRange(b);dxDetails(b);warnCard(b);ekCard(b)}
+const _rr=window.renderResult;
+if(typeof _rr==="function")window.renderResult=function(){const r=_rr.apply(this,arguments);try{v56Res()}catch(e){console.error(e)}return r};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".dxd-s");if(!b)return;const bx=b.closest(".dxd");const on=!bx.classList.contains("open");bx.classList.toggle("open",on);b.setAttribute("aria-expanded",String(on))});
+
+/* ---------- değer girişinde referans aralığı çubuğu ---------- */
+const fmt=n=>{n=+n;return Math.abs(n)>=100?String(Math.round(n)):String(Math.round(n*100)/100)};
+function barHtml(lo,hi,v){if(lo==null||hi==null||!(hi>lo))return"";const w=hi-lo;let a=lo-w*.7,b=hi+w*.7;if(lo>=0&&a<0)a=0;
+ const has=v!=null&&!isNaN(v);if(has){const pad=w*.15;if(v<a)a=v-pad;if(v>b)b=v+pad;if(lo>=0&&a<0)a=Math.min(0,v)}
+ const X=x=>Math.max(0,Math.min(100,(x-a)/(b-a)*100));const l=X(lo),r=X(hi);const st=has?(v>hi?"hi":v<lo?"lo":"ok"):"";
+ return '<div class="lbar'+(has?" has":"")+'" aria-hidden="true"><i class="lb-t"></i><i class="lb-ok" style="left:'+l.toFixed(1)+'%;width:'+(r-l).toFixed(1)+'%"></i>'+(has?'<u class="lb-m '+st+'" style="left:'+X(v).toFixed(1)+'%"></u>':"")+'</div><div class="lbs"><span style="left:'+l.toFixed(1)+'%">'+fmt(lo)+'</span><span style="left:'+r.toFixed(1)+'%">'+fmt(hi)+'</span></div>'}
+function vitRef(id,sp){const dg=sp==="Köpek";return {"v-temp":[37.8,39.2],"v-pulse":dg?[60,160]:[140,220],"v-resp":[10,35]}[id]||null}
+function barFor(inp){let host,lo,hi;const sp=(typeof cur!=="undefined"&&cur&&cur.species)||"";
+ if(inp.id&&inp.id.startsWith("l-")&&inp.closest(".lab")){host=inp.closest(".lab");const k=inp.id.slice(2);try{[lo,hi]=labRef(k,sp,cur)}catch(e){return}}
+ else if(inp.id&&/^v-(temp|pulse|resp)$/.test(inp.id)){host=inp.closest(".fld");const r=vitRef(inp.id,sp);if(!r)return;[lo,hi]=r}
+ else return;
+ if(!host||lo==null||hi==null)return;let box=host.querySelector(".lbw");
+ if(!box){box=document.createElement("div");box.className="lbw";const sm=host.querySelector("small");if(sm&&host.classList.contains("lab"))sm.before(box);else host.appendChild(box)}
+ const v=parseFloat(inp.value);box.innerHTML=barHtml(lo,hi,v)}
+function bars(root){(root||document).querySelectorAll("#v-consult .lab input,#v-consult #v-temp,#v-consult #v-pulse,#v-consult #v-resp").forEach(i=>{const h=i.closest(".lab")||i.closest(".fld");if(h&&!h.querySelector(".lbw"))barFor(i)})}
+document.addEventListener("input",e=>{const t=e.target;if(t&&t.matches&&t.matches("#v-consult .lab input,#v-consult #v-temp,#v-consult #v-pulse,#v-consult #v-resp"))barFor(t)});
+{const cv=document.getElementById("v-consult");if(cv){let tm=0;new MutationObserver(()=>{if(tm)return;tm=1;requestAnimationFrame(()=>{tm=0;try{bars(cv)}catch(e){}})}).observe(cv,{childList:true,subtree:true})}}
+
+/* ---------- Eğitim sekmesi, üst panelde tur düğmesi, konsültasyon seçenekleri ---------- */
+const IC={cap:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9v6"/></svg>',
+ users:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 14.4c1.8.8 3 2.6 3 5.6"/></svg>',
+ route:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5L10 15.5z"/></svg>'};
+try{GO.edu=function(){if(window.vkTutorial)window.vkTutorial()}}catch(e){}
+function addNav(){const side=document.getElementById("side");if(side&&!side.querySelector('.nv[data-v="edu"]')){
+  const b=document.createElement("button");b.type="button";b.className="nv";b.dataset.v="edu";b.title="Eğitim: örnek vakayla öğrenin";b.innerHTML='<span class="ic">'+IC.cap+'</span>Eğitim';b.onclick=()=>GO.edu();
+  const a=side.querySelector('.nv[data-v="chat"]')||side.querySelector('.nv[data-v="list"]');if(a)a.after(b)}
+ const tbr=document.querySelector("header.tb .tbr");if(tbr&&!document.getElementById("tourb")){
+  const t=document.createElement("button");t.type="button";t.id="tourb";t.className="tourb";t.setAttribute("data-apptour","");t.title="Uygulama turu: düğmeleri imleçle gezin";t.innerHTML=IC.route+'<span class="tbt">Uygulama turu</span>';
+  const h=document.getElementById("hlpb");if(h)tbr.insertBefore(t,h);else tbr.prepend(t)}}
+addNav();
+{const ap=document.getElementById("app");if(ap){let tm=0;new MutationObserver(()=>{if(tm)return;tm=1;requestAnimationFrame(()=>{tm=0;try{addNav()}catch(e){}})}).observe(ap,{childList:true,subtree:false,attributes:true,attributeFilter:["hidden","class"]})}}
+const _rc=window.renderCons;
+if(typeof _rc==="function")window.renderCons=function(){const r=_rc.apply(this,arguments);try{const alt=document.querySelector("#v-cons .cx-alt");
+  if(alt&&!alt.querySelector("#c-pat")){alt.insertAdjacentHTML("beforeend",'<button id="c-pat" class="cx-t pat" type="button"><span class="cx-ti">'+IC.users+'</span><span><b>Kayıtlı hastayla</b><small>Hastalar listesinden hastayı seçin, konsültasyon başlatın.</small></span></button><button class="cx-t edu" type="button" data-sample><span class="cx-ti">'+IC.cap+'</span><span><b>Eğitim</b><small>Örnek vakayla adım adım öğrenin, 4 dakika.</small></span></button>');
+   alt.querySelector("#c-pat").onclick=()=>GO.list()}}catch(e){console.error(e)}return r};
+/* gösterge kartları renk alsın */
+function statColors(){document.querySelectorAll("#v-dash .stat").forEach(e=>{if(e.dataset.c)return;const t=(e.textContent||"").toLowerCase();e.dataset.c=/acil/.test(t)?"ros":/bugünkü/.test(t)?"grn":/toplam/.test(t)?"blu":/görüntü/.test(t)?"amb":"vio"})}
+{const dv=document.getElementById("v-dash");if(dv){let tm=0;new MutationObserver(()=>{if(tm)return;tm=1;requestAnimationFrame(()=>{tm=0;try{statColors()}catch(e){}})}).observe(dv,{childList:true,subtree:true})}}
+
+document.addEventListener("change",e=>{const t=e.target;if(t&&t.id==="file"&&t.files&&t.files.length&&!document.getElementById("tut")){try{toast("Dosya kaydedildi. Şu an kullanılamıyor: yapay zeka dosyayı okumaz, yalnızca yazdığınız bilgiler gider.")}catch(x){}}});
 })();
 </script>
 </body>

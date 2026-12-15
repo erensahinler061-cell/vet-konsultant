@@ -2887,6 +2887,12 @@ header.tb{background:var(--card)!important;-webkit-backdrop-filter:none!importan
 .qx-ring{width:76px;max-width:30%}
 .qx-ring .ringw{width:100%!important;margin:0;font-size:11.5px}
 .qx-ring svg,.qx-ring .ringsv{width:68px;height:68px;margin:0 auto 2px}
+
+/* v74: genel bakışta uzun tanı etiketi satırı eziyordu (metin harf harf alt alta, sayfa yana taşıyordu) */
+.li{flex-wrap:wrap;max-width:100%;box-sizing:border-box;overflow:hidden}
+.li>div{flex:1 1 150px;min-width:0}
+.li>.pill{flex:0 1 auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left;line-height:1.3}
+#v-dash,#v-dash .cols,#v-dash .cols>div,#v-dash .card{min-width:0;max-width:100%}
 /* ===== v27 koyu tema ([data-theme="dark"] = [data-theme=dark] ve işletim sistemi koyu iken) ===== */
 [data-theme="dark"]{color-scheme:dark;--bg:#0d1b1a;--card:#132624;--ink:#e6f3f0;--mute:#9bb8b2;--line:#264743;--pri:#3fd0bd;--pri-ink:#062622;--soft:#163a36;--bar:#24504a;--c1:#3fd0bd;--shadow:none;--warn:#ffc46b;--warn-bg:#3a2a14;--sun-soft:#3a2f14}
 [data-theme="dark"] .hero{background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.1),transparent 42%),linear-gradient(120deg,#0b3f3a 0%,#0e6b60 100%);box-shadow:none}
@@ -3247,7 +3253,7 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
    </form>
    <div class="ln-or"><span>veya</span></div><button class="btn s" id="lg" type="button" style="width:100%">Misafir olarak dene (kayıt yok)</button><p class="ln-gn">Misafir modunda hasta kaydı tutulmaz; yalnızca hızlı konsültasyon alabilirsiniz. Günlük hakkınız sınırlıdır.</p>
    <p class="ln-foot" id="lforg"></p><p class="ln-foot"><a href="#" data-legal>Kullanım koşulları ve aydınlatma</a></p>
-   <p class="ln-foot">Pilot sürüm: gerçek hasta sahibi bilgisi girmeyin. Şimdilik yalnızca kedi ve köpek vakaları desteklenir. <span style="opacity:.7">Sürüm: pilot-v73</span></p>
+   <p class="ln-foot">Pilot sürüm: gerçek hasta sahibi bilgisi girmeyin. Şimdilik yalnızca kedi ve köpek vakaları desteklenir. <span style="opacity:.7">Sürüm: pilot-v76</span></p>
   </div>
   <div class="ln-more"><h3>Nasıl çalışır?</h3><ol class="ln-st"><li><b>Bulguları girin</b><span>Anamnez, muayene, tahlil ve görüntüleme bulgularını yazın.</span></li><li><b>İkinci görüşü alın</b><span>Yapay zeka olası tanıları yüzdeleriyle ve atlanmaması gerekenlerle sıralar.</span></li><li><b>Siz karar verin</b><span>Sonuç yalnızca destektir; tanı ve tedavi kararı hekime aittir.</span></li></ol><h3>Güvenlik ve sınırlar</h3><ul class="ln-sf"><li>Her klinik yalnızca kendi kayıtlarını görür.</li><li>Hasta sahibinin adı ve telefonu yapay zekaya gönderilmez.</li><li>Görüntüler yapay zekaya gönderilmez; yalnızca yazdığınız bulgular değerlendirilir.</li><li>Pilot süresince kullanım kayıtları (bulgular, sonuçlar, IP ve yaklaşık konum) iyileştirme için saklanır.</li><li>Şimdilik yalnızca kedi ve köpek için konsültasyon verilir.</li></ul></div>
  </section>
@@ -3269,7 +3275,7 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
  <button class="nv" data-v="adm" type="button" title="Klinik Yönetimi" hidden><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.4-3.2 7.8-8 9-4.8-1.2-8-4.6-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Klinik Yönetimi</button>
  <button class="nv" data-v="acc" type="button" title="Hesabım"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>Hesabım</button>
  <div class="sbf"><div class="usr"><span class="avs" data-av>A</span><div><b id="un">Yönetici</b><span id="ur">admin</span></div></div>
- <button class="nv" id="lo" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/></svg></span>Çıkış yap</button><small>Yapay Zeka Konsültasyon Sistemi · pilot-v73</small></div>
+ <button class="nv" id="lo" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/></svg></span>Çıkış yap</button><small>Yapay Zeka Konsültasyon Sistemi · pilot-v76</small></div>
 </aside>
 <div class="content">
 <header class="tb"><div class="tbl"><div class="brand"><div class="logo sm"><svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0c7f73"/><g fill="#fff"><ellipse cx="24" cy="30" rx="9.5" ry="7.6"/><circle cx="12.4" cy="21.5" r="3.6"/><circle cx="19.8" cy="14.6" r="3.8"/><circle cx="28.2" cy="14.6" r="3.8"/><circle cx="35.6" cy="21.5" r="3.6"/></g><path d="M14.5 30.5h5.5l2-5 3 9 2.5-6 1.5 2h5" fill="none" stroke="#0c7f73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>Vet Konsültasyon</b></div><span class="tsep"></span><div><h2 id="ptitle">Genel Bakış</h2><div class="sub">Yapay Zeka Konsültasyon Sistemi</div></div></div>
@@ -4276,7 +4282,7 @@ bx.onchange=async e=>{const t=e.target.closest('select[data-act="role"]');if(!t)
 try{await admCall({action:"update_user",clinic_id:ADM.clinic,user_id:t.dataset.id,role:t.value});toast("Rol güncellendi.")}catch(er){toast(er.message)}admLoad()}}
 
 /* sürüm, güncelleme bandı, bağlantı durumu, başlarken rehberi */
-const APP_VER="pilot-v73";
+const APP_VER="pilot-v76";
 function hardReload(){const ps=[];if(navigator.serviceWorker)ps.push(navigator.serviceWorker.getRegistrations().then(r=>Promise.all(r.map(x=>x.unregister()))));if(window.caches)ps.push(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))));return Promise.all(ps).catch(()=>{}).then(()=>location.replace(location.pathname+"?t="+Date.now()))}
 let updShown=false,lastChk=0;
 function showUpd(){if(updShown)return;updShown=true;$("#upd").hidden=false}
@@ -4356,7 +4362,7 @@ const n=document.createElement("div");n.className="bkn";n.id="bkn";n.innerHTML='
 d.prepend(n);$("#bkx").onclick=()=>{try{sessionStorage.setItem("vk_bkx","1")}catch(e){}n.remove()};
 $("#bkb").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({exported:new Date().toISOString(),clinic:ME.clinic,patients:P.map(p=>({...p,media:(p.media||[]).map(({img,...r})=>r),visits:p.visits.map(v=>({...v,files:v.files.map(({img,...r})=>r)}))}))},null,1)],{type:"application/json"}));a.download="klinik-verisi-"+localDay()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);try{localStorage.setItem("vk_bk",String(Date.now()))}catch(e){}n.remove();toast("Yedek indirildi.")}}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#jx")){try{localStorage.setItem("vk_bk",String(Date.now()))}catch(x){}}});
-{const _gd=GO.dash;GO.dash=()=>{_gd();bkBanner()}}
+/* v76: veriler artık sunucuda (Supabase) tutulduğu için «yedekleme» hatırlatması kapatıldı */
 
 /* ---------- misafir: onay ekranı + giriş animasyonu ---------- */
 const vkWait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -4471,16 +4477,17 @@ const all=MON.rows||[],rows=all.filter(r=>MON.src==="all"||r.kind===MON.src);
 const okn=rows.filter(r=>r.status==="ok").length,badn=rows.length-okn,gu=new Set(rows.filter(r=>r.kind==="guest").map(r=>r.ip||r.guest_key)).size,up=rows.filter(r=>r.puan>0).length,dn=rows.filter(r=>r.puan<0).length;
 const oks=rows.filter(r=>r.status==="ok"&&r.ms),avg=oks.length?Math.round(oks.reduce((a,r)=>a+r.ms,0)/oks.length/100)/10:0;
 const VZ=MON.vz||{},st=[["Ziyaretçi",VZ.tekil!=null?VZ.tekil:"-"],["Toplam istek",rows.length],["Başarılı",okn],["Engellenen / hata",badn],["Farklı misafir (IP)",gu],["Memnuniyet",up+dn?`👍 ${up} · 👎 ${dn}`:"Oy yok"],["Ort. yanıt süresi",avg?avg+" sn":"-"]];
-const hn=(MON.hrows||[]).length,tabs=[["s","Özet"],["z","Ziyaretçiler"],["h","Hatalar"+(hn?" ("+hn+")":"")],["u","Kullanıcılar"],["k","Kayıtlar"],["m","Memnuniyet"],["y","Yönetim"]];
+const hn=(MON.hrows||[]).length,tabs=[["s","Özet"],["z","Ziyaretçiler"],["h","Hatalar"+(hn?" ("+hn+")":"")],["e","Etkinlik"],["u","Kullanıcılar"],["k","Kayıtlar"],["m","Memnuniyet"],["y","Yönetim"]];
 bx.innerHTML=`${MON.tab==="z"?"":`<div class="stats5 mon-st mz-kpi">${st.map(([l,v],i)=>`<div class="stat" style="--sc:${MZC[i%MZC.length]}"><div><b${String(v).length>7?' style="font-size:18px"':""}>${esc(v)}</b><span>${esc(l)}</span></div></div>`).join("")}</div>`}
 <div class="seg" id="mon-t">${tabs.map(([k,l])=>`<button type="button" class="chip" data-t="${k}" aria-pressed="${MON.tab===k}">${l}${k==="h"&&HN>0?'<i class="nbadge in">'+HN+"</i>":""}</button>`).join("")}</div><div id="mon-c"></div>`;
 $("#mon-t").onclick=e=>{const t=e.target.closest("[data-t]");if(!t)return;MON.tab=t.dataset.t;if(MON.tab!=="k")MON.q="";if(MON.tab==="h")hataSeenSet();monDraw()};
 const c=$("#mon-c");
-if(!rows.length&&MON.tab!=="h"&&MON.tab!=="y"&&MON.tab!=="z"&&MON.tab!=="s"){c.innerHTML='<div class="card"><div class="empty">Bu dönemde kayıt yok. Arkadaşlarınız kullanmaya başlayınca burada görünür.</div></div>';monFoot(c);return}
+if(!rows.length&&MON.tab!=="h"&&MON.tab!=="y"&&MON.tab!=="z"&&MON.tab!=="s"&&MON.tab!=="e"){c.innerHTML='<div class="card"><div class="empty">Bu dönemde kayıt yok. Arkadaşlarınız kullanmaya başlayınca burada görünür.</div></div>';monFoot(c);return}
 if(MON.tab==="s"){monOzet(c,rows)}
 else if(MON.tab==="z"){monZiyaret(c)}
 else if(MON.tab==="h"){monHata(c)}
 else if(MON.tab==="y"){monYon(c)}
+else if(MON.tab==="e"){monEtk(c)}
 else if(MON.tab==="u"){const G=monGroups(rows);
 c.innerHTML=`<div class="card"><h3 class="h0">Kim ne kadar kullanıyor</h3>${G.map((g,i)=>`<button type="button" class="li mrow" data-g="${i}"><div><b>${esc(g.title)}${g.sub?' <span class="sub" style="display:inline">· '+esc(g.sub)+"</span>":""}${g.up||g.dn?" "+(g.up?"👍"+g.up:"")+(g.dn?" 👎"+g.dn:""):""}</b><span class="sub">${esc(g.n)} istek · ${esc(g.ok)} başarılı${g.bad?" · "+esc(g.bad)+" engellenen/hata":""} · son: ${esc(monTs(g.last))}</span><span class="sub">${esc([g.ip&&g.kind==="guest"?"IP "+g.ip:"",g.loc,g.isp].filter(Boolean).join(" · ")||"Konum bilinmiyor")}</span></div><span class="mgo" aria-hidden="true">›</span></button>`).join("")}</div>`;
 c.onclick=e=>{const t=e.target.closest("[data-g]");if(!t)return;MON.q=G[+t.dataset.g].k;MON.tab="k";monDraw();window.scrollTo({top:0})}}
@@ -7592,6 +7599,56 @@ window.vkBack=function(){const o=O;O=null;if(!o)return false;
 
  /* misafir yalnızca hızlı konsültasyon ekranlarına girebilir: başka sayfaya yönlenirse hızlı konsültasyona döner */
  try{const _s2=window.show||show;const gs=function(v){try{if(typeof ME!=="undefined"&&ME&&ME.guest&&!["quick","consult","res"].includes(v))v="quick"}catch(e){}return _s2.call(this,v)};show=gs;window.show=gs}catch(e){}
+})();
+
+/* v74: pilot sahibi için kullanıcı etkinliği — kim (kullanıcı adı) ne yaptı, şu an kimler aktif.
+   Hasta/konsültasyon içeriği GÖNDERİLMEZ; yalnızca "ne yaptı" bilgisi ve ekran adı gider. */
+(function(){
+ const EKR={dash:"Genel bakış",list:"Hastalar",cons:"Konsültasyonlar",quick:"Hızlı konsültasyon",new:"Hasta ekle",arch:"Arşiv",res:"Sonuç",consult:"Konsültasyon formu",pat:"Hasta kartı",adm:"Yönetim",mon:"Kullanım günlüğü",chat:"Sohbet",rep:"Raporlar",set:"Hesabım",acc:"Hesabım",help:"Yardım",pln:"Plan"};
+ const OLAY={giris:"Giriş yaptı / uygulamayı açtı",cikis:"Çıkış yaptı",hasta_ekle:"Yeni hasta ekledi",hasta_duzenle:"Hasta bilgisini düzenledi",hizli_konsultasyon:"Hızlı konsültasyon gönderdi",konsultasyon:"Konsültasyon gönderdi",yapay_zeka:"Yapay zekadan görüş aldı"};
+ const OIC={giris:"→",cikis:"←",hasta_ekle:"+",hasta_duzenle:"✎",hizli_konsultasyon:"⚡",konsultasyon:"✚",yapay_zeka:"AI"};
+ const dev=()=>{try{return(window.innerWidth<700||/Mobi|Android|iPhone/i.test(navigator.userAgent))?"Telefon":"Bilgisayar"}catch(e){return""}};
+ const live=()=>{try{return typeof ME!=="undefined"&&ME&&ME.id&&!ME.guest&&typeof sb!=="undefined"&&sb}catch(e){return false}};
+ function ACT(olay,ayr){if(!live())return;try{const r=sb.rpc("etkinlik_yaz",{p_olay:olay,p_ayrinti:ayr||"",p_cihaz:dev()});if(r&&r.then)r.then(()=>{},()=>{})}catch(e){}}
+ function beat(){if(!live()||document.hidden||navigator.onLine===false)return;
+  try{const r=sb.rpc("etkinlik_nabiz",{p_ekran:EKR[curV]||String(curV||""),p_cihaz:dev()});if(r&&r.then)r.then(()=>{},()=>{})}catch(e){}}
+ /* giriş algılama: oturum açıldığında bir kez (aynı kullanıcı için 30 dk içinde tekrar yazılmaz) */
+ let seen=null;
+ setInterval(()=>{if(!live()){seen=null;return}if(seen===ME.id)return;seen=ME.id;
+  let ok=true;try{const k="vk_gir_"+ME.id,t=+sessionStorage.getItem(k)||0;if(Date.now()-t<18e5)ok=false;else sessionStorage.setItem(k,String(Date.now()))}catch(e){}
+  if(ok)ACT("giris");beat()},2500);
+ setInterval(beat,60000);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)beat()});
+ ["lo","lo2"].forEach(i=>{const b=document.getElementById(i);if(b)b.addEventListener("click",()=>{ACT("cikis");seen=null;try{sessionStorage.removeItem("vk_gir_"+(ME&&ME.id))}catch(e){}},true)});
+ /* işlemler */
+ try{const _sp=savePatient;savePatient=function(){const ed=!!(typeof EDIT!=="undefined"&&EDIT);const r=_sp.apply(this,arguments);if(r)ACT(ed?"hasta_duzenle":"hasta_ekle");return r}}catch(e){}
+ try{const _sc=submitConsult;submitConsult=async function(only){const p=cur,n0=p&&p.visits?p.visits.length:0,q=!!(p&&p.quick);const r=await _sc.apply(this,arguments);
+  try{if(p&&p.visits&&p.visits.length>n0)ACT(q?"hizli_konsultasyon":"konsultasyon",only===true?"yalnız kayıt":"yapay zeka ile")}catch(e){}return r}}catch(e){}
+ /* ---- kullanım günlüğü: «Etkinlik» sekmesi ---- */
+ const ago=t=>{if(!t)return"hiç";const s=Math.max(0,(Date.now()-new Date(t))/1000);if(s<90)return"şimdi";if(s<3600)return Math.round(s/60)+" dk önce";if(s<86400)return Math.round(s/3600)+" sa önce";return Math.round(s/86400)+" gün önce"};
+ const ET={rows:null,act:null,err:"",busy:false,t:null,f:""};
+ async function etLoad(){if(ET.busy)return;ET.busy=true;
+  try{const [a,e]=await Promise.all([sb.rpc("aktif_liste"),sb.rpc("etkinlik_liste",{p_gun:Math.min(MON.days||7,90),p_limit:300})]);
+   if(a.error||e.error)throw new Error((a.error||e.error).message);ET.act=a.data||[];ET.rows=e.data||[];ET.err=""}
+  catch(x){ET.err=(x&&x.message)||"Yüklenemedi"}
+  ET.busy=false;const c=document.getElementById("mon-c");if(c&&MON.tab==="e")etDraw(c)}
+ function etDraw(c){
+  if(ET.err){c.innerHTML='<div class="card"><div class="alert"></div></div>';c.querySelector(".alert").textContent=ET.err;return}
+  const A=ET.act||[],on=A.filter(x=>x.aktif),rows=(ET.rows||[]).filter(r=>!ET.f||(r.username||r.ad)===ET.f);
+  const who=x=>esc(x.username||x.ad||"?")+(x.username&&x.ad?' <span class="sub" style="display:inline">· '+esc(x.ad)+"</span>":"");
+  const onH=on.length?on.map(x=>`<div class="li" style="cursor:default"><div><b>🟢 ${who(x)}</b><span class="sub">${esc(x.ekran||"?")}${x.cihaz?" · "+esc(x.cihaz):""} · ${esc(ago(x.son_at))}</span></div></div>`).join(""):'<div class="empty sm">Şu an uygulamada aktif kimse yok.</div>';
+  const offH=A.filter(x=>!x.aktif).map(x=>`<button type="button" class="li" data-u="${esc(x.username||x.ad||"")}"><div><b>${who(x)}</b><span class="sub">Son görülme: ${esc(ago(x.son_at||x.son_giris))}${x.bugun_islem?" · son 24 saatte "+esc(x.bugun_islem)+" işlem":""}</span></div></button>`).join("");
+  const feed=rows.length?rows.map(r=>{let d=r.ayrinti||"";if(r.olay==="yapay_zeka"){const p=d.split(" · ");d=(MODN[p[0]]||p[0]||"")+(p[1]?" · "+(STN[p[1]]||p[1]):"")}
+   return`<div class="li" style="cursor:default"><div><b><span class="pill" style="margin-right:6px">${esc(OIC[r.olay]||"•")}</span>${esc(r.username||r.ad||"?")} <span class="sub" style="display:inline">· ${esc(OLAY[r.olay]||r.olay)}</span></b><span class="sub">${esc(monTs(r.created_at))}${d?" · "+esc(d):""}${r.cihaz?" · "+esc(r.cihaz):""}</span></div></div>`}).join(""):'<div class="empty sm">Bu dönemde kayıt yok.</div>';
+  c.innerHTML=`<div class="card"><h3 class="h0">Şu an aktif (${on.length})</h3>${onH}<p class="sub" style="margin-top:8px">Son 3 dakikada uygulama açık olan hesaplar. Otomatik yenilenir.</p></div>
+<div class="card"><h3 class="h0">Diğer hesaplar</h3>${offH||'<div class="empty sm">Başka hesap yok.</div>'}<p class="sub" style="margin-top:8px">Bir hesaba dokunursanız akış yalnızca onu gösterir.</p></div>
+<div class="card"><h3 class="h0">Ne yaptılar${ET.f?" — "+esc(ET.f):""}</h3>${ET.f?'<button type="button" class="btn s" id="et-all">Hepsini göster</button>':""}${feed}<p class="sub" style="margin-top:8px">Hasta adı veya vaka bilgisi bu kayıtlara girmez; yalnızca işlemin türü ve zamanı tutulur.</p></div>
+<div class="card"><h3 class="h0">Kayıtları temizle</h3><p class="sub">Etkinlik kayıtları kendiliğinden silinmez. Gerekirse 30 günden eskileri siler.</p><button type="button" class="btn s" id="et-clr">30 günden eskileri sil</button></div>`;
+  c.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{ET.f=b.dataset.u;etDraw(c)});
+  const al=c.querySelector("#et-all");if(al)al.onclick=()=>{ET.f="";etDraw(c)};
+  const cl=c.querySelector("#et-clr");if(cl)cl.onclick=async()=>{if(!confirm("30 günden eski etkinlik kayıtları kalıcı olarak silinsin mi?"))return;const r=await sb.rpc("etkinlik_temizle",{p_gun:30});toast(r.error?"Silinemedi: "+r.error.message:(r.data||0)+" kayıt silindi.");etLoad()}}
+ window.monEtk=function(c){c.innerHTML='<div class="card"><div class="empty">Yükleniyor…</div></div>';if(ET.rows)etDraw(c);etLoad();
+  clearInterval(ET.t);ET.t=setInterval(()=>{if(MON.tab!=="e"||!document.getElementById("mon-c")||document.hidden){if(MON.tab!=="e")clearInterval(ET.t);return}etLoad()},30000)};
 })();
 </script>
 </body>

@@ -2867,6 +2867,26 @@ body:has(#v-mon.on){--vc:var(--k-vio);--vc2:var(--k-blue)}
 .bh:not(.w) li:nth-child(7n+5) .bh-t i{background:linear-gradient(90deg,color-mix(in srgb,var(--k-amb) 62%,#fff),var(--k-amb))}
 .bh:not(.w) li:nth-child(7n+6) .bh-t i{background:linear-gradient(90deg,color-mix(in srgb,var(--k-grn) 62%,#fff),var(--k-grn))}
 .bh:not(.w) li:nth-child(7n+7) .bh-t i{background:linear-gradient(90deg,color-mix(in srgb,var(--k-cor) 62%,#fff),var(--k-cor))}
+/* yeni kedi/köpek ikonları */
+.pav svg,.pav.sm svg,.pav.lg svg{width:82%;height:82%}
+.pav.dog{background:linear-gradient(145deg,color-mix(in srgb,var(--k-amb) 26%,var(--card)),color-mix(in srgb,var(--k-amb) 12%,var(--card)))}
+.pav.cat{background:linear-gradient(145deg,color-mix(in srgb,var(--k-vio) 24%,var(--card)),color-mix(in srgb,var(--k-vio) 10%,var(--card)))}
+.pav{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent)}
+
+/* v69: eğitimde ve bekleme ekranında karmaşık bulanıklık kaldırıldı */
+body.tut-on #side,body.tut-on header.tb,body.tut-on #tabs{filter:none!important;opacity:1!important}
+header.tb{background:var(--card)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#aiov{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(6,30,38,.78)!important}
+.aiov-x{margin-top:12px;min-height:44px;padding:0 22px}
+
+/* v69: sayfa açılış animasyonu bittikten sonra "transform" kalmasın (aksi halde ekranı kaplayan öğeler, örn. sohbet konuşması, sıfır yükseklikte kalıyordu) */
+.view.on{animation:vIn .32s ease}
+#v-chat.on,#v-res.on,#v-consult.on{animation:none}
+
+/* v69: hızlı konsültasyondaki «Hazırlık» halkası kartın dışına taşıyordu */
+.qx-ring{width:76px;max-width:30%}
+.qx-ring .ringw{width:100%!important;margin:0;font-size:11.5px}
+.qx-ring svg,.qx-ring .ringsv{width:68px;height:68px;margin:0 auto 2px}
 /* ===== v27 koyu tema ([data-theme="dark"] = [data-theme=dark] ve işletim sistemi koyu iken) ===== */
 [data-theme="dark"]{color-scheme:dark;--bg:#0d1b1a;--card:#132624;--ink:#e6f3f0;--mute:#9bb8b2;--line:#264743;--pri:#3fd0bd;--pri-ink:#062622;--soft:#163a36;--bar:#24504a;--c1:#3fd0bd;--shadow:none;--warn:#ffc46b;--warn-bg:#3a2a14;--sun-soft:#3a2f14}
 [data-theme="dark"] .hero{background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.1),transparent 42%),linear-gradient(120deg,#0b3f3a 0%,#0e6b60 100%);box-shadow:none}
@@ -3227,7 +3247,7 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
    </form>
    <div class="ln-or"><span>veya</span></div><button class="btn s" id="lg" type="button" style="width:100%">Misafir olarak dene (kayıt yok)</button><p class="ln-gn">Misafir modunda hasta kaydı tutulmaz; yalnızca hızlı konsültasyon alabilirsiniz. Günlük hakkınız sınırlıdır.</p>
    <p class="ln-foot" id="lforg"></p><p class="ln-foot"><a href="#" data-legal>Kullanım koşulları ve aydınlatma</a></p>
-   <p class="ln-foot">Pilot sürüm: gerçek hasta sahibi bilgisi girmeyin. Şimdilik yalnızca kedi ve köpek vakaları desteklenir. <span style="opacity:.7">Sürüm: pilot-v68</span></p>
+   <p class="ln-foot">Pilot sürüm: gerçek hasta sahibi bilgisi girmeyin. Şimdilik yalnızca kedi ve köpek vakaları desteklenir. <span style="opacity:.7">Sürüm: pilot-v71</span></p>
   </div>
   <div class="ln-more"><h3>Nasıl çalışır?</h3><ol class="ln-st"><li><b>Bulguları girin</b><span>Anamnez, muayene, tahlil ve görüntüleme bulgularını yazın.</span></li><li><b>İkinci görüşü alın</b><span>Yapay zeka olası tanıları yüzdeleriyle ve atlanmaması gerekenlerle sıralar.</span></li><li><b>Siz karar verin</b><span>Sonuç yalnızca destektir; tanı ve tedavi kararı hekime aittir.</span></li></ol><h3>Güvenlik ve sınırlar</h3><ul class="ln-sf"><li>Her klinik yalnızca kendi kayıtlarını görür.</li><li>Hasta sahibinin adı ve telefonu yapay zekaya gönderilmez.</li><li>Görüntüler yapay zekaya gönderilmez; yalnızca yazdığınız bulgular değerlendirilir.</li><li>Pilot süresince kullanım kayıtları (bulgular, sonuçlar, IP ve yaklaşık konum) iyileştirme için saklanır.</li><li>Şimdilik yalnızca kedi ve köpek için konsültasyon verilir.</li></ul></div>
  </section>
@@ -3249,7 +3269,7 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
  <button class="nv" data-v="adm" type="button" title="Klinik Yönetimi" hidden><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.4-3.2 7.8-8 9-4.8-1.2-8-4.6-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Klinik Yönetimi</button>
  <button class="nv" data-v="acc" type="button" title="Hesabım"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>Hesabım</button>
  <div class="sbf"><div class="usr"><span class="avs" data-av>A</span><div><b id="un">Yönetici</b><span id="ur">admin</span></div></div>
- <button class="nv" id="lo" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/></svg></span>Çıkış yap</button><small>Yapay Zeka Konsültasyon Sistemi · pilot-v68</small></div>
+ <button class="nv" id="lo" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/></svg></span>Çıkış yap</button><small>Yapay Zeka Konsültasyon Sistemi · pilot-v71</small></div>
 </aside>
 <div class="content">
 <header class="tb"><div class="tbl"><div class="brand"><div class="logo sm"><svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0c7f73"/><g fill="#fff"><ellipse cx="24" cy="30" rx="9.5" ry="7.6"/><circle cx="12.4" cy="21.5" r="3.6"/><circle cx="19.8" cy="14.6" r="3.8"/><circle cx="28.2" cy="14.6" r="3.8"/><circle cx="35.6" cy="21.5" r="3.6"/></g><path d="M14.5 30.5h5.5l2-5 3 9 2.5-6 1.5 2h5" fill="none" stroke="#0c7f73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>Vet Konsültasyon</b></div><span class="tsep"></span><div><h2 id="ptitle">Genel Bakış</h2><div class="sub">Yapay Zeka Konsültasyon Sistemi</div></div></div>
@@ -3402,7 +3422,10 @@ const fmtDate=i=>i?new Date(i+"T12:00:00").toLocaleDateString("tr-TR",{day:"nume
 const localDay=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const today=()=>localDay();
 const PAW='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6.5" cy="10" rx="2" ry="2.6"/><ellipse cx="11" cy="6.2" rx="2" ry="2.7"/><ellipse cx="16.5" cy="7" rx="2" ry="2.7"/><ellipse cx="19.5" cy="12" rx="1.9" ry="2.5"/><path d="M12.2 11.5c3.2 0 6 3.2 5.6 6-.3 2-2.2 2.3-3.7 1.9-1.1-.3-1.4-.4-2.1-.4s-1 .1-2.1.4c-1.5.4-3.4.1-3.7-1.9-.4-2.8 2.8-6 6-6z"/></svg>';
-const avHtml=(p,c="")=>`<span class="pav ${p.species==="Kedi"?"cat":"dog"} ${c}">${p.species==="Kedi"?CATI:p.species==="Köpek"?DOGI:PAW}</span>`;
+const AVP={dog:[["#e6a65d","#b8742f","#fff3df"],["#a8703f","#6f4322","#ead3b3"],["#4a4a52","#2a2a30","#d79a5f"],["#f4e6cf","#d9b98a","#fffaf0"],["#c9b6a0","#8a6f55","#f5ebdd"]],cat:[["#9aa4b5","#6e7890","#f4f0ea","#f2c14e"],["#f0a35a","#c8762d","#fff1dc","#7fc46b"],["#4f5565","#2f3340","#d9d9df","#f2c14e"],["#f3dcb8","#d9b98a","#fffaf0","#6bb8e0"],["#e9e9ee","#b7b9c6","#ffffff","#7fc46b"]]};
+const avSeed=p=>{const k=String(p.id||p.name||"");let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;return h};
+const avStyle=p=>{const sp=p.species==="Kedi"?"cat":p.species==="Köpek"?"dog":"";if(!sp||!(p.id||p.name))return"";const a=AVP[sp][avSeed(p)%5];return` style="--ic:${a[0]};--ie:${a[1]};--im:${a[2]}${a[3]?";--ik:"+a[3]:""}"`};
+const avHtml=(p,c="")=>`<span class="pav ${p.species==="Kedi"?"cat":"dog"} ${c}"${avStyle(p)}>${p.species==="Kedi"?CATI:p.species==="Köpek"?DOGI:PAW}</span>`;
 const info=p=>`${p.species}${p.breed?", "+p.breed:""}, ${fmtAge(p.age)}, ${p.sex.toLowerCase()}, ${p.neut?"kısır":"kısır değil"}${p.weight?", "+p.weight+" kg":""}`;
 const PT={dash:"Genel Bakış",quick:"Hızlı Konsültasyon",new:"Hasta Ekle",list:"Hastalar",detail:"Hasta Profili",cons:"Konsültasyon",consult:"Yeni Konsültasyon",res:"Konsültasyon Sonucu",arch:"Dosya Arşivi",acc:"Hesabım",fb:"Geri bildirim",adm:"Klinik Yönetimi",mon:"Kullanım Günlüğü",rep:"Raporlar",cal:"Takvim"};
 function show(v){document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
@@ -4248,7 +4271,7 @@ bx.onchange=async e=>{const t=e.target.closest('select[data-act="role"]');if(!t)
 try{await admCall({action:"update_user",clinic_id:ADM.clinic,user_id:t.dataset.id,role:t.value});toast("Rol güncellendi.")}catch(er){toast(er.message)}admLoad()}}
 
 /* sürüm, güncelleme bandı, bağlantı durumu, başlarken rehberi */
-const APP_VER="pilot-v68";
+const APP_VER="pilot-v71";
 function hardReload(){const ps=[];if(navigator.serviceWorker)ps.push(navigator.serviceWorker.getRegistrations().then(r=>Promise.all(r.map(x=>x.unregister()))));if(window.caches)ps.push(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))));return Promise.all(ps).catch(()=>{}).then(()=>location.replace(location.pathname+"?t="+Date.now()))}
 let updShown=false,lastChk=0;
 function showUpd(){if(updShown)return;updShown=true;$("#upd").hidden=false}
@@ -4597,7 +4620,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ME&&ME.ow
 const IXP={
  spark:'<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
- userplus:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M19 8v6M16 11h6"/>',
+ userplus:'<g transform="translate(-1 3) scale(.8)"><path d="M12 11.500c-2.700 0-5 2.600-5 5.100 0 1.700 1.200 2.900 2.800 2.900 1 0 1.500-.5 2.200-.5s1.200.5 2.200.5c1.600 0 2.800-1.200 2.800-2.900 0-2.500-2.300-5.100-5-5.100z"/><circle cx="5.500" cy="9.500" r="1.700"/><circle cx="9.500" cy="5.500" r="1.700"/><circle cx="14.500" cy="5.500" r="1.700"/><circle cx="18.500" cy="9.500" r="1.700"/></g><path d="M19.500 2.500v6M16.500 5.500h6"/>',
  printer:'<path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/>',
  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
@@ -4624,7 +4647,7 @@ const IXP={
  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
  img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.800"/><path d="M21 16l-5-5-8 8"/>',
  smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.500 2.500 4 2.500S16 14 16 14M9 9.500h.01M15 9.500h.01"/>',
- users:'<circle cx="9" cy="8" r="3.200"/><path d="M3 20c0-3.300 2.700-6 6-6s6 2.700 6 6"/><path d="M16 5.500a3 3 0 0 1 0 5.600M18 14.400c1.800.8 3 2.600 3 5.600"/>',
+ users:'<path d="M12 11.500c-2.700 0-5 2.600-5 5.100 0 1.700 1.200 2.900 2.800 2.900 1 0 1.500-.5 2.200-.5s1.200.5 2.200.5c1.600 0 2.800-1.200 2.800-2.900 0-2.500-2.300-5.100-5-5.100z"/><circle cx="5.500" cy="9.500" r="1.700"/><circle cx="9.500" cy="5.500" r="1.700"/><circle cx="14.500" cy="5.500" r="1.700"/><circle cx="18.500" cy="9.500" r="1.700"/>',
  /* bulgu grupları */
  utensils:'<path d="M4 3v7a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2V3M7 3v18M17 21V3c-2 1-4 4-4 8 0 2 1 3 4 3"/>',
  wind:'<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7a2 2 0 1 1-2 2"/>',
@@ -4642,8 +4665,33 @@ const ixi=(n,c="bi")=>IXP[n]?`<svg class="${c}" viewBox="0 0 24 24" fill="none" 
 const GIC={"Genel":"pulse","Sindirim":"utensils","Solunum":"wind","Kalp / dolaşım":"heart","Üriner / üreme":"drop","Sinir sistemi":"brain","Kas-iskelet":"bone","Deri ve tüy":"skin","Kulak":"ear","Göz":"eye","Ağız ve diş":"tooth","Diğer":"more"};
 const gic=g=>ixi(GIC[g]||"more","gi");
 const SIC=["note","list","thermo","flask"];
-const DOGI='<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M17 12c-6-1-10 4-10 12v6c0 3 2 4 4 3l3-3V19c0-3 1-6 3-7zM31 12c6-1 10 4 10 12v6c0 3-2 4-4 3l-3-3V19c0-3-1-6-3-7z"/><path d="M17 12h14c3 0 5 3 5 7v9c0 7-5 12-12 12s-12-5-12-12v-9c0-4 2-7 5-7z"/><circle cx="19" cy="23" r="2.6" style="fill:var(--dge,#fff)"/><circle cx="29" cy="23" r="2.6" style="fill:var(--dge,#fff)"/><path d="M21.500 31h5l-2.500 3.200z" style="fill:var(--dge,#fff)"/></svg>';
-const CATI='<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M9 38c-2-8-1-18 1-27l10 8h8l10-8c2 9 3 19 1 27-3 5-9 7-15 7s-12-2-15-7z"/><circle cx="18" cy="27" r="2.6" style="fill:var(--dge,#fff)"/><circle cx="30" cy="27" r="2.6" style="fill:var(--dge,#fff)"/><path d="M22 32h4l-2 2.600z" style="fill:var(--dge,#fff)"/></svg>';
+const DOGI='<svg viewBox="0 0 64 64" aria-hidden="true">'
++'<path d="M19 15C10 14 5 21 6 33c.6 8 4.800 12 9.500 10 3.600-1.600 4.500-6 4.500-11V17z" fill="var(--ie,#b8742f)"/>'
++'<path d="M45 15c9-1 14 6 13 18-.6 8-4.800 12-9.500 10-3.600-1.600-4.500-6-4.500-11V17z" fill="var(--ie,#b8742f)"/>'
++'<path d="M32 10c-9 0-15 6.500-15 16v8c0 10 6.500 18 15 18s15-8 15-18v-8c0-9.500-6-16-15-16z" fill="var(--ic,#e6a65d)"/>'
++'<ellipse cx="25" cy="19" rx="6" ry="3.600" fill="#fff" opacity=".2"/>'
++'<path d="M32 13c-2.600 0-4.600 2-4.600 5.600 0 3 1.400 6 4.600 6s4.600-3 4.600-6C36.600 15 34.600 13 32 13z" fill="var(--ib,#fff3df)" opacity=".85"/>'
++'<ellipse cx="32" cy="43" rx="10.500" ry="8.500" fill="var(--im,#fff3df)"/>'
++'<ellipse cx="24.500" cy="30" rx="2.900" ry="3.200" fill="#2b1d16"/><ellipse cx="39.500" cy="30" rx="2.900" ry="3.200" fill="#2b1d16"/>'
++'<circle cx="25.500" cy="28.800" r="1" fill="#fff"/><circle cx="40.500" cy="28.800" r="1" fill="#fff"/>'
++'<path d="M26.500 25.500c1.200-1.200 2.800-1.600 4.200-1.200M37.500 25.500c-1.200-1.200-2.800-1.600-4.200-1.200" stroke="var(--ie,#b8742f)" stroke-width="1.500" stroke-linecap="round" fill="none" opacity=".55"/>'
++'<path d="M32 38.500c-3.200 0-5.200 1.400-5.200 3.200 0 1.800 2.400 3.400 5.200 3.400s5.200-1.600 5.200-3.400c0-1.800-2-3.200-5.200-3.200z" fill="#2b1d16"/><ellipse cx="30.200" cy="40" rx="1.500" ry=".8" fill="#fff" opacity=".55"/>'
++'<path d="M29 48.500c0 3.200 1.400 5.400 3 5.400s3-2.200 3-5.400z" fill="#ef7b8a"/>'
++'<path d="M32 45v3.500M32 48.500c-1.800 1.800-4.600 1.600-5.600-.6M32 48.500c1.800 1.800 4.600 1.600 5.600-.6" stroke="#2b1d16" stroke-width="1.500" stroke-linecap="round" fill="none"/></svg>';
+const CATI='<svg viewBox="0 0 64 64" aria-hidden="true">'
++'<path d="M12.500 30 11.500 9.500c0-2 2.200-3 3.800-1.700L30 18.500z" fill="var(--ic,#9aa4b5)" stroke="var(--ic,#9aa4b5)" stroke-width="3" stroke-linejoin="round"/>'
++'<path d="M51.500 30 52.500 9.500c0-2-2.200-3-3.800-1.700L34 18.500z" fill="var(--ic,#9aa4b5)" stroke="var(--ic,#9aa4b5)" stroke-width="3" stroke-linejoin="round"/>'
++'<path d="M15.500 25 15 14.500l8.800 6z" fill="#f5a7b8"/><path d="M48.500 25 49 14.500l-8.800 6z" fill="#f5a7b8"/>'
++'<ellipse cx="32" cy="38" rx="21" ry="18" fill="var(--ic,#9aa4b5)"/>'
++'<path d="M32 21v6M25.500 22.500l1.500 5M38.500 22.500l-1.500 5" stroke="var(--ie,#6e7890)" stroke-width="2.200" stroke-linecap="round" fill="none"/>'
++'<path d="M11.500 35.500c1.500 1 3.800 1.600 6 1.400M52.500 35.500c-1.500 1-3.800 1.600-6 1.400" stroke="var(--ie,#6e7890)" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8"/>'
++'<ellipse cx="32" cy="46" rx="9" ry="6.500" fill="var(--im,#f4f0ea)"/>'
++'<ellipse cx="23.500" cy="37" rx="4.200" ry="4.800" fill="var(--ik,#f2c14e)"/><ellipse cx="40.500" cy="37" rx="4.200" ry="4.800" fill="var(--ik,#f2c14e)"/>'
++'<ellipse cx="23.500" cy="37" rx="1.500" ry="3.800" fill="#2b1d16"/><ellipse cx="40.500" cy="37" rx="1.500" ry="3.800" fill="#2b1d16"/>'
++'<circle cx="24.700" cy="35.300" r="1.100" fill="#fff"/><circle cx="41.700" cy="35.300" r="1.100" fill="#fff"/>'
++'<path d="M29.200 43h5.600c.5 0 .8.5.5.9l-2.500 2.800c-.4.400-1 .4-1.400 0l-2.500-2.800c-.3-.4 0-.9.3-.9z" fill="#f08fa3"/>'
++'<path d="M32 47v2M32 49c-1.600 2-4.200 1.800-5.200-.2M32 49c1.600 2 4.200 1.800 5.200-.2" stroke="#2b1d16" stroke-width="1.400" stroke-linecap="round" fill="none"/>'
++'<path d="M4 43l13-2.500M4.500 49l12.500-3M60 43l-13-2.500M59.500 49l-12.500-3" stroke="#8c86a8" stroke-width="1.300" stroke-linecap="round" opacity=".7"/></svg>';
 /* düğme ve başlıklara kendiliğinden ikon ekler (ekran yeniden çizilse de korunur) */
 const BIC={"d-new":"spark","d-pr":"printer","prn":"printer","cpy":"copy","vdel":"trash","r-retry":"refresh","q-go":"bolt","n-save":"save","qs-b":"save","c-only":"save","r-askb":"spark","mon-r":"refresh","hb-test":"bell","mon-csv":"download","mon-del":"trash","hb-del":"trash","fo-open":"refresh","qr-open":"refresh","d-lastretry":null};
 const BTX=[[/^\+?\s*Hasta ekle/,"userplus"],[/^Konsültasyon(u)? al/,"spark"],[/^Hızlı konsültasyon/,"bolt"],[/^Yapay zeka(dan| konsültasyonu| ya| değerlendirmesi|ya gönder)/,"spark"],[/^Şimdi yedekle/,"download"],[/^Yapay zekaya gönder/,"spark"],[/^Kaydet ve yeniden değerlendir/,"spark"],[/^Tetkik planı/,"flask"],[/^Tedavi yaklaşımı/,"pill"]];
@@ -6048,6 +6096,10 @@ aslan:["Aslan",`<circle cx="32" cy="35" r="28" fill="#d98a2a"/><circle cx="32" c
 kurbaga:["Kurbağa",`<ellipse cx="32" cy="40" rx="24" ry="17.5" fill="#6fc66d"/><circle cx="20" cy="24" r="10" fill="#6fc66d"/><circle cx="44" cy="24" r="10" fill="#6fc66d"/><circle cx="20" cy="24" r="6.6" fill="#fff"/><circle cx="44" cy="24" r="6.6" fill="#fff"/><circle cx="21" cy="25" r="3.4" fill="#2b2118"/><circle cx="43" cy="25" r="3.4" fill="#2b2118"/><circle cx="22" cy="23.8" r="1.1" fill="#fff"/><circle cx="44" cy="23.8" r="1.1" fill="#fff"/><circle cx="14" cy="43" r="3.8" fill="#f7a9a1" opacity=".75"/><circle cx="50" cy="43" r="3.8" fill="#f7a9a1" opacity=".75"/><path d="M13 42Q32 56 51 42" fill="none" stroke="#2d6a35" stroke-width="2" stroke-linecap="round"/><circle cx="29" cy="37" r="1" fill="#2d6a35"/><circle cx="35" cy="37" r="1" fill="#2d6a35"/>`],
 koala:["Koala",`<circle cx="11" cy="23" r="10.5" fill="#bcc3cd"/><circle cx="53" cy="23" r="10.5" fill="#bcc3cd"/><circle cx="11" cy="23" r="5.6" fill="#f3dde4"/><circle cx="53" cy="23" r="5.6" fill="#f3dde4"/><ellipse cx="32" cy="37" rx="19.5" ry="18.5" fill="#ccd2da"/>${AVE(23.5,33,2.3)}${AVE(40.5,33,2.3)}<ellipse cx="32" cy="40" rx="5.2" ry="7" fill="#454b57"/><ellipse cx="30.4" cy="37.6" rx="1.4" ry="1.8" fill="#fff" opacity=".35"/><path d="M32 47q-2.6 2.4-5.4.4M32 47q2.6 2.4 5.4.4" fill="none" stroke="#6b7280" stroke-width="1.3" stroke-linecap="round"/>`],
 domuz:["Domuz",`<path d="M11 12Q22 8 26 20L14 27Q8 20 11 12Z" fill="#f1a1b3"/><path d="M53 12Q42 8 38 20L50 27Q56 20 53 12Z" fill="#f1a1b3"/><ellipse cx="32" cy="37" rx="21" ry="19" fill="#f9bfcd"/>${AVE(23,32,2.4)}${AVE(41,32,2.4)}<ellipse cx="32" cy="43" rx="10" ry="7.5" fill="#f28fa9"/><ellipse cx="28.4" cy="43" rx="1.9" ry="2.8" fill="#a8415f"/><ellipse cx="35.6" cy="43" rx="1.9" ry="2.8" fill="#a8415f"/><circle cx="16.5" cy="42" r="3.4" fill="#f58aa6" opacity=".6"/><circle cx="47.5" cy="42" r="3.4" fill="#f58aa6" opacity=".6"/>`]};
+/* hekim avatarlarında da yeni kedi/köpek yüzleri */
+try{const inner=s=>s.replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");
+ if(true){AVD.kopek[1]=inner(DOGI);AVD.kedi[1]=inner(CATI)}}catch(e){}
+
 const AVK=Object.keys(AVD);
 const avHash=s=>{let h=0;s=String(s||"");for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h};
 let AVM={};
@@ -6560,9 +6612,10 @@ async function go(i){
  const c=el.querySelector(".ct-card");try{c.focus({preventScroll:true})}catch(e){}}
 function skip(){const s=steps[idx],n=steps.findIndex((x,i)=>i>idx&&x.sec!==s.sec);go(n<0?steps.length-1:n)}
 function close(done){if(!st)return;st=null;tk++;markDone();el.hidden=true;el.classList.remove("on");document.body.classList.remove("ct-open");cur={x:null,y:null};
- try{if(!(ME&&ME.guest)||true)GO.dash()}catch(e){}
+ try{if(!(window.vkBack&&vkBack()))(typeof ME!=="undefined"&&ME&&ME.guest?GO.quick():GO.dash())}catch(e){}
  if(opener&&opener.focus)try{opener.focus({preventScroll:true})}catch(e){}opener=null}
 function start(){
+ try{window.vkMark&&vkMark()}catch(e){}
  build();const pr=document.getElementById("ctp");if(pr)pr.remove();
  const g=!!(ME&&ME.guest),pat=hasPat();
  steps=(g?GUEST:FULL).filter(s=>!(mob()?s.d:s.m)&&!(s.need==="patient"&&!pat));
@@ -6668,7 +6721,7 @@ function qLock(){const x=q("#v-quick .qx");if(!x)return;const f=x.querySelector(
 const _oq=window.openQuick;
 window.openQuick=function(){const r=_oq.apply(this,arguments);
  try{const x=q("#v-quick .qx");
-  if(x&&!x.querySelector("#q-bk")&&!(typeof ME!=="undefined"&&ME&&ME.guest)){const b=document.createElement("button");b.type="button";b.className="link qx-bk";b.id="q-bk";b.textContent="← Geri";b.onclick=()=>{tutEnd(false);GO.cons()};x.insertBefore(b,x.firstChild)}
+  if(x&&!x.querySelector("#q-bk")&&!(typeof ME!=="undefined"&&ME&&ME.guest)){const b=document.createElement("button");b.type="button";b.className="link qx-bk";b.id="q-bk";b.textContent="← Geri";b.onclick=()=>{const was=!!T;tutEnd(false);if(!(was&&window.vkBack&&vkBack()))GO.cons()};x.insertBefore(b,x.firstChild)}
   qLock()}catch(e){console.error(e)}return r};
 const qv=document.getElementById("v-quick");
 if(qv){let t=0;new MutationObserver(()=>{if(t)return;t=1;requestAnimationFrame(()=>{t=0;try{qLock()}catch(e){}})}).observe(qv,{subtree:true,attributes:true,attributeFilter:["aria-checked","class"]})}
@@ -6735,7 +6788,7 @@ const SAMPLE_AI={acil:true,ozet:"8,5 yaşında kısır olmayan dişi Labrador'da
  tutarlilik_notlari:[]};
 const A0=window.aiCall;
 window.aiCall=function(body){if(T&&body&&(body.mod==="ilk"||!body.mod)&&typeof QP!=="undefined"&&QP&&QP.name==="Örnek vaka"){
- return new Promise(res=>{const id=setTimeout(()=>res({result:JSON.parse(JSON.stringify(SAMPLE_AI)),model:"Eğitim örneği"}),5500);if(T)T.timers.push(id)})}
+ return new Promise((res,rej)=>{const id=setTimeout(()=>{window.__tutAI=null;res({result:JSON.parse(JSON.stringify(SAMPLE_AI)),model:"Eğitim örneği"})},5500);/* adım değişince silinmesin: ayrı tutulur */window.__tutAI={id,rej}})}
  return A0.apply(this,arguments)};
 /* ekranın geri kalanı kararır; işaretli alan açık kalır */
 let SPR=0;
@@ -6836,12 +6889,13 @@ const STEPS=[
   pre:async()=>{mount()}}
 ];
 async function msGoto3(){let g=0;while(typeof C!=="undefined"&&C&&C.step<3&&g++<5){cgo(C.step+1);await wait(120)}}
-function tutEnd(clean,back){if(!T)return;qTitle(false);const wasIntro=T.i===0;T.timers.forEach(clearTimeout);T=null;const c=document.getElementById("tut");if(c)c.remove();qa(".tut-hl").forEach(e=>e.classList.remove("tut-hl"));qa(".tut-up").forEach(e=>e.remove());
+function tutEnd(clean,back){if(!T)return;const pend=!!window.__tutAI;try{if(window.__tutAI){clearTimeout(window.__tutAI.id);const r=window.__tutAI.rej;window.__tutAI=null;r(new Error("Eğitim sona erdi."))}}catch(e){}qTitle(false);const wasIntro=T.i===0;T.timers.forEach(clearTimeout);T=null;const c=document.getElementById("tut");if(c)c.remove();qa(".tut-hl").forEach(e=>e.classList.remove("tut-hl"));qa(".tut-up").forEach(e=>e.remove());
  try{if(clean&&activeView()==="v-consult"&&typeof QP!=="undefined"&&QP&&QP.name==="Örnek vaka"&&typeof draftClear==="function")draftClear()}catch(e){}
- if(back&&typeof QP!=="undefined"&&QP&&QP.name==="Örnek vaka"&&activeView()!=="v-res"&&typeof quickClear==="function")quickClear();
- if(back&&!(typeof ME!=="undefined"&&ME&&ME.guest)&&activeView()!=="v-res"){try{GO.cons()}catch(e){}}document.body.classList.remove("tut-on","tut-task","tut-consult");curOff();{const c2=document.getElementById("tut-cur");if(c2)c2.remove()}}
+ if(back&&typeof QP!=="undefined"&&QP&&QP.name==="Örnek vaka"&&(activeView()!=="v-res"||pend)&&typeof quickClear==="function")quickClear();
+ if(back&&pend&&typeof ME!=="undefined"&&ME&&ME.guest){try{GO.quick()}catch(e){}}
+ if(back&&!(typeof ME!=="undefined"&&ME&&ME.guest)&&(activeView()!=="v-res"||pend)){try{if(!(window.vkBack&&vkBack()))GO.cons()}catch(e){}}document.body.classList.remove("tut-on","tut-task","tut-consult");curOff();{const c2=document.getElementById("tut-cur");if(c2)c2.remove()}}
 function tutStart(){if(typeof can==="function"&&!can("consult")){toast("Bu hesapta konsültasyon başlatma yetkisi yok.");return}
- tutEnd(false);try{const hh=document.getElementById("hlp");if(hh)hh.hidden=true}catch(e){}try{if(typeof sgStop==="function")sgStop();const o=document.getElementById("sg");if(o)o.remove();const tp=document.getElementById("ctp");if(tp)tp.hidden=true}catch(e){}
+ if(!T){try{window.vkMark&&vkMark()}catch(e){}}tutEnd(false);try{const hh=document.getElementById("hlp");if(hh)hh.hidden=true}catch(e){}try{if(typeof sgStop==="function")sgStop();const o=document.getElementById("sg");if(o)o.remove();const tp=document.getElementById("ctp");if(tp)tp.hidden=true}catch(e){}
  QP=null;window.__tutBoot=1;try{GO.quick()}finally{T={i:0,tok:0,timers:[],fast:false,state:"ready",doing:false};draw();window.__tutBoot=0}document.querySelectorAll(".qx-inv").forEach(e=>e.remove());window.scrollTo({top:0});
  /* başka sayfaya gidilirse eğitim kapanır */
  const iv=setInterval(()=>{if(!T){clearInterval(iv);return}if(!["v-quick","v-consult","v-res"].includes(activeView()))tutEnd(false)},1000)}
@@ -6903,7 +6957,7 @@ ${faq}
 <div class="hc-none" id="hc-none" hidden><b>Sonuç bulunamadı</b><p>Sorunuzu bize iletin, yanıtlayalım.</p><button type="button" class="btn p sm" id="hc-fb2">Geri bildirim gönder</button></div>
 <div class="hc-ft"><button class="link" id="hlp-lg" type="button">Kullanım koşulları</button></div></div>`,true);
  const $$=s=>m.querySelector(s);
- $$("#hlp-lg").onclick=()=>{m.hidden=true;openLegal()};
+ $$("#hlp-lg").onclick=()=>{openLegal()};
  $$("#hlp-fb").onclick=()=>{m.hidden=true;GO.fb()};$$("#hc-fb2").onclick=()=>{m.hidden=true;GO.fb()};
  const inp=$$("#hc-q");
  inp.oninput=()=>{const q=inp.value.trim().toLocaleLowerCase("tr");let n=0;
@@ -7090,7 +7144,7 @@ document.addEventListener("input",e=>{const t=e.target;if(t&&t.matches&&t.matche
 
 /* ---------- Eğitim sekmesi, üst panelde tur düğmesi, konsültasyon seçenekleri ---------- */
 const IC={cap:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9v6"/></svg>',
- users:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 14.4c1.8.8 3 2.6 3 5.6"/></svg>',
+ users:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11.500c-2.700 0-5 2.600-5 5.100 0 1.700 1.200 2.900 2.800 2.900 1 0 1.500-.5 2.200-.5s1.200.5 2.200.5c1.600 0 2.800-1.200 2.800-2.900 0-2.500-2.300-5.100-5-5.100z"/><circle cx="5.500" cy="9.500" r="1.700"/><circle cx="9.500" cy="5.500" r="1.700"/><circle cx="14.500" cy="5.500" r="1.700"/><circle cx="18.500" cy="9.500" r="1.700"/></svg>',
  route:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5L10 15.5z"/></svg>'};
 try{GO.edu=function(){if(window.vkTutorial)window.vkTutorial()}}catch(e){}
 function addNav(){const side=document.getElementById("side");if(side&&!side.querySelector('.nv[data-v="edu"]')){
@@ -7410,6 +7464,130 @@ if(typeof ME!=="undefined"&&ME){if(ME.owner){try{localStorage.setItem("vk_nt","1
 if(ME.guest)send("misafir");else send("giris");return}
 const l=document.getElementById("login");if(l&&!l.hidden&&l.getClientRects().length)send("ekran")}catch(e){}}
 setTimeout(tick,1200);setInterval(tick,2500)})();
+
+/* ===== v68: tutarlı geri dönüş (yardım/tur/eğitimden çıkınca ve hasta profilinden geri) ===== */
+(function(){
+const LBL={dash:"Genel Bakış",list:"Hastalar",cons:"Konsültasyon",arch:"Dosya Arşivi",rep:"Raporlar",cal:"Takvim",chat:"Sohbet",fb:"Geri bildirim",acc:"Hesabım",quick:"Hızlı konsültasyon"};
+const PAT=new Set(["detail","res","consult","new"]);
+const ST=[];const key=s=>s?[s.v,s.pid||"",s.vid||""].join("|"):"";
+const _np=window.navPush;
+window.navPush=function(v){const hp=typeof HP!=="undefined"&&HP;_np.apply(this,arguments);
+ try{if(hp||!ME)return;const s={v,pid:cur&&cur.id||null,vid:(v==="res"&&typeof RES!=="undefined"&&RES&&RES.v)?RES.v.id:null};
+  if(!ST.length||key(ST[ST.length-1])!==key(s)){ST.push(s);if(ST.length>40)ST.shift()}}catch(e){}};
+window.addEventListener("popstate",e=>{const s=e.state;if(!s||!s.v)return;const k=key(s);let i=-1;ST.forEach((x,j)=>{if(key(x)===k)i=j});if(i>=0)ST.length=i+1;else{ST.length=0;ST.push(s)}});
+/* hasta profili: geri düğmesi geldiğiniz ekrana götürür */
+function origin(){for(let i=ST.length-1;i>=0;i--){if(!PAT.has(ST[i].v)&&LBL[ST[i].v])return ST[i]}return null}
+function fixBack(){try{const b=document.getElementById("d-back");if(!b)return;const o=origin();if(!o||o.v==="list")return;
+ b.textContent="← "+LBL[o.v];b.onclick=()=>{try{if(o.v==="quick")GO.quick();else GO[o.v]()}catch(e){GO.list()}}}catch(e){}}
+const _op=window.openPatient;
+if(_op)window.openPatient=function(){const r=_op.apply(this,arguments);try{fixBack()}catch(e){}return r};
+/* kenar menü ve alt sekmede hasta ikonu: pati */
+const PAWO='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+'<path d="M12 11.500c-2.700 0-5 2.600-5 5.100 0 1.700 1.200 2.900 2.800 2.900 1 0 1.500-.5 2.200-.5s1.200.5 2.200.5c1.600 0 2.800-1.200 2.800-2.900 0-2.500-2.300-5.100-5-5.100z"/><circle cx="5.500" cy="9.500" r="1.700"/><circle cx="9.500" cy="5.500" r="1.700"/><circle cx="14.500" cy="5.500" r="1.700"/><circle cx="18.500" cy="9.500" r="1.700"/>'+'</svg>';
+function pawNav(){document.querySelectorAll('.nv[data-v="list"] .ic').forEach(e=>{if(!e.dataset.paw){e.innerHTML=PAWO;e.dataset.paw="1"}});document.querySelectorAll(".tbi").forEach(()=>{})}
+pawNav();setTimeout(pawNav,500);setTimeout(pawNav,2000);
+
+/* istatistik kutularında hasta ikonu */
+function pawStats(){document.querySelectorAll(".stat").forEach(s=>{if(s.dataset.paw)return;const t=s.textContent||"";if(/(Kayıtlı|Farklı) hasta/.test(t)){const i=s.querySelector(".si");if(i){i.innerHTML=PAWO;s.dataset.paw="1"}}})}
+["renderDash","renderRep"].forEach(n=>{const f=window[n];if(typeof f==="function")window[n]=function(){const r=f.apply(this,arguments);try{pawStats()}catch(e){}return r}});
+/* yardım, tur ve eğitim: açıldığı sayfaya dön */
+let O=null;
+window.vkMark=function(){try{const o={v:typeof curV!=="undefined"?curV:"dash",pid:cur&&cur.id||null,vid:null,y:window.scrollY||0};
+ if(o.v==="res"&&typeof RES!=="undefined"&&RES&&RES.v)o.vid=RES.v.id;O=o}catch(e){O=null}};
+window.vkBack=function(){const o=O;O=null;if(!o)return false;
+ try{const p=o.pid&&P.find(x=>x.id===o.pid);
+  if(o.v==="detail"&&p)openPatient(p.id);
+  else if(o.v==="res"&&p&&o.vid&&p.visits.some(x=>x.id===o.vid))openResult(p.id,o.vid);
+  else if(o.v==="consult"&&p)openPatient(p.id);
+  else if(o.v==="consult"&&typeof QP!=="undefined"&&QP&&QP.quick){show("consult")}
+  else if(o.v==="new")GO.list();
+  else if(o.v==="quick")GO.quick();
+  else if(GO[o.v])GO[o.v]();
+  else return false;
+  if(o.y)[60,300].forEach(ms=>setTimeout(()=>window.scrollTo({top:o.y}),ms));
+  return true}catch(e){return false}};
+})();
+
+
+/* ---- v69: yapay zeka bekleme ekranı: iptal, zaman aşımı, sayfa değişince kapanma ---- */
+(function(){
+ const WAIT_MAX=150000;
+ const _a=window.aiCall||aiCall;
+ let cur=null;
+ const call=function(body){
+  const p=_a(body);
+  const iptal=new Promise((_,rej)=>{cur={rej}});
+  const zaman=new Promise((_,rej)=>{const id=setTimeout(()=>rej(new Error("Yapay zeka zamanında yanıt vermedi. Lütfen «Yeniden dene» düğmesine basın; sorun sürerse birkaç dakika sonra deneyin.")),WAIT_MAX);p.then(()=>clearTimeout(id),()=>clearTimeout(id))});
+  p.catch(()=>{});
+  return Promise.race([p,iptal,zaman]).finally(()=>{cur=null})};
+ aiCall=call;window.aiCall=call;
+ window.aiCancel=function(){const c=cur;cur=null;try{if(window.__tutAI){clearTimeout(window.__tutAI.id);window.__tutAI=null}}catch(e){}
+  if(c)c.rej(new Error("İşlem iptal edildi. İsterseniz «Yeniden dene» ile tekrar başlatabilirsiniz."));
+  const o=document.getElementById("aiov");if(o&&!o.hidden){try{aiOv(null)}catch(e){o.hidden=true;document.body.classList.remove("aiwait")}}};
+ const open=()=>{const o=document.getElementById("aiov");return !!(o&&!o.hidden)};
+ /* bekleme ekranına "Vazgeç" düğmesi */
+ const oa=window.aiOv||aiOv;
+ const ov=function(mod){oa.apply(this,arguments);try{if(!mod)return;const c=document.querySelector("#aiov .aiov-c");if(c&&!c.querySelector(".aiov-x")){const b=document.createElement("button");b.type="button";b.className="btn ghost aiov-x";b.textContent="Vazgeç";b.onclick=()=>aiCancel();c.appendChild(b)}}catch(e){}};
+ ov.t=oa.t;try{aiOv=ov}catch(e){}window.aiOv=ov;
+ Object.defineProperty(ov,"t",{get(){return oa.t},set(v){oa.t=v}});
+ /* başka sayfaya geçilirse bekleme ekranı kapanır */
+ const _s=window.show||show;
+ const sh=function(v){if(open()&&v!=="res")aiCancel();return _s.apply(this,arguments)};
+ show=sh;window.show=sh;
+ window.addEventListener("popstate",()=>{setTimeout(()=>{if(open()&&!document.querySelector("#v-res.on"))aiCancel()},0)});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open())aiCancel()});
+})();
+
+/* v70: katman yöneticisi — Esc ve tarayıcı geri tuşu açık pencereyi/paneli kapatır */
+(function(){
+ const SHELL=/^(app|side|tabs|login|tut|tut-cur|aiov|xt-ov|toast|upd|fab|totop|mplus|mmenu)$/;
+ const vis=e=>{const cs=getComputedStyle(e);if(cs.display==="none"||cs.visibility==="hidden"||+cs.opacity===0)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0};
+ function openLayers(){
+  const out=[];const vw=innerWidth,vh=innerHeight;
+  document.querySelectorAll("body *").forEach(e=>{
+   if(e.closest("#login:not([hidden])")&&e.id!=="gcn"&&!e.closest("#gcn")&&!e.closest("#lgl")&&!e.closest("#hlp"))return;
+   if(SHELL.test(e.id)||e.closest("#tut,#aiov,#xt-ov,#side,#tabs,header.tb,.toast"))return;
+   const cs=getComputedStyle(e);if(cs.position!=="fixed")return;if(!vis(e)||cs.pointerEvents==="none")return;
+   if(!e.querySelector("button,a,input,select,textarea,[role=button]"))return;
+   const r=e.getBoundingClientRect();
+   const modal=e.matches('[role="dialog"],[role="alertdialog"],.mdt,.ntc,.ntp,.ov,.mdl')||e.id==="ntp";
+   if(!modal&&r.width*r.height<vw*vh*.3)return;
+   if(e.querySelector("#ntck"))return;          /* zorunlu onay penceresi kapatılamaz */
+   if(out.some(o=>o.contains(e)))return;
+   out.push(e)});
+  return out}
+ function closeBtn(el){
+  const b=[...el.querySelectorAll("button,a,[role=button]")].filter(vis);
+  const rx1=/^(kapat|vazgeç|iptal|tamam|anladım|hayır.*|şimdi değil|sonra|×|✕|✖|x)$/i;
+  let c=el.querySelector("[data-close],.x,.mdx,button[aria-label*='apat' i],button[aria-label*='dön' i]");
+  if(c&&vis(c))return c;
+  c=b.find(x=>rx1.test((x.textContent||"").trim()));if(c)return c;
+  return b.find(x=>/kapat|vazgeç|iptal/i.test((x.textContent||"")+(x.getAttribute("aria-label")||"")))||null}
+ function closeTop(){
+  const L=openLayers();if(!L.length)return false;
+  const el=L[L.length-1];const c=closeBtn(el);
+  if(c){c.click();return true}
+  if(el.id==="ntp"||el.classList.contains("ntp")){el.hidden=true;el.classList.remove("on","open","show");el.style.display="none";return true}
+  if(el.hasAttribute("hidden")===false&&(el.id||"").length&&el.parentNode===document.body){el.hidden=true;return true}
+  return false}
+ window.vkCloseLayer=closeTop;
+ document.addEventListener("keydown",e=>{if(e.key!=="Escape"||e.defaultPrevented)return;
+  const t=document.getElementById("tut");if(t){const q=document.getElementById("tut-q");if(q){e.preventDefault();q.click();return}}
+  if(closeTop()){e.preventDefault();return}
+  const n=document.getElementById("ntp");if(n&&!n.hidden){n.hidden=true;e.preventDefault()}},false);
+ /* geri tuşu: açık katman varsa önce onu kapatır, sayfa değişmez */
+ window.addEventListener("popstate",e=>{
+  const t=document.getElementById("tut");
+  const L=openLayers();const nt=document.getElementById("ntp"),ntOpen=!!(nt&&!nt.hidden&&getComputedStyle(nt).display!=="none");
+  if(!t&&!L.length&&!ntOpen)return;
+  e.stopImmediatePropagation();
+  try{history.pushState({v:typeof curV!=="undefined"?curV:"dash",pid:(typeof cur!=="undefined"&&cur&&cur.id)||null,vid:(typeof curV!=="undefined"&&curV==="res"&&typeof RES!=="undefined"&&RES&&RES.v)?RES.v.id:null},"")}catch(er){}
+  if(t){const q=document.getElementById("tut-q");if(q)q.click();return}
+  if(!L.length&&ntOpen){nt.hidden=true;return}
+  closeTop()},true);
+
+ /* misafir yalnızca hızlı konsültasyon ekranlarına girebilir: başka sayfaya yönlenirse hızlı konsültasyona döner */
+ try{const _s2=window.show||show;const gs=function(v){try{if(typeof ME!=="undefined"&&ME&&ME.guest&&!["quick","consult","res"].includes(v))v="quick"}catch(e){}return _s2.call(this,v)};show=gs;window.show=gs}catch(e){}
+})();
 </script>
 </body>
 </html>

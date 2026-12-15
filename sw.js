@@ -1,5 +1,5 @@
 // Sürüm adını her güncellemede değiştirin (ör. vetkonsult-pilot-v33).
-const V="vetkonsult-pilot-v68";
+const V="vetkonsult-pilot-v71";
 const FILES=["./","index.html","manifest.webmanifest","logo-180.png","logo-192.png","logo-512.png"];
 // Dosyalardan biri bulunamazsa kurulum bozulmasın: tek tek eklenir, hatalar yok sayılır.
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(FILES.map(f=>c.add(f).catch(()=>{})))).then(()=>self.skipWaiting()))});

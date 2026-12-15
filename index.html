@@ -1611,7 +1611,7 @@ body.plsh-open{overflow:hidden}
 @media print{.mic-r{display:none}}
 /* v42: sadeleştirme */
 .dq-main{display:grid;gap:14px;margin:14px 0}
-@media (min-width:900px){.dq-main{grid-template-columns:1fr 1fr;align-items:start}}
+@media (min-width:900px){.dq-main{grid-template-columns:1fr 1fr;align-items:stretch}}
 .dq-main>.card{margin:0}
 .dq-more{margin:6px 0 18px;border:1px solid var(--line,rgba(0,0,0,.12));border-radius:16px;background:var(--card,#fff)}
 .dq-more>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;flex-direction:column;gap:2px;font-weight:700}
@@ -2731,7 +2731,7 @@ body:has(.view.on){background:radial-gradient(900px 460px at 100% -6%,color-mix(
 #side{background:linear-gradient(180deg,color-mix(in srgb,var(--k-teal) 8%,var(--card)) 0,var(--card) 38%,color-mix(in srgb,var(--k-vio) 7%,var(--card)) 100%)}
 /* kartlar: üstte renkli şerit */
 .view .card:not(.hero64):not(.warn):not(.omc):not(.aic):not(.fold):not(.stat){background-image:linear-gradient(90deg,var(--vc),var(--vc2)),linear-gradient(var(--card),var(--card));background-size:100% 3px,100% 100%;background-repeat:no-repeat;background-position:0 0}
-.view .card:not(.hero64) .bh-l,.view .card:not(.hero64) .cx-ic{background:color-mix(in srgb,var(--vc) 16%,var(--card));color:color-mix(in srgb,var(--vc) 80%,var(--ink))}
+.view .card:not(.hero64) .cx-ic{background:color-mix(in srgb,var(--vc) 16%,var(--card));color:color-mix(in srgb,var(--vc) 80%,var(--ink))}
 .view .card>h3.h0,.view .card .bh-t{color:color-mix(in srgb,var(--vc) 38%,var(--ink))}
 /* birden çok kartlı sayfalarda her karta ayrı renk */
 #v-acc .card:nth-of-type(7n+1),#v-fb .card:nth-of-type(7n+1),#v-rep .card:nth-of-type(7n+1){--vc:var(--k-teal);--vc2:var(--k-blue)}
@@ -2850,6 +2850,23 @@ body:has(#v-mon.on){--vc:var(--k-vio);--vc2:var(--k-blue)}
 .mz-h2{margin:20px 0 8px;font-size:14px;font-weight:700;color:color-mix(in srgb,var(--vc) 40%,var(--ink))}
 #v-mon .mz-kpi{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
 #v-mon .mz-kpi .stat b{white-space:nowrap}
+/* genel bakış: eşit yükseklikli kutular */
+.dq-main>.card{display:flex;flex-direction:column;min-width:0}
+.dq-main>.card>.empty.sm{margin:auto 0;padding:24px 8px}
+.dq-main>.card:nth-child(3){grid-column:1/-1}
+.dq-all{margin-top:10px;align-self:flex-start}
+@media (min-width:560px) and (max-width:860px){.pf-act{flex-direction:row;flex-wrap:wrap}.pf-act .btn{flex:1 1 40%}.pf-act .btn.big{flex:1 1 100%}}
+
+/* raporlar ve panel: renkli çubuklar, okunur etiketler */
+.bh li{grid-template-columns:minmax(84px,40%) 1fr 26px}
+.bh-l{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:left;line-height:1.25;overflow:hidden}
+.bh:not(.w) li:nth-child(7n+1) .bh-t i{background:linear-gradient(90deg,color-mix(in srgb,var(--k-teal) 62%,#fff),var(--k-teal))}
+.bh:not(.w) li:nth-child(7n+2) .bh-t i{background:linear-gradient(90deg,color-mix(in srgb,var(--k-blue) 62%,#fff),var(--k-blue))}
+.bh:not(.w) li:nth-child(7n+3) .bh-t i{background:linear-gradient(90deg,color-mix(in srgb,var(--k-vio) 62%,#fff),var(--k-vio))}
+.bh:not(.w) li:nth-child(7n+4) .bh-t i{background:linear-gradient(90deg,color-mix(in srgb,var(--k-ros) 62%,#fff),var(--k-ros))}
+.bh:not(.w) li:nth-child(7n+5) .bh-t i{background:linear-gradient(90deg,color-mix(in srgb,var(--k-amb) 62%,#fff),var(--k-amb))}
+.bh:not(.w) li:nth-child(7n+6) .bh-t i{background:linear-gradient(90deg,color-mix(in srgb,var(--k-grn) 62%,#fff),var(--k-grn))}
+.bh:not(.w) li:nth-child(7n+7) .bh-t i{background:linear-gradient(90deg,color-mix(in srgb,var(--k-cor) 62%,#fff),var(--k-cor))}
 /* ===== v27 koyu tema ([data-theme="dark"] = [data-theme=dark] ve işletim sistemi koyu iken) ===== */
 [data-theme="dark"]{color-scheme:dark;--bg:#0d1b1a;--card:#132624;--ink:#e6f3f0;--mute:#9bb8b2;--line:#264743;--pri:#3fd0bd;--pri-ink:#062622;--soft:#163a36;--bar:#24504a;--c1:#3fd0bd;--shadow:none;--warn:#ffc46b;--warn-bg:#3a2a14;--sun-soft:#3a2f14}
 [data-theme="dark"] .hero{background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.1),transparent 42%),linear-gradient(120deg,#0b3f3a 0%,#0e6b60 100%);box-shadow:none}
@@ -3210,7 +3227,7 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
    </form>
    <div class="ln-or"><span>veya</span></div><button class="btn s" id="lg" type="button" style="width:100%">Misafir olarak dene (kayıt yok)</button><p class="ln-gn">Misafir modunda hasta kaydı tutulmaz; yalnızca hızlı konsültasyon alabilirsiniz. Günlük hakkınız sınırlıdır.</p>
    <p class="ln-foot" id="lforg"></p><p class="ln-foot"><a href="#" data-legal>Kullanım koşulları ve aydınlatma</a></p>
-   <p class="ln-foot">Pilot sürüm: gerçek hasta sahibi bilgisi girmeyin. Şimdilik yalnızca kedi ve köpek vakaları desteklenir. <span style="opacity:.7">Sürüm: pilot-v67</span></p>
+   <p class="ln-foot">Pilot sürüm: gerçek hasta sahibi bilgisi girmeyin. Şimdilik yalnızca kedi ve köpek vakaları desteklenir. <span style="opacity:.7">Sürüm: pilot-v68</span></p>
   </div>
   <div class="ln-more"><h3>Nasıl çalışır?</h3><ol class="ln-st"><li><b>Bulguları girin</b><span>Anamnez, muayene, tahlil ve görüntüleme bulgularını yazın.</span></li><li><b>İkinci görüşü alın</b><span>Yapay zeka olası tanıları yüzdeleriyle ve atlanmaması gerekenlerle sıralar.</span></li><li><b>Siz karar verin</b><span>Sonuç yalnızca destektir; tanı ve tedavi kararı hekime aittir.</span></li></ol><h3>Güvenlik ve sınırlar</h3><ul class="ln-sf"><li>Her klinik yalnızca kendi kayıtlarını görür.</li><li>Hasta sahibinin adı ve telefonu yapay zekaya gönderilmez.</li><li>Görüntüler yapay zekaya gönderilmez; yalnızca yazdığınız bulgular değerlendirilir.</li><li>Pilot süresince kullanım kayıtları (bulgular, sonuçlar, IP ve yaklaşık konum) iyileştirme için saklanır.</li><li>Şimdilik yalnızca kedi ve köpek için konsültasyon verilir.</li></ul></div>
  </section>
@@ -3232,7 +3249,7 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
  <button class="nv" data-v="adm" type="button" title="Klinik Yönetimi" hidden><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.4-3.2 7.8-8 9-4.8-1.2-8-4.6-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Klinik Yönetimi</button>
  <button class="nv" data-v="acc" type="button" title="Hesabım"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>Hesabım</button>
  <div class="sbf"><div class="usr"><span class="avs" data-av>A</span><div><b id="un">Yönetici</b><span id="ur">admin</span></div></div>
- <button class="nv" id="lo" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/></svg></span>Çıkış yap</button><small>Yapay Zeka Konsültasyon Sistemi · pilot-v67</small></div>
+ <button class="nv" id="lo" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/></svg></span>Çıkış yap</button><small>Yapay Zeka Konsültasyon Sistemi · pilot-v68</small></div>
 </aside>
 <div class="content">
 <header class="tb"><div class="tbl"><div class="brand"><div class="logo sm"><svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0c7f73"/><g fill="#fff"><ellipse cx="24" cy="30" rx="9.5" ry="7.6"/><circle cx="12.4" cy="21.5" r="3.6"/><circle cx="19.8" cy="14.6" r="3.8"/><circle cx="28.2" cy="14.6" r="3.8"/><circle cx="35.6" cy="21.5" r="3.6"/></g><path d="M14.5 30.5h5.5l2-5 3 9 2.5-6 1.5 2h5" fill="none" stroke="#0c7f73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>Vet Konsültasyon</b></div><span class="tsep"></span><div><h2 id="ptitle">Genel Bakış</h2><div class="sub">Yapay Zeka Konsültasyon Sistemi</div></div></div>
@@ -3495,7 +3512,7 @@ v.innerHTML=`<button class="link" id="d-back" type="button">← Hastalar</button
 <div class="facts"><span><small>Tür</small><b>${esc(p.species)}</b></span><span><small>Irk</small><b>${esc(p.breed||"-")}</b></span><span><small>Yaş</small><b>${esc(fmtAge(p.age))}</b></span><span><small>Kilo</small><b>${p.weight?esc(p.weight)+" kg":"-"}</b></span><span><small>Cinsiyet</small><b>${esc(p.sex)}${p.neut?", kısır":""}</b></span></div>
 ${(p.alerts||[]).length?`<div class="pf-al">${p.alerts.map(a=>`<span class="pill u">⚠ ${esc(a)}</span>`).join(" ")}</div>`:""}
 ${(p.history&&(p.history.alerji||p.history.kronik||p.history.ilac))?`<div class="pf-al">${p.history.alerji&&!(p.alerts||[]).some(x=>String(x).toLocaleLowerCase("tr").includes(String(p.history.alerji).toLocaleLowerCase("tr")))?`<span class="pill u">Alerji: ${esc(p.history.alerji)}</span>`:""} ${p.history.kronik?`<span class="pill">Kronik: ${esc(p.history.kronik)}</span>`:""} ${p.history.ilac?`<span class="pill">İlaç: ${esc(p.history.ilac)}</span>`:""}</div>`:""}
-<div class="pf-act"><button class="btn p big" id="d-new" type="button">Yapay zeka konsültasyonu al</button><button class="btn s" id="d-pr" type="button">Özeti yazdır</button></div>
+<div class="pf-act"><button class="btn p big" id="d-new" type="button">${p.visits.length?"Tekrar konsültasyon al":"Yapay zeka konsültasyonu al"}</button><button class="btn s" id="d-pr" type="button">Özeti yazdır</button></div>
 ${lv&&lv.ai?`<div class="pf-last"><small>Son değerlendirme · ${esc(fmtDate(lv.date))}</small><b>${esc(dxn(lv))}${lv.dx&&lv.dx[0]?" %"+lv.dx[0].p:""}</b> ${aPill(lv)}<button class="link" id="d-lastopen" type="button">Aç</button></div>`:""}${lv&&!lv.ai?`<div class="pf-last pend"><small>Son konsültasyon · ${esc(fmtDate(lv.date))}</small><b>Yapay zeka değerlendirmesi alınamadı</b> <span class="sub" style="display:inline">Bilgileriniz kayıtlı.</span><button class="link" id="d-lastretry" type="button">Aç ve yeniden dene</button></div>`:""}</div>
 <div class="seg2" id="ptabs">${tabs.map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${PTAB===k}">${l}</button>`).join("")}</div>
 <div class="pt" data-t="gen"><div class="card"><h3 class="h0">Özet</h3><div class="pst"><span><b>${p.visits.length}</b> konsültasyon</span><span><b>${nimg}</b> görüntü</span><span>Son ziyaret: <b>${lv?fmtDate(lv.date):"yok"}</b></span></div></div>
@@ -3924,13 +3941,13 @@ ${P.length?`<div class="cols"><div>
 <div class="card"><h3 class="h0">En sık görülen ırklar</h3>${barH(top(br))}</div>
 <div class="card"><h3 class="h0">En sık ön tanılar <span class="sub" style="display:inline">(yapay zeka)</span></h3>${barH(top(dx))}</div>
 <div class="card"><h3 class="h0">Son konsültasyonlar</h3>${V.slice(0,5).map(x=>liRow(x.p,x.v)).join("")||'<div class="empty sm">Henüz konsültasyon yok</div>'}</div></div>
-<div><div class="card"><h3 class="h0">Acil takip listesi</h3>${ur.map(p=>liRow(p,lastV(p))).join("")||'<div class="empty sm">Acil işaretli hasta yok</div>'}</div>
+<div><div class="card"><h3 class="h0">Acil takip listesi</h3>${ur.slice(0,5).map(p=>liRow(p,lastV(p))).join("")||'<div class="empty sm">Acil işaretli hasta yok</div>'}${ur.length>5?`<button class="btn s dq-all" id="dq-allur" type="button">Tüm acil hastaları göster (${ur.length})</button>`:""}</div>
 <div class="card"><h3 class="h0">Tür dağılımı</h3>${donut(Object.entries(sp).map(([k,v],i)=>({l:k,v,c:pal(i)})),"hasta")}</div>
 <div class="card"><h3 class="h0">Yaş dağılımı</h3>${colChart(ageBuckets(),"var(--c3)")}</div>
 <div class="card"><h3 class="h0">En sık bulgular</h3>${barH(top(sy),[pal(4)])}</div>
 <div class="card"><h3 class="h0">Yaklaşan işler</h3>${upHtml()}</div></div></div>`:""}`;
 bindLi("#v-dash");
-const g=id=>$("#"+id);if(g("dq-new"))g("dq-new").onclick=()=>openNew();if(g("dq-quick"))g("dq-quick").onclick=()=>openQuick();if(g("dq-new2"))g("dq-new2").onclick=()=>openNew();if(g("dq-cons"))g("dq-cons").onclick=()=>GO.cons();
+const g=id=>$("#"+id);if(g("dq-new"))g("dq-new").onclick=()=>openNew();if(g("dq-quick"))g("dq-quick").onclick=()=>openQuick();if(g("dq-new2"))g("dq-new2").onclick=()=>openNew();if(g("dq-cons"))g("dq-cons").onclick=()=>GO.cons();if(g("dq-allur"))g("dq-allur").onclick=()=>{GO.list();setTimeout(()=>{const c=[...document.querySelectorAll("#v-list .chip")].find(x=>/^Acil/.test(x.textContent));if(c)c.click()},80)};
 if(g("demo-del"))g("demo-del").onclick=()=>{if(!confirm(demo.length+" örnek hasta ve onlara ait tüm kayıtlar kalıcı olarak silinsin mi?\n\n"+demo.map(p=>p.name).join(", ")))return;P=P.filter(p=>!demo.includes(p));store();toast("Örnek hastalar silindi.");renderDash()}}
 
 let rg="90";
@@ -4231,7 +4248,7 @@ bx.onchange=async e=>{const t=e.target.closest('select[data-act="role"]');if(!t)
 try{await admCall({action:"update_user",clinic_id:ADM.clinic,user_id:t.dataset.id,role:t.value});toast("Rol güncellendi.")}catch(er){toast(er.message)}admLoad()}}
 
 /* sürüm, güncelleme bandı, bağlantı durumu, başlarken rehberi */
-const APP_VER="pilot-v67";
+const APP_VER="pilot-v68";
 function hardReload(){const ps=[];if(navigator.serviceWorker)ps.push(navigator.serviceWorker.getRegistrations().then(r=>Promise.all(r.map(x=>x.unregister()))));if(window.caches)ps.push(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))));return Promise.all(ps).catch(()=>{}).then(()=>location.replace(location.pathname+"?t="+Date.now()))}
 let updShown=false,lastChk=0;
 function showUpd(){if(updShown)return;updShown=true;$("#upd").hidden=false}

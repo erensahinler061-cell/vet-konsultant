@@ -2893,6 +2893,27 @@ header.tb{background:var(--card)!important;-webkit-backdrop-filter:none!importan
 .li>div{flex:1 1 150px;min-width:0}
 .li>.pill{flex:0 1 auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left;line-height:1.3}
 #v-dash,#v-dash .cols,#v-dash .cols>div,#v-dash .card{min-width:0;max-width:100%}
+/* v67: konsültasyon sonuç ekranını sadeleştirme (yalnızca görünüm; içerik/metin değişmedi) */
+/* 1) Her kartın üstündeki renkli çizgiyi kaldır: tek tek kartlar artık birbirinden "ayrı renkli bölüm" gibi değil, sakin ve tek düzen görünür. */
+#v-res .card{background-image:none}
+/* 2) Hasta/vaka bilgisi şeridindeki mor tonu kaldır, düz kart rengine döndür. */
+#v-res .cinf{background:var(--card);box-shadow:none;border:1px solid var(--line)}
+/* 3) "Atlanmaması gerekenler" kutusu: iki renkli gradyan yerine tek sade amber çerçeve. */
+#v-res .card.warn{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--k-amb,#b06a00)}
+#v-res .card.warn>h3.h0{color:var(--ink)}
+/* 4) Olası tanılar altındaki "rkc" (atlanmaması gereken kısa not) kutusu: sade. */
+#v-res .rkc{background:var(--card);border:1px solid var(--line)}
+/* 5) "Sonraki adım" (tetkik/tedavi) butonları: iki ayrı renkli gradyan yerine aynı sade stil, yalnızca küçük simge rengiyle ayrılır. */
+#v-res #r-act{background:var(--card);border:1px solid var(--line)}
+#v-res #r-act .nxt2>*,#v-res #r-act .nxt2>*:nth-child(1),#v-res #r-act .nxt2>*:nth-child(2){background:var(--card);border:1px solid var(--line)}
+/* 6) Hasta sahibi özeti ve geri bildirim kutuları: gradyan yerine sade kart, ince sol şerit. */
+#v-res .card.omc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--k-grn,#1b7a47)}
+#v-res .card.aic{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--k-amb,#b06a00)}
+/* 7) Katlanır bölümler (Tahlil/vital, Kaydı tamamla): hepsi aynı tek nötr renk; her biri ayrı renkte olmasın. */
+#v-res details.fold{border-left:4px solid var(--line);background:var(--card)}
+#v-res details.fold>summary{color:var(--ink)}
+/* 8) Kartlar arası boşluğu biraz sıkılaştır: göz daha az "kutu kutu" hissi alır. */
+#v-res .card{margin-bottom:10px}
 /* ===== v27 koyu tema ([data-theme="dark"] = [data-theme=dark] ve işletim sistemi koyu iken) ===== */
 [data-theme="dark"]{color-scheme:dark;--bg:#0d1b1a;--card:#132624;--ink:#e6f3f0;--mute:#9bb8b2;--line:#264743;--pri:#3fd0bd;--pri-ink:#062622;--soft:#163a36;--bar:#24504a;--c1:#3fd0bd;--shadow:none;--warn:#ffc46b;--warn-bg:#3a2a14;--sun-soft:#3a2f14}
 [data-theme="dark"] .hero{background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.1),transparent 42%),linear-gradient(120deg,#0b3f3a 0%,#0e6b60 100%);box-shadow:none}
@@ -3734,7 +3755,7 @@ const prevs=p.visits.filter(z=>z!==v).slice(-5).map(z=>({tarih:z.date,on_tani:z.
 const o={mod,hasta:{tur:sp,irk:p.breed||"",yas_ay:months(p)||null,cinsiyet:p.sex,kisir:!!p.neut,kilo:parseFloat(v.vit&&v.vit.w)>0?+v.vit.w:(p.weight?+p.weight:null),alerji:(p.history||{}).alerji||"",kronik:(p.history||{}).kronik||"",ilac:(p.history||{}).ilac||""},bulgular:v.sym,vital:v.vit||{},tahlil,
 goruntuleme:Object.fromEntries(Object.entries(v.img||{}).filter(([,a])=>a.length)),dosya_sayisi:(v.files||[]).length,anamnez:v.anam||"",onceki:prevs};
 if(mod!=="ilk"&&v.ai)o.onceki_degerlendirme={ozet:v.ai.ozet||"",aciliyet:v.ai.aciliyet||undefined,ayirici:(v.ai.ayirici||[]).map(d=>({tani:d.tani,yuzde:d.yuzde})),onceki_ekler:(v.ai.gecmis||[]).slice(-3).map(g=>({tarih:String(g.at||"").slice(0,10),ek:String(g.ek||"").slice(0,600)})).filter(g=>g.ek)};
-if(x.ek)o.ek_bilgi=x.ek;if(x.hedef)o.hedef_tani=x.hedef;return o}
+if(x.ek)o.ek_bilgi=x.ek;if(x.hedef)o.hedef_tani=x.hedef;if(p.quick)o.hizli=true;return o}
 let AIERR_SRV=false;
 async function aiErr(error){AIERR_SRV=false;try{if(ME&&ME.guest&&error&&error.context&&error.context.status===401){let j=null;try{j=await error.context.clone().json()}catch(e){}if(!j||!j.error)return"Misafir modu şu an kapalı. Yönetici: Supabase’de ai-konsult fonksiyonunda “Verify JWT” kapatılmalı."}if(error&&error.context&&error.context.json){const j=await error.context.json();if(j&&j.error){AIERR_SRV=true;return j.error}}}catch(e){}
 const m=(error&&error.message)||"";if(/Failed to send a request|Failed to fetch|NetworkError|Load failed/i.test(m))return"Yapay zeka servisine bağlanılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin; sürerse yöneticiye bildirin.";
@@ -4434,7 +4455,7 @@ startConsult(QP.id)};
 show("quick");quickBanner()}
 
 /* ===== v24: kullanım günlüğü (yalnızca pilot sahibi) ===== */
-const MON={days:7,src:"all",tab:"s",q:"",rows:null,err:"",busy:false,hrows:[],herr:"",vz:null,verr:"",trows:null,tbusy:false,herows:null,hebusy:false};
+const MON={days:7,src:"all",tab:"s",q:"",expC:null,rows:null,err:"",busy:false,hrows:[],herr:"",vz:null,verr:"",trows:null,tbusy:false,herows:null,hebusy:false};
 const HTUR={ai:"Yapay zeka",istemci:"Uygulama",sistem:"Sistem"};
 const MODN={ilk:"İlk değerlendirme",ek:"Yeni bilgiyle güncelleme",tetkik:"Tetkik planı",tedavi:"Tedavi yaklaşımı"};
 const STN={ok:"Başarılı",blocked:"Engellendi",limit:"Sınır doldu",error:"Hata"};
@@ -4483,16 +4504,39 @@ MON.hebusy=false;monDraw()}
 function monGroups(rows){const m=new Map();rows.forEach(r=>{const k=monKey(r);let g=m.get(k);if(!g){g={k,kind:r.kind,title:r.kind==="guest"?"Misafir":(r.user_name||"Kullanıcı"),sub:r.kind==="guest"?"":(r.clinic_name||""),ip:r.ip,loc:monLoc(r),isp:r.isp,n:0,ok:0,bad:0,up:0,dn:0,last:r.created_at,ms:0};m.set(k,g)}
 g.n++;if(r.status==="ok"){g.ok++;g.ms+=r.ms||0}else g.bad++;if(r.puan>0)g.up++;if(r.puan<0)g.dn++;if(r.created_at>g.last)g.last=r.created_at;if(!g.loc)g.loc=monLoc(r)});
 return [...m.values()].sort((a,b)=>String(b.last).localeCompare(String(a.last)))}
+/* v20: klinik → üye hiyerarşisi + hızlı/hasta kaydı sınıflandırması (tek, sade "Kullanıcılar" sekmesi) */
+function monClinicGroups(rows){const clinics=new Map();
+rows.forEach(r=>{const ck=r.kind==="guest"?"__guest__":(r.clinic_name||"Klinik adı yok");let cg=clinics.get(ck);
+if(!cg){cg={ck,title:r.kind==="guest"?"Misafirler":ck,isGuest:r.kind==="guest",members:new Map(),n:0,ok:0,bad:0,hizli:0,normal:0,up:0,dn:0,last:r.created_at};clinics.set(ck,cg)}
+const mk=monKey(r);let mg=cg.members.get(mk);
+if(!mg){mg={k:mk,kind:r.kind,title:r.kind==="guest"?"Misafir":(r.user_name||"Kullanıcı"),ip:r.ip,loc:monLoc(r),isp:r.isp,n:0,ok:0,bad:0,hizli:0,normal:0,up:0,dn:0,last:r.created_at};cg.members.set(mk,mg)}
+[cg,mg].forEach(g=>{g.n++;if(r.status==="ok")g.ok++;else g.bad++;if(r.hizli)g.hizli++;else g.normal++;if(r.created_at>g.last)g.last=r.created_at});
+if(r.puan>0){cg.up++;mg.up++}if(r.puan<0){cg.dn++;mg.dn++}if(!mg.loc)mg.loc=monLoc(r)});
+return [...clinics.values()].map(cg=>({...cg,members:[...cg.members.values()].sort((a,b)=>String(b.last).localeCompare(String(a.last)))})).sort((a,b)=>String(b.last).localeCompare(String(a.last)))}
+function monRecRow(r){return `<button type="button" class="li mrow" data-id="${esc(r.id)}"><div><b>${esc(monWho(r))} <span class="pill st-${esc(r.status)}">${esc(STN[r.status]||r.status)}</span>${r.hizli?' <span class="pill mz-pn">Hızlı konsültasyon</span>':""}${monRate(r)}</b><span class="sub">${esc(monTs(r.created_at))} · ${esc(MODN[r.mod]||r.mod||"")} · ${esc(r.species||"?")}${r.kind==="guest"&&r.ip?" · IP "+esc(r.ip):""}${monLoc(r)?" · "+esc(monLoc(r)):""}</span>${Array.isArray(r.bulgular)&&r.bulgular.length?`<span class="sub mb">Bulgular: ${esc(r.bulgular.slice(0,6).join(", "))}${r.bulgular.length>6?" …":""}</span>`:""}${r.ilk_tani?`<span class="sub"><b style="display:inline">${esc(r.ilk_tani)}</b>${r.ilk_yuzde!=null?" %"+esc(r.ilk_yuzde):""}${r.aciliyet==="acil"?" · acil":""}</span>`:""}${r.error?`<span class="sub merr">${esc(r.error)}</span>`:""}</div><span class="mgo" aria-hidden="true">›</span></button>`}
+function monUsers(c,rows){const CG=monClinicGroups(rows),q=MON.q;let sel=null,selClinic=null;
+if(q)for(const cg of CG){const m=cg.members.find(x=>x.k===q);if(m){sel=m;selClinic=cg;break}}
+if(sel){const L=rows.filter(r=>monKey(r)===q);
+c.innerHTML=`<div class="card" style="padding:10px 14px"><button class="btn s sm" id="mon-back" type="button">‹ ${esc(selClinic.isGuest?"Misafirler":selClinic.title)}</button></div>
+<div class="card"><h3 class="h0">${esc(sel.title)}${selClinic.isGuest?"":" · "+esc(selClinic.title)}</h3><p class="sub">${esc(sel.n)} istek · ${esc(sel.ok)} başarılı${sel.bad?" · "+esc(sel.bad)+" engellenen/hata":""} · ${esc(sel.hizli)} hızlı konsültasyon, ${esc(sel.normal)} hasta kaydıyla${sel.up||sel.dn?" · "+(sel.up?"👍"+sel.up:"")+(sel.dn?" 👎"+sel.dn:""):""} · son: ${esc(monTs(sel.last))}</p>
+<p class="sub">${esc([sel.ip&&sel.kind==="guest"?"IP "+sel.ip:"",sel.loc,sel.isp].filter(Boolean).join(" · ")||"Konum bilinmiyor")}</p></div>
+<div class="card"><h3 class="h0">Kayıtlar (${L.length})</h3>${L.slice(0,300).map(monRecRow).join("")}${L.length>300?'<p class="sub">İlk 300 kayıt gösteriliyor. Daha fazlası için CSV indirin.</p>':""}</div>`;
+$("#mon-back").onclick=()=>{MON.q="";monDraw()};
+c.onclick=e=>{const t=e.target.closest("[data-id]");if(t)monDetail(t.dataset.id)};return}
+const expC=MON.expC;
+c.innerHTML=`<div class="card"><h3 class="h0">Klinikler (${CG.length})</h3>${CG.map(cg=>`<button type="button" class="li mrow" data-c="${esc(cg.ck)}"><div><b>${esc(cg.title)}${cg.up||cg.dn?" "+(cg.up?"👍"+cg.up:"")+(cg.dn?" 👎"+cg.dn:""):""}</b><span class="sub">${esc(cg.members.size)} ${cg.isGuest?"misafir":"üye"} · ${esc(cg.n)} istek · ${esc(cg.ok)} başarılı${cg.bad?" · "+esc(cg.bad)+" engellenen/hata":""} · ${esc(cg.hizli)} hızlı, ${esc(cg.normal)} hasta kaydı · son: ${esc(monTs(cg.last))}</span></div><span class="mgo" aria-hidden="true">${expC===cg.ck?"⌄":"›"}</span></button>${expC===cg.ck?`<div style="padding:0 0 4px 18px">${cg.members.map(m=>`<button type="button" class="li mrow" data-g="${esc(m.k)}" style="border-left:2px solid var(--bar)"><div><b>${esc(m.title)}${m.up||m.dn?" "+(m.up?"👍"+m.up:"")+(m.dn?" 👎"+m.dn:""):""}</b><span class="sub">${esc(m.n)} istek · ${esc(m.ok)} başarılı${m.bad?" · "+esc(m.bad)+" engellenen/hata":""} · ${esc(m.hizli)} hızlı, ${esc(m.normal)} hasta kaydı · son: ${esc(monTs(m.last))}</span><span class="sub">${esc([m.ip&&m.kind==="guest"?"IP "+m.ip:"",m.loc,m.isp].filter(Boolean).join(" · ")||"Konum bilinmiyor")}</span></div><span class="mgo" aria-hidden="true">›</span></button>`).join("")}</div>`:""}`).join("")}</div>`;
+c.onclick=e=>{const g=e.target.closest("[data-g]");if(g){MON.q=g.dataset.g;monDraw();window.scrollTo({top:0});return}
+const cc=e.target.closest("[data-c]");if(cc){MON.expC=MON.expC===cc.dataset.c?null:cc.dataset.c;monDraw()}}}
 function monDraw(){const bx=$("#mon-b");if(!bx)return;
 if(MON.err){bx.innerHTML='<div class="card"><div class="alert"></div></div>';bx.querySelector(".alert").textContent=MON.err;return}
 const all=MON.src==="test"?(MON.trows||[]):(MON.rows||[]),rows=MON.src==="test"?all:all.filter(r=>MON.src==="all"||r.kind===MON.src);
 const okn=rows.filter(r=>r.status==="ok").length,badn=rows.length-okn,gu=new Set(rows.filter(r=>r.kind==="guest").map(r=>r.ip||r.guest_key)).size,up=rows.filter(r=>r.puan>0).length,dn=rows.filter(r=>r.puan<0).length;
 const oks=rows.filter(r=>r.status==="ok"&&r.ms),avg=oks.length?Math.round(oks.reduce((a,r)=>a+r.ms,0)/oks.length/100)/10:0;
 const VZ=MON.vz||{},st=[["Ziyaretçi",VZ.tekil!=null?VZ.tekil:"-"],["Toplam istek",rows.length],["Başarılı",okn],["Engellenen / hata",badn],["Farklı misafir (IP)",gu],["Memnuniyet",up+dn?`👍 ${up} · 👎 ${dn}`:"Oy yok"],["Ort. yanıt süresi",avg?avg+" sn":"-"]];
-const hn=MON.src==="test"?(MON.herows||[]).length:(MON.hrows||[]).length,tabs=[["s","Özet"],["z","Ziyaretçiler"],["h","Hatalar"+(hn?" ("+hn+")":"")],["e","Etkinlik"],["u","Kullanıcılar"],["k","Kayıtlar"],["m","Memnuniyet"],["y","Yönetim"]];
+const hn=MON.src==="test"?(MON.herows||[]).length:(MON.hrows||[]).length,tabs=[["s","Özet"],["z","Ziyaretçiler"],["h","Hatalar"+(hn?" ("+hn+")":"")],["e","Etkinlik"],["u","Kullanıcılar"],["m","Memnuniyet"],["y","Yönetim"]];
 bx.innerHTML=`${MON.src==="test"?'<div class="card" style="background:#fff8e8;border-color:#f0dca0"><b>🧪 Test denemeleri</b><p class="sub" style="margin-top:4px">Bunlar gerçek kullanıcı değil, uygulamayı sınarken bilgisayardan gönderilen deneme istekleridir (teknik imzasından otomatik ayrıldı). Diğer sekmelerdeki sayılara hiç dahil edilmez.</p></div>':""}${MON.tab==="z"?"":`<div class="stats5 mon-st mz-kpi">${st.map(([l,v],i)=>`<div class="stat" style="--sc:${MZC[i%MZC.length]}"><div><b${String(v).length>7?' style="font-size:18px"':""}>${esc(v)}</b><span>${esc(l)}</span></div></div>`).join("")}</div>`}
 <div class="seg" id="mon-t">${tabs.map(([k,l])=>`<button type="button" class="chip" data-t="${k}" aria-pressed="${MON.tab===k}">${l}${k==="h"&&HN>0?'<i class="nbadge in">'+HN+"</i>":""}</button>`).join("")}</div><div id="mon-c"></div>`;
-$("#mon-t").onclick=e=>{const t=e.target.closest("[data-t]");if(!t)return;MON.tab=t.dataset.t;if(MON.tab!=="k")MON.q="";if(MON.tab==="h"){hataSeenSet();if(MON.src==="test"&&MON.herows==null){monLoadTestHata();return}}monDraw()};
+$("#mon-t").onclick=e=>{const t=e.target.closest("[data-t]");if(!t)return;if(MON.tab!==t.dataset.t){MON.q="";MON.expC=null}MON.tab=t.dataset.t;if(MON.tab==="h"){hataSeenSet();if(MON.src==="test"&&MON.herows==null){monLoadTestHata();return}}monDraw()};
 const c=$("#mon-c");
 if(!rows.length&&MON.tab!=="h"&&MON.tab!=="y"&&MON.tab!=="z"&&MON.tab!=="s"&&MON.tab!=="e"){c.innerHTML='<div class="card"><div class="empty">Bu dönemde kayıt yok. Arkadaşlarınız kullanmaya başlayınca burada görünür.</div></div>';monFoot(c);return}
 if(MON.tab==="s"){monOzet(c,rows)}
@@ -4500,14 +4544,7 @@ else if(MON.tab==="z"){monZiyaret(c)}
 else if(MON.tab==="h"){monHata(c)}
 else if(MON.tab==="y"){monYon(c)}
 else if(MON.tab==="e"){monEtk(c)}
-else if(MON.tab==="u"){const G=monGroups(rows);
-c.innerHTML=`<div class="card"><h3 class="h0">Kim ne kadar kullanıyor</h3>${G.map((g,i)=>`<button type="button" class="li mrow" data-g="${i}"><div><b>${esc(g.title)}${g.sub?' <span class="sub" style="display:inline">· '+esc(g.sub)+"</span>":""}${g.up||g.dn?" "+(g.up?"👍"+g.up:"")+(g.dn?" 👎"+g.dn:""):""}</b><span class="sub">${esc(g.n)} istek · ${esc(g.ok)} başarılı${g.bad?" · "+esc(g.bad)+" engellenen/hata":""} · son: ${esc(monTs(g.last))}</span><span class="sub">${esc([g.ip&&g.kind==="guest"?"IP "+g.ip:"",g.loc,g.isp].filter(Boolean).join(" · ")||"Konum bilinmiyor")}</span></div><span class="mgo" aria-hidden="true">›</span></button>`).join("")}</div>`;
-c.onclick=e=>{const t=e.target.closest("[data-g]");if(!t)return;MON.q=G[+t.dataset.g].k;MON.tab="k";monDraw();window.scrollTo({top:0})}}
-else if(MON.tab==="k"){const q=MON.q,L=q?rows.filter(r=>monKey(r)===q):rows;
-c.innerHTML=`${q?`<div class="card" style="padding:10px 14px"><span class="sub" style="display:inline">Süzgeç etkin:</span> <b>${esc(L.length?monWho(L[0])+(L[0].kind==="guest"&&L[0].ip?" · "+L[0].ip:""):"")}</b> <button class="btn s sm" id="mon-x" type="button">Süzgeci kaldır</button></div>`:""}
-<div class="card"><h3 class="h0">Kayıtlar (${L.length})</h3>${L.slice(0,300).map(r=>`<button type="button" class="li mrow" data-id="${esc(r.id)}"><div><b>${esc(monWho(r))} <span class="pill st-${esc(r.status)}">${esc(STN[r.status]||r.status)}</span>${monRate(r)}</b><span class="sub">${esc(monTs(r.created_at))} · ${esc(MODN[r.mod]||r.mod||"")} · ${esc(r.species||"?")}${r.kind==="guest"&&r.ip?" · IP "+esc(r.ip):""}${monLoc(r)?" · "+esc(monLoc(r)):""}</span>${Array.isArray(r.bulgular)&&r.bulgular.length?`<span class="sub mb">Bulgular: ${esc(r.bulgular.slice(0,6).join(", "))}${r.bulgular.length>6?" …":""}</span>`:""}${r.ilk_tani?`<span class="sub"><b style="display:inline">${esc(r.ilk_tani)}</b>${r.ilk_yuzde!=null?" %"+esc(r.ilk_yuzde):""}${r.aciliyet==="acil"?" · acil":""}</span>`:""}${r.error?`<span class="sub merr">${esc(r.error)}</span>`:""}</div><span class="mgo" aria-hidden="true">›</span></button>`).join("")}${L.length>300?'<p class="sub">İlk 300 kayıt gösteriliyor. Daha fazlası için CSV indirin.</p>':""}</div>`;
-const x=$("#mon-x");if(x)x.onclick=()=>{MON.q="";monDraw()};
-c.onclick=e=>{const t=e.target.closest("[data-id]");if(t)monDetail(t.dataset.id)}}
+else if(MON.tab==="u"){monUsers(c,rows)}
 else{const R=rows.filter(r=>r.puan),okn2=rows.filter(r=>r.status==="ok").length;
 c.innerHTML=`<div class="card"><h3 class="h0">Memnuniyet</h3><p class="lead">Başarılı ${esc(okn2)} sonuçtan ${esc(R.length)} tanesine oy verildi (${okn2?Math.round(R.length/okn2*100):0}%). Yararlı: ${rows.filter(r=>r.puan>0).length}, yararsız: ${rows.filter(r=>r.puan<0).length}.</p>${R.map(r=>`<button type="button" class="li mrow" data-id="${esc(r.id)}"><div><b>${r.puan>0?"👍":"👎"} ${esc(monWho(r))}</b><span class="sub">${esc(monTs(r.puan_at||r.created_at))}${r.ilk_tani?" · "+esc(r.ilk_tani):""}</span>${r.yorum?`<span class="sub mb" style="color:var(--ink)">${esc(r.yorum)}</span>`:""}</div><span class="mgo" aria-hidden="true">›</span></button>`).join("")||'<div class="empty">Henüz oy veren yok.</div>'}</div>
 <div class="card"><h3 class="h0">Serbest geri bildirim (hata, öneri, soru)</h3><p class="lead">Klinik hesaplarından gelen yazılı notlar Geri bildirim sayfasında görünür.</p><button class="btn s" id="mon-fb" type="button">Geri bildirim sayfasını aç</button></div>`;

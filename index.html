@@ -3606,8 +3606,9 @@ const TPL=["Şikayet süresi","İştah ve su tüketimi","Beslenme","Aşı ve par
 const NOTE_AI='Şu an kullanılamıyor: yapay zeka PDF ve görselleri okuyamıyor. Yüklediğiniz dosya yalnızca kayıt olarak saklanır, yapay zekaya gönderilmez. Sonuçları ve yorumunuzu yazarak girin.';
 const NOTE_LAB_AI='Yüklediğiniz tahlil fotoğrafı veya PDF\u2019i yapay zeka okuyup “Diğer tahlil” listesine otomatik ekler; eklenen değerleri mutlaka kontrol edip gerekirse düzeltin. Cihazdan çıkan PDF\u2019ler doğrudan içindeki yazıdan, taranmış/fotoğraflı belgeler görsel olarak okunur. Net ve düz çekilmiş bir fotoğraf en iyi sonucu verir. (Röntgen, USG, EKG gibi görüntüleme dosyaları ve fotoğraflar hâlâ yapay zekaya gönderilmez.)';
 async function tahlilErr(error){try{if(error&&error.context&&error.context.json){const j=await error.context.json();if(j&&j.error)return j.error}}catch(e){}return(error&&error.message)||"sunucu hatası"}
-async function tahlilOkuGonder(body){try{const {data,error}=await sb.functions.invoke("tahlil-oku",{body});if(error)throw new Error(await tahlilErr(error));if(data&&data.error)throw new Error(data.error);
+async function tahlilOkuGonder(body,sink){try{const {data,error}=await sb.functions.invoke("tahlil-oku",{body});if(error)throw new Error(await tahlilErr(error));if(data&&data.error)throw new Error(data.error);
 const items=(data&&data.items)||[];if(!items.length){toast("Belgede okunabilir bir değer bulunamadı. Değerleri elle girebilirsiniz.");return}
+if(sink){sink(items,data.belirsiz);return}
 let eklenen=0,atlanan=0;const yeniIdx=[];
 items.forEach(it=>{if(C.xlabs.length<80){yeniIdx.push(C.xlabs.length);C.xlabs.push({ad:it.ad,deger:it.deger,birim:it.birim,yeni:true});eklenen++}else atlanan++});
 drawXl();draftSave();
@@ -3621,24 +3622,24 @@ let PDFJS_LOADING=null;
 function loadPdfJs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(PDFJS_LOADING)return PDFJS_LOADING;
 PDFJS_LOADING=import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.189/pdf.min.mjs").then(m=>{const lib=m.default||m;lib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.189/pdf.worker.min.mjs";window.pdfjsLib=lib;return lib});
 return PDFJS_LOADING}
-async function tahlilOkuPdf(f){toast("PDF inceleniyor…");
+async function tahlilOkuPdf(f,sink){toast("PDF inceleniyor…");
 try{const buf=await f.arrayBuffer();const lib=await loadPdfJs();const doc=await lib.getDocument({data:buf}).promise;
 let text="";const n=Math.min(doc.numPages,3);
 for(let i=1;i<=n;i++){const page=await doc.getPage(i);const tc=await page.getTextContent();text+=tc.items.map(it=>it.str).join(" ")+"\n"}
 text=text.replace(/\s+/g," ").trim();
-if(text.length>40){await tahlilOkuGonder({text:text.slice(0,8000)});return}
+if(text.length>40){await tahlilOkuGonder({text:text.slice(0,8000)},sink);return}
 toast("PDF\u2019de yazı katmanı bulunamadı, sayfa(lar) görsel olarak okunuyor…");
 const imgs=[];
 for(let i=1;i<=n;i++){const page=await doc.getPage(i),vp1=page.getViewport({scale:1}),scale=Math.min(3,1800/Math.max(vp1.width,vp1.height)),vp=page.getViewport({scale});
 const cv=document.createElement("canvas");cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);
 await page.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;
 imgs.push(cv.toDataURL("image/jpeg",.87))}
-await tahlilOkuGonder({images:imgs})}
+await tahlilOkuGonder({images:imgs},sink)}
 catch(e){toast("PDF okunamadı: "+((e&&e.message)||"bilinmeyen hata")+". Fotoğraf olarak yüklemeyi deneyin veya değerleri elle girin.")}}
-function tahlilOkuFoto(f){if(f.type==="application/pdf"){tahlilOkuPdf(f);return}
+function tahlilOkuFoto(f,sink){if(f.type==="application/pdf"){tahlilOkuPdf(f,sink);return}
 if(!f.type||!f.type.startsWith("image/")){toast("Bu dosya türü okunamıyor. Fotoğraf veya PDF yükleyin, ya da değerleri elle girin.");return}
 toast("Tahlil fotoğrafı okunuyor…");
-shrinkHi(f,d=>{if(!d){toast("Fotoğraf okunamadı.");return}tahlilOkuGonder({images:[d]})})}
+shrinkHi(f,d=>{if(!d){toast("Fotoğraf okunamadı.");return}tahlilOkuGonder({images:[d]},sink)})}
 let QP=null,DRAFT_T=0;
 const detPh=s=>{const g=(SYMG.find(x=>x[1].includes(s))||[])[0];return g==="Deri ve tüy"?"Yeri, görünümü, ne zamandır (ör. karın ve kasıkta, kızarık, 2 hafta)":g==="Kulak"?"Hangi kulak, akıntının rengi ve kokusu, süre":g==="Göz"?"Hangi göz, akıntı, ne zamandır":g==="Sindirim"?"Sıklığı, içeriği (kanlı, safralı…), süre":g==="Kas-iskelet"?"Hangi bacak, ne zaman başladı, derecesi":"Yeri, süresi, şiddeti (isteğe bağlı)"};
 function startConsult(id,vid){if(!can("consult")){toast("Asistan rolü konsültasyon başlatamaz.");return}
@@ -3854,7 +3855,10 @@ return `<div class="dxc ${i?"":"first"}" style="--dc:${pal(i)}"><div class="dxc-
 ${(d.destekleyen||[]).length?`<div class="tgs"><small>Destekleyen</small><span class="tgc">${d.destekleyen.map(t=>`<span class="tg y">${esc(t)}</span>`).join("")}</span></div>`:""}${(d.celisen||[]).length?`<div class="tgs"><small>Uymayan</small><span class="tgc">${d.celisen.map(t=>`<span class="tg n">${esc(t)}</span>`).join("")}</span></div>`:""}
 ${(d.dogrulayan||[]).length?`<p class="tagx" style="margin-top:8px">Doğrulamak için</p><ul class="ul dx-t y">${d.dogrulayan.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}${(d.eleyen||[]).length?`<p class="tagx" style="margin-top:8px">Dışlamak için</p><ul class="ul dx-t n">${d.eleyen.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}${!(d.dogrulayan||[]).length&&!(d.eleyen||[]).length&&(d.testler||[]).length?`<p class="tagx" style="margin-top:8px">Doğrulayan veya eleyen tetkikler</p><ul class="ul">${d.testler.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}${cA?`<button class="link dx-td" type="button" data-tx="${esc(d.tani)}">Bu tanı için tedavi yaklaşımını göster</button>`:""}</details>`:""}</div>`}
 const LI=a=>(a||[]).map(t=>`<li>${esc(t)}</li>`).join("");
-function renderResult(p,v){RES={p,v,err:RES&&RES.v===v?RES.err:null};if(p.quick)quickSave(p);const b=$("#v-res"),a=v.ai,err=RES.err;
+function drawRl(){const el=$("#rl-xl");if(!el)return;el.innerHTML=(RES.rl||[]).map((x,i)=>`<div class="xlr${x.yeni?" xlr-new":""}">${x.yeni?'<span class="xl-tag">AI okudu, kontrol edin</span>':""}<input class="xn" data-i="${i}" placeholder="Tahlil adı" maxlength="40" value="${esc(x.ad)}" aria-label="Tahlil adı"><input class="xv" data-i="${i}" type="text" inputmode="decimal" placeholder="Değer" value="${esc(x.deger)}" aria-label="Değer"><input class="xu" data-i="${i}" placeholder="Birim" maxlength="12" value="${esc(x.birim)}" aria-label="Birim"><button type="button" class="ib" data-i="${i}" aria-label="Kaldır">✕</button></div>`).join("");
+el.querySelectorAll("input").forEach(e=>e.oninput=()=>{const x=RES.rl[+e.dataset.i];x[e.classList.contains("xn")?"ad":e.classList.contains("xv")?"deger":"birim"]=e.value;x.yeni=false});
+el.querySelectorAll("button").forEach(b=>b.onclick=()=>{RES.rl.splice(+b.dataset.i,1);drawRl()})}
+function renderResult(p,v){RES={p,v,err:RES&&RES.v===v?RES.err:null,rl:RES&&RES.v===v?RES.rl:[]};if(p.quick)quickSave(p);const b=$("#v-res"),a=v.ai,err=RES.err;
 const canAI=ME.role==="Veteriner Hekim"||ME.role==="Yönetici"||!!ME.guest;
 let h=`<div class="rtop"><button class="link" id="r-back" type="button">← ${p.quick?"Hızlı konsültasyon":esc(p.name)+" profili"}</button>${can("consult")||ME.guest?'<button class="btn s" id="r-edit" type="button">✎ Girişleri düzenle</button>':""}</div><div class="ph"><b>Vet Konsültasyon</b><br>Yapay Zeka Konsültasyon Raporu, ${fmtDate(v.date)}, Hekim: ${esc(v.by||ME.name)}</div>
 <div class="cinf">${avHtml(p,"sm")}<div><b>${esc(p.quick?"Hızlı konsültasyon":p.name)} <span class="sub" style="display:inline">· ${esc(fmtDate(v.date))}${v.edited?" · düzenlendi "+esc(fmtDate(v.edited)):""}</span></b><small>${esc(info(p))}</small></div></div>
@@ -3870,6 +3874,7 @@ ${(a.atlanmamasi_gerekenler||[]).length?`<div class="card warn"><h3 class="h0">A
 if(canAI){const TURL={anamnez:"Anamnez",muayene:"Muayene",tahlil:"Tahlil",goruntuleme:"Görüntüleme",diger:"Bilgi"},more=(a.daha_fazla_bilgi&&a.daha_fazla_bilgi.length)?a.daha_fazla_bilgi:(a.eksik_veri||[]).map(x=>({tur:"diger",ne:x,neden:""})),qq=a.takip_sorulari||[];
 h+=`<div class="card" id="r-act"><h3 class="h0">Sonraki adım</h3><div class="nxt2"><button class="nxt aibtn" id="r-tt" type="button"><b>Tetkik planı</b><span>Hangi tetkikler yapılsın?</span></button><button class="nxt aibtn" id="r-td" type="button"><b>Tedavi yaklaşımı</b><span>En olası tanı için genel plan</span></button></div>
 <details class="ask-c" id="r-ask"><summary><b>Yeni sonuç veya bilgi ekle</b><span class="sub">isteğe bağlı, tanıyı netleştirir</span></summary><div class="ask-b">
+<div class="lgrp" style="margin-bottom:12px"><div class="lgrp-h"><b>Tahlil fotoğrafı veya PDF yükle</b><span class="sub">yeni gelen tahlil sonucunu buradan ekleyin, yapay zeka otomatik okur</span></div><div class="optb"><button class="btn s" id="rl-add" type="button">Tahlil yükle</button></div><input id="rl-file" type="file" accept="image/*,.pdf" hidden><div id="rl-xl"></div></div>
 ${more.length?`<p class="lead">Elinizde olanları yazın, olmayanları boş bırakın.</p>`:""}
 ${more.map((d,i)=>`<div class="ask"><span class="pill tk-${esc(d.tur)}">${TURL[d.tur]||"Bilgi"}</span><div><b>${esc(d.ne)}</b>${d.neden?`<small>${esc(d.neden)}</small>`:""}<input id="am${i}" data-q="${esc(d.ne)}" maxlength="200" placeholder="Sonuç veya bilgi"></div></div>`).join("")}
 ${qq.map((q,i)=>`<div class="ask"><span class="pill">Soru</span><div><b>${esc(q)}</b><input id="qa${i}" data-q="${esc(q)}" maxlength="200" placeholder="Yanıtınız"></div></div>`).join("")}
@@ -3887,7 +3892,16 @@ b.innerHTML=h;
 $("#r-back").onclick=()=>p.quick?GO.quick():openPatient(p.id);$("#r-edit")&&($("#r-edit").onclick=()=>startConsult(p.id,v.id));if($("#qs-b"))$("#qs-b").onclick=()=>{const n=$("#qs-n").value.trim();if(!n){toast("Hasta adını yazın.");$("#qs-n").focus();return}p.id=uid();p.proto=protoOf(p.id);p.name=n;p.quick=false;P.push(p);QP=null;quickClear();store();toast("Hasta olarak kaydedildi.");openResult(p.id,v.id)};
 if(canAI){$("#r-tt").onclick=()=>runAI(p,v,"tetkik",{});$("#r-td").onclick=()=>runAI(p,v,"tedavi",{hedef:(a.ayirici[0]||{}).tani});
 b.querySelectorAll(".dx-td").forEach(x=>x.onclick=()=>runAI(p,v,"tedavi",{hedef:x.dataset.tx}));
-const reeval=()=>{const qs=[...b.querySelectorAll("#r-ask [data-q]")],qa=qs.filter(i=>i.value.trim()).map(i=>"Soru: "+i.dataset.q+" Yanıt: "+i.value.trim()),t=($("#r-ekt")||{value:""}).value.trim(),g=($("#r-gor")||{value:""}).value.trim(),txt=[...qa,t,g?("Görüntüleme (röntgen/USG/EKG) bulgusu: "+g):""].filter(Boolean).join("\n").slice(0,1500);if(!txt){toast("Yanıtlarınızı veya ek bilginizi yazın.");return}if(vkGuard([...qs.map(i=>["Yanıt",i.value]),["Ek bilgi",t],["Görüntüleme bulgusu",g]]))return;runAI(p,v,"ek",{ek:txt})};$("#r-ekb").onclick=reeval}
+drawRl();
+if($("#rl-add"))$("#rl-add").onclick=()=>$("#rl-file").click();
+if($("#rl-file"))$("#rl-file").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;tahlilOkuFoto(f,(items,belirsiz)=>{items.forEach(it=>{if((RES.rl||[]).length<80)RES.rl.push({ad:it.ad,deger:it.deger,birim:it.birim,yeni:true})});drawRl();let msg=items.length+" değer okunup aşağıya eklendi (sarı ile işaretli). Kontrol edip \u201cYeniden değerlendir\u201de basın.";if(belirsiz)msg+=" Bazı değerlerden emin olunamadı, özellikle onları kontrol edin.";toast(msg)})};
+const reeval=()=>{const qs=[...b.querySelectorAll("#r-ask [data-q]")],qa=qs.filter(i=>i.value.trim()).map(i=>"Soru: "+i.dataset.q+" Yanıt: "+i.value.trim()),t=($("#r-ekt")||{value:""}).value.trim(),g=($("#r-gor")||{value:""}).value.trim();
+let labAdded=0;(RES.rl||[]).forEach(x=>{const raw=(x.deger||"").trim(),m=raw.match(/^([<>])\s*/),d=parseFloat((m?raw.slice(m[0].length):raw).replace(",","."));if(x.ad.trim()&&!isNaN(d)){const ad=x.ad.trim()+(m?" ("+m[1]+")":"");v.labs=v.labs||{};v.labs["~"+ad+(x.birim.trim()?" ("+x.birim.trim()+")":"")]=d;labAdded++}});
+const txt=[...qa,t,g?("Görüntüleme (röntgen/USG/EKG) bulgusu: "+g):""].filter(Boolean).join("\n").slice(0,1500);
+if(!txt&&!labAdded){toast("Yanıtlarınızı, ek bilginizi yazın veya bir tahlil dosyası yükleyin.");return}
+if(vkGuard([...qs.map(i=>["Yanıt",i.value]),["Ek bilgi",t],["Görüntüleme bulgusu",g]]))return;
+if(labAdded){RES.rl=[];store()}
+runAI(p,v,"ek",{ek:txt||(labAdded+" yeni tahlil değeri eklendi.")})};$("#r-ekb").onclick=reeval}
 const save=()=>{if(vkGuard([["Nihai tanı",$("#fd").value],["Not",$("#cn").value]]))return false;v.final=$("#fd").value.trim();v.note=$("#cn").value.trim();v.next=$("#kt").value;store();return true};
 if($("#vdel"))$("#vdel").onclick=()=>{if(confirm("Bu konsültasyon kalıcı olarak silinsin mi?")){p.visits=p.visits.filter(x=>x!==v);store();toast("Konsültasyon silindi.");if(p.quick){quickClear();GO.quick()}else openPatient(p.id)}};$("#cns").onclick=()=>{if(!save())return;toast("Not kaydedildi.")};$("#prn").onclick=()=>window.print();if($("#pro"))$("#pro").onclick=()=>{if(!save())return;ownerPrint(p,v)};$("#cpy").onclick=()=>{if(!save())return;const t=summaryText(p,v);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Özet kopyalandı.")).catch(()=>{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Özet kopyalandı.")}catch(e){toast("Kopyalanamadı.")}ta.remove()})};
 aiFeedback(v)}
@@ -4244,6 +4258,8 @@ window.addEventListener("online",()=>{if(dirty){retry=0;setTimeout(syncRun,500)}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&dirty){retry=0;setTimeout(syncRun,200)}});
 window.addEventListener("beforeunload",e=>{if(syncing||dirty){e.preventDefault();e.returnValue=""}});
 window.syncNow=async()=>{store();while(syncing||dirty)await new Promise(r=>setTimeout(r,30))};
+/* eski cihazlarda hâlâ takılı kalmış olabilecek service worker'ları (PWA kaldırılmadan önceki sürümlerden) her sayfa açılışında hemen güncellemeye zorla; yeni kayıt yoksa hiçbir şey yapmaz, zararsızdır */
+if("serviceWorker" in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.update().catch(()=>{}))).catch(()=>{});
 
 /* giriş ve çıkış */
 function clock(){const f=()=>$("#clock").textContent=ldt(new Date());f();if(!window.__c)window.__c=setInterval(f,30000)}
@@ -4378,7 +4394,7 @@ bx.onchange=async e=>{const t=e.target.closest('select[data-act="role"]');if(!t)
 try{await admCall({action:"update_user",clinic_id:ADM.clinic,user_id:t.dataset.id,role:t.value});toast("Rol güncellendi.")}catch(er){toast(er.message)}admLoad()}}
 
 /* sürüm, güncelleme bandı, bağlantı durumu, başlarken rehberi */
-const APP_VER="pilot-v2612171520";
+const APP_VER="pilot-v2612171553";
 function hardReload(){const ps=[];if(navigator.serviceWorker)ps.push(navigator.serviceWorker.getRegistrations().then(r=>Promise.all(r.map(x=>x.unregister()))));if(window.caches)ps.push(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))));return Promise.all(ps).catch(()=>{}).then(()=>location.replace(location.pathname+"?t="+Date.now()))}
 let updShown=false,lastChk=0,updCand=null,updCandAt=0;
 function showUpd(){if(updShown)return;updShown=true;$("#upd").hidden=false}

@@ -4217,21 +4217,31 @@ if(files.length){const {data}=await sb.storage.from("media").createSignedUrls(fi
 LAST=snap(toRows());dirty=false;
 if(recovered){dirty=true;setTimeout(syncRun,300);try{toast("Önceki oturumda sunucuya kaydedilememiş bir kayıt bulundu, yeniden gönderiliyor.")}catch(e){}}}
 async function doSync(){if(ME&&ME.guest)return;
+let pendingImg=false;
 for(const p of P)for(const f of [...(p.media||[]),...p.visits.flatMap(v=>v.files||[])]){
-if(f.img&&f.img.startsWith("data:")&&!f.path&&!f.sample){f.id=f.id||uid();const path=CLINIC+"/"+p.id+"/"+f.id+".jpg",blob=await (await fetch(f.img)).blob();
-const {error}=await sb.storage.from("media").upload(path,blob,{contentType:"image/jpeg",upsert:true});if(error)throw error;f.path=path}}
+if(f.img&&f.img.startsWith("data:")&&!f.path&&!f.sample){
+try{f.id=f.id||uid();const path=CLINIC+"/"+p.id+"/"+f.id+".jpg",blob=await (await fetch(f.img)).blob();
+const {error}=await sb.storage.from("media").upload(path,blob,{contentType:"image/jpeg",upsert:true});if(error)throw error;f.path=path}
+catch(e){pendingImg=true}}}
 const R=toRows(),ord=["patients","visits","media","vaccines"];
-for(const t of ord){const ch=R[t].filter(r=>LAST[t].get(r.id)!==JSON.stringify(r));
+for(const t of ord){const rows=t==="media"?R[t].filter(r=>r.storage_path!=null):R[t];const ch=rows.filter(r=>LAST[t].get(r.id)!==JSON.stringify(r));
 if(ch.length){const {error}=await sb.from(t).upsert(ch);if(error)throw error;ch.forEach(r=>LAST[t].set(r.id,JSON.stringify(r)))}}
 for(const t of [...ord].reverse()){const cur=new Set(R[t].map(r=>r.id)),gone=[...LAST[t].keys()].filter(id=>!cur.has(id));
 if(gone.length){if(t==="media"){const ps=gone.map(id=>{try{return JSON.parse(LAST.media.get(id)).storage_path}catch(e){return null}}).filter(x=>x&&!x.startsWith("sample:"));if(ps.length)await sb.storage.from("media").remove(ps)}
-const {error}=await sb.from(t).delete().in("id",gone);if(error)throw error;gone.forEach(id=>LAST[t].delete(id))}}}
+const {error}=await sb.from(t).delete().in("id",gone);if(error)throw error;gone.forEach(id=>LAST[t].delete(id))}}
+return pendingImg}
 async function syncRun(){if(syncing||!sb||!ME)return;syncing=true;
-try{while(dirty){dirty=false;setSync("saving");await doSync()}retry=0;setSync("ok");try{localStorage.removeItem(cacheKey())}catch(e){}}
-catch(e){dirty=true;setSync("err",e&&e.message);cacheSave(true);retry++;if(retry<=8)setTimeout(syncRun,Math.min(3000*retry,20000));else{vkReport("Kayıt sunucuya yazılamadı: "+((e&&e.message)||"bilinmeyen hata"),"","sync");toast("Kayıt sunucuya yazılamadı: "+((e&&e.message)||"bilinmeyen hata"))}}
+try{let pendingImg=false;while(dirty){dirty=false;setSync("saving");if(await doSync())pendingImg=true}
+if(pendingImg)throw new Error("IMG_PENDING");
+retry=0;setSync("ok");try{localStorage.removeItem(cacheKey())}catch(e){}}
+catch(e){dirty=true;const imgOnly=e&&e.message==="IMG_PENDING",msg=imgOnly?"Bir fotoğraf/dosya sunucuya yüklenemedi; hasta kaydı ve tahlil bilgileri güvende, bağlantı düzelince tekrar denenecek.":"Kayıt sunucuya yazılamadı: "+((e&&e.message)||"bilinmeyen hata");
+setSync("err",imgOnly?"Dosya bekliyor, tekrar denenecek":(e&&e.message));cacheSave(true);retry++;
+if(retry<=8)setTimeout(syncRun,Math.min(3000*retry,20000));
+else{vkReport(msg,"",imgOnly?"sync-img":"sync");toast(msg)}}
 finally{syncing=false}}
 const store=()=>{dirty=true;cacheSave(true);setTimeout(syncRun,60)};
 window.addEventListener("online",()=>{if(dirty){retry=0;setTimeout(syncRun,500)}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&dirty){retry=0;setTimeout(syncRun,200)}});
 window.addEventListener("beforeunload",e=>{if(syncing||dirty){e.preventDefault();e.returnValue=""}});
 window.syncNow=async()=>{store();while(syncing||dirty)await new Promise(r=>setTimeout(r,30))};
 
@@ -4368,11 +4378,11 @@ bx.onchange=async e=>{const t=e.target.closest('select[data-act="role"]');if(!t)
 try{await admCall({action:"update_user",clinic_id:ADM.clinic,user_id:t.dataset.id,role:t.value});toast("Rol güncellendi.")}catch(er){toast(er.message)}admLoad()}}
 
 /* sürüm, güncelleme bandı, bağlantı durumu, başlarken rehberi */
-const APP_VER="pilot-v2612171420";
+const APP_VER="pilot-v2612171520";
 function hardReload(){const ps=[];if(navigator.serviceWorker)ps.push(navigator.serviceWorker.getRegistrations().then(r=>Promise.all(r.map(x=>x.unregister()))));if(window.caches)ps.push(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))));return Promise.all(ps).catch(()=>{}).then(()=>location.replace(location.pathname+"?t="+Date.now()))}
 let updShown=false,lastChk=0,updCand=null,updCandAt=0;
 function showUpd(){if(updShown)return;updShown=true;$("#upd").hidden=false}
-$("#updx").onclick=()=>{$("#upd").hidden=true};$("#updb").onclick=async()=>{try{await syncNow()}catch(e){}hardReload()};
+$("#updx").onclick=()=>{$("#upd").hidden=true};$("#updb").onclick=async()=>{try{await Promise.race([syncNow(),new Promise(r=>setTimeout(r,8000))])}catch(e){}hardReload()};
 async function chkVer(){if(updShown||!/^https?:$/.test(location.protocol)||Date.now()-lastChk<3e5)return;lastChk=Date.now();
 try{const r=await fetch(location.pathname,{cache:"no-store"});const t=await r.text();const m=t.match(/APP_VER\s*=\s*"(pilot-v\d+\w*)"/);
 if(m&&m[1]!==APP_VER){if(updCand===m[1])setTimeout(()=>chkVerConfirm(m[1]),15000);else{updCand=m[1];updCandAt=Date.now();setTimeout(()=>chkVerConfirm(m[1]),15000)}}

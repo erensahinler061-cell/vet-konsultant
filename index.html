@@ -4176,6 +4176,19 @@ const ldt=x=>new Date(x).toLocaleString("tr-TR",{day:"numeric",month:"short",hou
 
 /* kayıt eşitleme durumu */
 let LAST={patients:new Map(),visits:new Map(),media:new Map(),vaccines:new Map()},dirty=false,syncing=false,retry=0;
+/* sunucuya hiç ulaşamadan sekme kapanırsa/yenilenirse veri kaybolmasın diye yerel yedek */
+const cacheKey=()=>"vk_cache_"+((typeof ME!=="undefined"&&ME&&ME.id)||"x");
+function cacheSave(pending){try{localStorage.setItem(cacheKey(),JSON.stringify({rows:toRows(),pending,at:Date.now()}))}catch(e){}}
+function restorePending(){let c;try{c=JSON.parse(localStorage.getItem(cacheKey())||"null")}catch(e){c=null}
+if(!c||!c.pending||!c.rows)return false;
+if(Date.now()-(c.at||0)>7*864e5){try{localStorage.removeItem(cacheKey())}catch(e){}return false}
+try{const local=fromRows(c.rows);
+local.forEach(lp=>{const sp=P.find(x=>x.id===lp.id);
+if(!sp){P.push(lp);return}
+lp.visits.forEach(lv=>{if(!sp.visits.some(v=>v.id===lv.id))sp.visits.push(lv)});
+lp.media.forEach(lf=>{if(!sp.media.some(f=>f.id===lf.id))sp.media.push(lf)});
+lp.vax.forEach(lv=>{if(!sp.vax.some(v=>v.id===lv.id))sp.vax.push(lv)})});
+return true}catch(e){return false}}
 function setSync(k,m){const e=$("#syncst");if(!e)return;e.textContent=k==="saving"?"Kaydediliyor…":k==="ok"?"Kaydedildi":k==="err"?"Kaydedilemedi, tekrar denenecek":"";e.className="sync "+k;e.title=m||""}
 const mrow=(f,pid,vid,dflt)=>{f.id=f.id||uid();return{id:f.id,patient_id:pid,visit_id:vid,modality:f.m,region:f.r||"",taken_on:f.date||dflt,note:f.note||"",findings:f.f||[],file_name:f.n||"dosya",storage_path:f.sample?"sample:"+f.sample:(f.path||null)}};
 function toRows(){const R={patients:[],visits:[],media:[],vaccines:[]},td=localDay();
@@ -4198,9 +4211,11 @@ async function loadAll(){if(ME&&ME.guest)return;const q=(t,o)=>sb.from(t).select
 const [a,b,c,d]=await Promise.all([q("patients","created_at"),q("visits","visit_date"),q("media","created_at"),q("vaccines","created_at")]);
 for(const x of [a,b,c,d])if(x.error)throw x.error;
 P=fromRows({patients:a.data,visits:b.data.sort((x,y)=>(x.visit_date+x.created_at).localeCompare(y.visit_date+y.created_at)),media:c.data,vaccines:d.data});
+const recovered=restorePending();
 const files=P.flatMap(p=>[...p.media,...p.visits.flatMap(v=>v.files)]).filter(f=>f.path);
 if(files.length){const {data}=await sb.storage.from("media").createSignedUrls(files.map(f=>f.path),3600);(data||[]).forEach(s=>{const f=files.find(x=>x.path===s.path);if(f&&s.signedUrl)f.img=s.signedUrl})}
-LAST=snap(toRows());dirty=false}
+LAST=snap(toRows());dirty=false;
+if(recovered){dirty=true;setTimeout(syncRun,300);try{toast("Önceki oturumda sunucuya kaydedilememiş bir kayıt bulundu, yeniden gönderiliyor.")}catch(e){}}}
 async function doSync(){if(ME&&ME.guest)return;
 for(const p of P)for(const f of [...(p.media||[]),...p.visits.flatMap(v=>v.files||[])]){
 if(f.img&&f.img.startsWith("data:")&&!f.path&&!f.sample){f.id=f.id||uid();const path=CLINIC+"/"+p.id+"/"+f.id+".jpg",blob=await (await fetch(f.img)).blob();
@@ -4212,10 +4227,10 @@ for(const t of [...ord].reverse()){const cur=new Set(R[t].map(r=>r.id)),gone=[..
 if(gone.length){if(t==="media"){const ps=gone.map(id=>{try{return JSON.parse(LAST.media.get(id)).storage_path}catch(e){return null}}).filter(x=>x&&!x.startsWith("sample:"));if(ps.length)await sb.storage.from("media").remove(ps)}
 const {error}=await sb.from(t).delete().in("id",gone);if(error)throw error;gone.forEach(id=>LAST[t].delete(id))}}}
 async function syncRun(){if(syncing||!sb||!ME)return;syncing=true;
-try{while(dirty){dirty=false;setSync("saving");await doSync()}retry=0;setSync("ok")}
-catch(e){dirty=true;setSync("err",e&&e.message);retry++;if(retry<=8)setTimeout(syncRun,Math.min(3000*retry,20000));else{vkReport("Kayıt sunucuya yazılamadı: "+((e&&e.message)||"bilinmeyen hata"),"","sync");toast("Kayıt sunucuya yazılamadı: "+((e&&e.message)||"bilinmeyen hata"))}}
+try{while(dirty){dirty=false;setSync("saving");await doSync()}retry=0;setSync("ok");try{localStorage.removeItem(cacheKey())}catch(e){}}
+catch(e){dirty=true;setSync("err",e&&e.message);cacheSave(true);retry++;if(retry<=8)setTimeout(syncRun,Math.min(3000*retry,20000));else{vkReport("Kayıt sunucuya yazılamadı: "+((e&&e.message)||"bilinmeyen hata"),"","sync");toast("Kayıt sunucuya yazılamadı: "+((e&&e.message)||"bilinmeyen hata"))}}
 finally{syncing=false}}
-const store=()=>{dirty=true;setTimeout(syncRun,60)};
+const store=()=>{dirty=true;cacheSave(true);setTimeout(syncRun,60)};
 window.addEventListener("online",()=>{if(dirty){retry=0;setTimeout(syncRun,500)}});
 window.addEventListener("beforeunload",e=>{if(syncing||dirty){e.preventDefault();e.returnValue=""}});
 window.syncNow=async()=>{store();while(syncing||dirty)await new Promise(r=>setTimeout(r,30))};
@@ -4353,7 +4368,7 @@ bx.onchange=async e=>{const t=e.target.closest('select[data-act="role"]');if(!t)
 try{await admCall({action:"update_user",clinic_id:ADM.clinic,user_id:t.dataset.id,role:t.value});toast("Rol güncellendi.")}catch(er){toast(er.message)}admLoad()}}
 
 /* sürüm, güncelleme bandı, bağlantı durumu, başlarken rehberi */
-const APP_VER="pilot-v82";
+const APP_VER="pilot-v2612171420";
 function hardReload(){const ps=[];if(navigator.serviceWorker)ps.push(navigator.serviceWorker.getRegistrations().then(r=>Promise.all(r.map(x=>x.unregister()))));if(window.caches)ps.push(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))));return Promise.all(ps).catch(()=>{}).then(()=>location.replace(location.pathname+"?t="+Date.now()))}
 let updShown=false,lastChk=0,updCand=null,updCandAt=0;
 function showUpd(){if(updShown)return;updShown=true;$("#upd").hidden=false}

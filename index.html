@@ -24,12 +24,9 @@
 <meta name="twitter:description" content="Kedi ve köpek vakalarında yapay zeka destekli ikinci görüş. Ücretsiz pilot.">
 <meta name="twitter:image" content="https://vetkonsultasyon.site/og-image.jpg?v=1">
 <meta name="theme-color" content="#0c7f73">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="logo-180.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox=%220 0 48 48%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%2213%22 fill=%22%230c7f73%22/%3E%3Cpath d=%22M11.4 14.1l8.5 19.5c.75 1.7 3.2 1.7 3.95 0l6.75-15.6%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%225.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M36.8 9l1.3 3.6 3.6 1.3-3.6 1.3-1.3 3.6-1.3-3.6-3.6-1.3 3.6-1.3z%22 fill=%22%23f0a550%22/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" href="logo-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vet Konsültasyon">
 <style>
 :root{--bg:#f3f7f8;--card:#fff;--ink:#12263a;--mute:#5b6f80;--line:#d6e2e7;--pri:#0c7f73;--pri-ink:#fff;--soft:#e3f1f2;--warn:#9a4a06;--warn-bg:#fff3e0;--bar:#cfe3e6;--f:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -3400,7 +3397,7 @@ const st=t.map(w=>w.length<=4?w:w.slice(0,Math.max(4,w.length-4)));
 return SYM.map(s=>{const k=symKey(s).split(" ");let sc=0;for(let i=0;i<t.length;i++){const w=t[i];if(k.some(x=>x.startsWith(w)))sc+=3;else if(k.some(x=>x.startsWith(st[i])))sc+=1;else return null}return[s,sc]}).filter(Boolean).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
 const SYM=SYMG.flatMap(g=>g[1]);
 const symBase=s=>String(s).split(" — ")[0];const symDet=s=>{const i=String(s).indexOf(" — ");return i<0?"":String(s).slice(i+3)};
-const LABM=["Tam kan","Biyokimya"],NOIMG=["Tam kan","Biyokimya","Fotoğraf"];
+const LABM=["Tam kan","Biyokimya","Tahlil"],NOIMG=["Tam kan","Biyokimya","Fotoğraf","Tahlil"];
 /* referans aralıkları yaklaşıktır: [köpek alt, köpek üst, kedi alt, kedi üst] */
 const LAB={wbc:{g:"kan",n:"Lökosit (WBC)",u:"x10³/µL",r:[5.5,16.9,5.5,19.5]},hct:{g:"kan",n:"Hematokrit",u:"%",r:[37,55,30,45]},hgb:{g:"kan",n:"Hemoglobin",u:"g/dL",r:[12,18,8,15]},rbc:{g:"kan",n:"Eritrosit (RBC)",u:"x10⁶/µL",r:[5.5,8.5,5,10]},plt:{g:"kan",n:"Trombosit",u:"x10³/µL",r:[175,500,175,600]},
 crea:{g:"bio",n:"Kreatinin",u:"mg/dL",r:[.5,1.5,.8,1.8]},bun:{g:"bio",n:"BUN",u:"mg/dL",r:[7,27,16,36]},glu:{g:"bio",n:"Glukoz",u:"mg/dL",r:[70,143,71,148]},alt:{g:"bio",n:"ALT",u:"U/L",r:[10,125,12,130]},alp:{g:"bio",n:"ALP",u:"U/L",r:[23,212,14,111]},tbil:{g:"bio",n:"Total bilirubin",u:"mg/dL",r:[0,.3,0,.4]},tp:{g:"bio",n:"Total protein",u:"g/dL",r:[5.4,7.5,5.7,8.9]},alb:{g:"bio",n:"Albümin",u:"g/dL",r:[2.3,4,2.3,3.9]},ca:{g:"bio",n:"Kalsiyum",u:"mg/dL",r:[9.4,11.8,8.8,11.9]},phos:{g:"bio",n:"Fosfor",u:"mg/dL",r:[2.5,6.8,3.1,7.5]},k:{g:"bio",n:"Potasyum",u:"mmol/L",r:[3.5,5.8,3.5,5.8]},na:{g:"bio",n:"Sodyum",u:"mmol/L",r:[144,160,150,165]}};
@@ -3665,7 +3662,8 @@ $("#v-consult").innerHTML=`<button class="link" id="c-cancel" type="button">← 
 <div class="g3 vit2"><div class="fld"><label for="v-bp">Kan basıncı (mmHg)</label><input id="v-bp" type="number" inputmode="numeric" placeholder="sistolik"></div><div class="fld"><label for="v-dehyd">Dehidratasyon (%)</label><input id="v-dehyd" type="number" step="0.5" inputmode="decimal"></div><div class="fld"><label for="v-bcs">Kondisyon skoru (1–9)</label><input id="v-bcs" type="number" min="1" max="9" inputmode="numeric" placeholder="VKS"></div><div class="fld"><label for="v-pain">Ağrı skoru (0–10)</label><input id="v-pain" type="number" min="0" max="10" inputmode="numeric"></div></div><div class="hint" id="h-vit"></div></div>
 <div class="cs" id="cs3">
 <div class="card optc"><div class="optc-h"><span class="oi lab">K</span><div><h3>Kan tahlili</h3><p>Tanıyı en çok daraltan veri budur. Sonuç varsa ekleyin; yoksa boş geçin, yapay zeka hangi tetkiklerin gerektiğini söyler.</p></div><span class="opt-t">isteğe bağlı</span></div>
-${LG.map(([g,t,sb])=>`<div class="lgrp"><div class="lgrp-h"><b>${t}</b><span class="sub">${sb}</span></div><div class="optb"><button class="btn s" id="lvals-${g}" type="button">Değerleri yaz</button><button class="btn s" id="lfile-${g}" type="button">Tahlil fotoğrafı veya PDF yükle<em class="na">otomatik okunur</em></button><button class="btn s" id="lpaste-${g}" type="button">Metni yapıştır<em class="na">otomatik okunur</em></button></div><ul class="files" id="lfl-${g}"></ul><div id="lp-${g}" hidden><div class="labn-bar"><span>Yalnızca referans dışı değerleri yazmanız yeterli. Normal olanlar için kutuyu işaretleyin. <b>Boş bırakılan değer “bilinmiyor” sayılır;</b> yapay zeka onu normal varsaymaz.</span><button class="btn s" id="lall-${g}" type="button">Boşların hepsi referans aralığında</button></div><div class="labg" id="labs-${g}"></div></div><div id="lpb-${g}" hidden><label for="lptxt-${g}">Tahlil cihazından/raporundan kopyaladığınız metni yapıştırın</label><textarea id="lptxt-${g}" rows="4" maxlength="6000" placeholder="Örn. Lökosit 14.2 10^9/L&#10;Hematokrit 32 %&#10;Trombosit 180 10^9/L"></textarea><div class="row"><button class="btn p" id="lpgo-${g}" type="button">Oku ve ekle</button></div></div></div>`).join("")}
+${LG.map(([g,t,sb])=>`<div class="lgrp"><div class="lgrp-h"><b>${t}</b><span class="sub">${sb}</span></div><div class="optb"><button class="btn s" id="lvals-${g}" type="button">Değerleri yaz</button></div><div id="lp-${g}" hidden><div class="labn-bar"><span>Yalnızca referans dışı değerleri yazmanız yeterli. Normal olanlar için kutuyu işaretleyin. <b>Boş bırakılan değer “bilinmiyor” sayılır;</b> yapay zeka onu normal varsaymaz.</span><button class="btn s" id="lall-${g}" type="button">Boşların hepsi referans aralığında</button></div><div class="labg" id="labs-${g}"></div></div></div>`).join("")}
+<div class="lgrp"><div class="lgrp-h"><b>Tahlil yükle</b><span class="sub">tam kan, biyokimya, PCR ve benzer tüm tahlil sonuçları — birden fazla fotoğraf/PDF birlikte seçilebilir</span></div><div class="optb"><button class="btn s" id="lup-add" type="button">Tahlil fotoğrafı veya PDF yükle<em class="na">otomatik okunur</em></button><button class="btn s" id="lup-paste" type="button">Metni yapıştır<em class="na">otomatik okunur</em></button></div><ul class="files" id="lup-fl"></ul><div id="lup-pb" hidden><label for="lup-txt">Tahlil cihazından/raporundan kopyaladığınız metni yapıştırın</label><textarea id="lup-txt" rows="4" maxlength="6000" placeholder="Örn. Lökosit 14.2 10^9/L&#10;Hematokrit 32 %&#10;Trombosit 180 10^9/L"></textarea><div class="row"><button class="btn p" id="lup-go" type="button">Oku ve ekle</button></div></div></div>
 <div class="lgrp"><div class="lgrp-h"><b>Diğer tahlil</b><span class="sub">idrar, hormon, listede olmayanlar</span></div><div id="xl"></div><button class="btn s" id="xl-add" type="button">+ Tahlil ekle</button></div>
 <p class="sub" style="margin:10px 0 0">Referans aralıkları ${esc(p.species.toLowerCase())} için yaklaşık değerlerdir; kendi laboratuvarınızın aralığı geçerlidir.${labNote(p.species,p)?" <b>Irk ve yaş ayarı:</b> "+esc(labNote(p.species,p)):""}</p>
 <div class="nt-i" id="lab-nt" hidden><b>Bilgi:</b> ${NOTE_LAB_AI}</div></div>
@@ -3677,9 +3675,10 @@ ${LG.map(([g,t,sb])=>`<div class="lgrp"><div class="lgrp-h"><b>${t}</b><span cla
 $("#c-cancel").onclick=()=>{if(p.quick&&!ev)GO.quick();else if(ev)openResult(p.id,ev.id);else openPatient(p.id)};
 drawSym();
 LG.forEach(([g])=>{$("#labs-"+g).innerHTML=Object.entries(LAB).filter(([k,l])=>l.g===g).map(([k,l])=>{const [lo,hi]=labRef(k,p.species,p);return `<div class="lab"><label for="l-${k}">${l.n}</label><div class="lab-i"><input id="l-${k}" type="number" step="any" inputmode="decimal"><span>${l.u}</span></div><small id="lf-${k}">${lo}–${hi}${labTag(k,p.species,p)}</small><label class="lab-ok"><input type="checkbox" id="ln-${k}" aria-label="${l.n} referans aralığında"><span>Referans aralığında</span></label></div>`}).join("");
-$("#lvals-"+g).onclick=()=>setLab(g,!C.labOn[g]);$("#lfile-"+g).onclick=()=>{C.upm=g==="kan"?"Tam kan":"Biyokimya";C.upr="";$("#file").click()};wireDrop($("#lfile-"+g).closest(".lgrp"),()=>{C.upm=g==="kan"?"Tam kan":"Biyokimya";C.upr=""});
-$("#lpaste-"+g).onclick=()=>{const b=$("#lpb-"+g);b.hidden=!b.hidden;if(!b.hidden)$("#lptxt-"+g).focus()};
-$("#lpgo-"+g).onclick=async()=>{const ta=$("#lptxt-"+g),t=ta.value.trim();if(t.length<10)return toast("Yapıştırılan metin çok kısa görünüyor.");if(vkGuard([["Tahlil metni",t]]))return;const btn=$("#lpgo-"+g);btn.disabled=true;toast("Metin inceleniyor…");try{await tahlilOkuGonder({text:t.slice(0,8000)});ta.value=""}finally{btn.disabled=false}}});
+$("#lvals-"+g).onclick=()=>setLab(g,!C.labOn[g])});
+$("#lup-add").onclick=()=>{C.upm="Tahlil";C.upr="";$("#file").click()};wireDrop($("#lup-add").closest(".lgrp"),()=>{C.upm="Tahlil";C.upr=""});
+$("#lup-paste").onclick=()=>{const b=$("#lup-pb");b.hidden=!b.hidden;if(!b.hidden)$("#lup-txt").focus()};
+$("#lup-go").onclick=async()=>{const ta=$("#lup-txt"),t=ta.value.trim();if(t.length<10)return toast("Yapıştırılan metin çok kısa görünüyor.");if(vkGuard([["Tahlil metni",t]]))return;const btn=$("#lup-go");btn.disabled=true;toast("Metin inceleniyor…");try{await tahlilOkuGonder({text:t.slice(0,8000)});ta.value=""}finally{btn.disabled=false}};
 Object.keys(LAB).forEach(k=>$("#l-"+k).oninput=()=>{const v=parseFloat($("#l-"+k).value),f=$("#lf-"+k),[lo,hi]=labRef(k,p.species,p);if(isNaN(v)){f.className="";f.textContent=lo+"–"+hi+labTag(k,p.species,p);return}if(labBad(k,v)){f.className="hi";f.textContent="Bu değer mümkün görünmüyor, kontrol edin";return}const fl=labFlag(k,v,p.species,p);f.className=fl?"hi":"ok";f.textContent=fl>0?"↑ yüksek ("+lo+"–"+hi+labTag(k,p.species,p)+")":fl<0?"↓ düşük ("+lo+"–"+hi+labTag(k,p.species,p)+")":"normal ("+lo+"–"+hi+labTag(k,p.species,p)+")"});
 ["#v-temp","#v-pulse","#v-resp","#v-crt","#v-bp","#v-dehyd","#v-bcs","#v-pain"].forEach(i=>$(i).oninput=vh);$("#v-w").oninput=vh;
 Object.keys(LAB).forEach(k=>{$("#ln-"+k).onchange=()=>setLabN(k,$("#ln-"+k).checked)});LG.forEach(([g])=>{$("#lall-"+g).onclick=()=>{Object.keys(LAB).filter(k=>LAB[k].g===g&&$("#l-"+k).value==="").forEach(k=>setLabN(k,true))}});
@@ -3750,7 +3749,7 @@ $("#wb").style.visibility=i===0?"hidden":"visible";$("#wn").textContent=i===3?(C
 $("#wn").onclick=()=>{if(C.step===3)submitConsult();else cgo(C.step+1)};$("#wb").onclick=()=>cgo(C.step-1);
 /* görüntüleme adımı */
 function fileLi(ul,f,i){const li=document.createElement("li");li.innerHTML=`<span class="fl">${f.img?`<span class="th"><img src="${f.img}" alt=""></span>`:'<span class="th"><span class="ph0">Dosya</span></span>'}<span class="fn"></span></span>`;li.querySelector(".fn").textContent=(LABM.includes(f.m)||f.m==="Fotoğraf"?f.m+(f.r?" · "+f.r:"")+": ":(f.r?f.r+": ":""))+f.n;const x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","Dosyayı kaldır");x.onclick=()=>{C.files.splice(i,1);drawMods();drawFl();drawPh()};li.append(x);ul.append(li)}
-function drawFl(){let n=0;LG.forEach(([g])=>{const ul=$("#lfl-"+g);if(!ul)return;ul.innerHTML="";const m=g==="kan"?"Tam kan":"Biyokimya";C.files.forEach((f,i)=>{if(f.m===m){fileLi(ul,f,i);n++}})});const nt=$("#lab-nt");if(nt)nt.hidden=!n}
+function drawFl(){const ul=$("#lup-fl");if(!ul)return;ul.innerHTML="";let n=0;C.files.forEach((f,i)=>{if(LABM.includes(f.m)){fileLi(ul,f,i);n++}});const nt=$("#lab-nt");if(nt)nt.hidden=!n}
 function drawPh(){const ul=$("#ph-fl");if(!ul)return;ul.innerHTML="";C.files.forEach((f,i)=>{if(f.m==="Fotoğraf")fileLi(ul,f,i)})}
 function drawMods(){const mb=$("#mods");if(!mb)return;mb.innerHTML="";
 IMGM().forEach(m=>{const n=C.img[m].size+C.imgc[m].length+C.files.filter(f=>f.m===m).length;const b=document.createElement("button");b.type="button";b.className=m===C.mod?"on":"";b.textContent=m+(n?" ("+n+")":"");b.onclick=()=>{C.mod=m;drawMods()};mb.appendChild(b)});
@@ -3866,7 +3865,7 @@ const ac=a.aciliyet||"rutin",AC={acil:["Acil değerlendirme önerilir","Hızlı 
 const sum=(a.ayirici||[]).reduce((x,d)=>x+d.yuzde,0),parts=(a.ayirici||[]).map((d,i)=>({l:d.tani,v:d.yuzde,c:pal(i)}));if(sum<100)parts.push({l:"Diğer / belirsiz",v:100-sum,c:"var(--bar)"});
 h+=`${err?`<div class="alert"><b>Son istek alınamadı:</b> ${esc(err)}</div>`:""}<div class="ac-b ${ac}"><div><small>İlk izlenim</small><b>${AC[ac][0]}</b><span>${esc(a.acil_neden||AC[ac][1])}</span></div></div>
 <div class="card"><p class="imp">${esc(a.ozet||"")}</p><p class="tag" style="margin:6px 0 0">${esc(ldt(a.at||Date.now()))}${(a.gecmis||[]).length?` · ${(a.gecmis||[]).length} ek değerlendirme`:""}</p></div>
-<div class="card"><h3 class="h0">Olası tanılar</h3><div class="dxw"><div class="dxw-d">${donut(parts,"ön tanı","%"+(a.ayirici[0]?a.ayirici[0].yuzde:0))}</div><div class="dxw-l">${(a.ayirici||[]).slice(0,3).map(dxCard).join("")}${(a.ayirici||[]).length>3?`<details class="dxm"><summary>Diğer olasılıklar (${a.ayirici.length-3})</summary>${a.ayirici.slice(3).map((d,i)=>dxCard(d,i+3)).join("")}</details>`:""}</div></div></div>
+<div class="card"><h3 class="h0">Olası tanılar</h3><div class="dxw"><div class="dxw-d">${donut(parts,"ön tanı","%"+(a.ayirici[0]?a.ayirici[0].yuzde:0))}</div><div class="dxw-l">${(a.ayirici||[]).slice(0,5).map(dxCard).join("")}${(a.ayirici||[]).length>5?`<details class="dxm"><summary>Diğer olasılıklar (${a.ayirici.length-5})</summary>${a.ayirici.slice(5).map((d,i)=>dxCard(d,i+5)).join("")}</details>`:""}</div></div></div>
 ${(a.atlanmamasi_gerekenler||[]).length?`<div class="card warn"><h3 class="h0">Atlanmaması gerekenler</h3><ul class="ul">${LI(a.atlanmamasi_gerekenler)}</ul></div>`:""}`;
 if(canAI){const TURL={anamnez:"Anamnez",muayene:"Muayene",tahlil:"Tahlil",goruntuleme:"Görüntüleme",diger:"Bilgi"},more=(a.daha_fazla_bilgi&&a.daha_fazla_bilgi.length)?a.daha_fazla_bilgi:(a.eksik_veri||[]).map(x=>({tur:"diger",ne:x,neden:""})),qq=a.takip_sorulari||[];
 h+=`<div class="card" id="r-act"><h3 class="h0">Sonraki adım</h3><div class="nxt2"><button class="nxt aibtn" id="r-tt" type="button"><b>Tetkik planı</b><span>Hangi tetkikler yapılsın?</span></button><button class="nxt aibtn" id="r-td" type="button"><b>Tedavi yaklaşımı</b><span>En olası tanı için genel plan</span></button></div>
@@ -4214,9 +4213,10 @@ if(gone.length){if(t==="media"){const ps=gone.map(id=>{try{return JSON.parse(LAS
 const {error}=await sb.from(t).delete().in("id",gone);if(error)throw error;gone.forEach(id=>LAST[t].delete(id))}}}
 async function syncRun(){if(syncing||!sb||!ME)return;syncing=true;
 try{while(dirty){dirty=false;setSync("saving");await doSync()}retry=0;setSync("ok")}
-catch(e){dirty=true;setSync("err",e&&e.message);retry++;if(retry<=5)setTimeout(syncRun,3000*retry);else{vkReport("Kayıt sunucuya yazılamadı: "+((e&&e.message)||"bilinmeyen hata"),"","sync");toast("Kayıt sunucuya yazılamadı: "+((e&&e.message)||"bilinmeyen hata"))}}
+catch(e){dirty=true;setSync("err",e&&e.message);retry++;if(retry<=8)setTimeout(syncRun,Math.min(3000*retry,20000));else{vkReport("Kayıt sunucuya yazılamadı: "+((e&&e.message)||"bilinmeyen hata"),"","sync");toast("Kayıt sunucuya yazılamadı: "+((e&&e.message)||"bilinmeyen hata"))}}
 finally{syncing=false}}
 const store=()=>{dirty=true;setTimeout(syncRun,60)};
+window.addEventListener("online",()=>{if(dirty){retry=0;setTimeout(syncRun,500)}});
 window.addEventListener("beforeunload",e=>{if(syncing||dirty){e.preventDefault();e.returnValue=""}});
 window.syncNow=async()=>{store();while(syncing||dirty)await new Promise(r=>setTimeout(r,30))};
 
@@ -4265,7 +4265,7 @@ try{if(sb){const {data}=await sb.auth.getSession();if(data&&data.session)await e
 function renderAcc(){const b=$("#v-acc");
 b.innerHTML=`<div class="card"><h2>Hesabım</h2><div class="grid"><div><label>Ad</label><div>${esc(ME.name)}</div></div><div><label>Giriş adınız</label><div>${esc(ME.u)}</div></div><div><label>Klinik</label><div>${esc(ME.clinic||"-")}</div></div><div><label>Rol</label><div>${esc(ME.role)}</div></div></div></div>
 <div class="card"><h2>Şifreyi değiştir</h2><div class="grid"><div><label for="pw1">Yeni şifre (en az 8 karakter)</label><input id="pw1" type="password" autocomplete="new-password"></div><div><label for="pw2">Yeni şifre (tekrar)</label><input id="pw2" type="password" autocomplete="new-password"></div></div><div class="row"><button class="btn s" id="pwb" type="button">Şifreyi değiştir</button></div></div>
-<div class="card"><h2>Kısayollar</h2><div class="row"><button class="btn s" id="go-fb" type="button">Geri bildirim paneli</button><button class="btn s" id="go-help" type="button">Yardım ve rehber</button><button class="btn s" id="go-legal" type="button">Kullanım koşulları</button><button class="btn s" data-install type="button">Uygulama olarak yükle</button>${ME.admin?'<button class="btn s" id="go-adm" type="button">Yönetim paneli</button>':""}</div></div>
+<div class="card"><h2>Kısayollar</h2><div class="row"><button class="btn s" id="go-fb" type="button">Geri bildirim paneli</button><button class="btn s" id="go-help" type="button">Yardım ve rehber</button><button class="btn s" id="go-legal" type="button">Kullanım koşulları</button>${ME.admin?'<button class="btn s" id="go-adm" type="button">Yönetim paneli</button>':""}</div></div>
 <div class="card"><h2>Rolünüz ve yetkileriniz</h2><ul class="lead" style="margin:4px 0 0 18px;padding:0"><li><b>Yönetici:</b> her şey, ayrıca kullanıcı ekleme ve yetkilendirme.</li><li><b>Veteriner Hekim:</b> hasta kaydı, konsültasyon, yapay zeka ikinci görüş.</li><li><b>Tekniker / Asistan:</b> hasta kaydı ve görüntü ekleme. Konsültasyon başlatamaz.</li></ul></div>
 <div class="card"><h2>Pilot katılım notu</h2><p class="lead">Bu sürüm bir pilot denemedir. Lütfen gerçek hasta sahibi adı, telefonu veya kimlik bilgisi girmeyin, sahibi için takma ad kullanın. Yapay zeka ve tanı önerileri karar destek amaçlıdır, kesin tanı ve tedavi kararı hekime aittir. Yeni kullanıcı hesaplarını uygulama sahibi ekler.</p><div class="row"><button class="btn s" id="jx" type="button">Kliniğimin verisini JSON olarak indir</button><button class="btn s" id="hrl" type="button">Sayfa eski görünüyor: yenile</button></div><p class="sub" style="margin-top:8px">Sürüm: ${APP_VER}</p></div>
 `;
@@ -4365,8 +4365,6 @@ else updCand=null}catch(e){}}
 async function chkVerConfirm(cand){if(updShown||updCand!==cand)return;
 try{const r=await fetch(location.pathname,{cache:"no-store"});const t=await r.text();const m=t.match(/APP_VER\s*=\s*"(pilot-v\d+\w*)"/);if(m&&m[1]===cand&&m[1]!==APP_VER)showUpd();else updCand=null}catch(e){}}
 if(/^https?:$/.test(location.protocol)){
- if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)showUpd()});
-  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>{setInterval(()=>r.update().catch(()=>{}),6e5)}).catch(()=>{}))}
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)chkVer()});window.addEventListener("load",()=>setTimeout(chkVer,3000))}
 function netUi(){$("#offb").hidden=navigator.onLine!==false;if(navigator.onLine!==false&&dirty&&!syncing)syncRun()}
 window.addEventListener("online",netUi);window.addEventListener("offline",netUi);netUi();
@@ -4897,14 +4895,6 @@ function netBand(){let b=document.getElementById("netb");const off=navigator.onL
  b.hidden=!off;b.innerHTML=off?ixi("alert","bi")+" İnternet bağlantısı yok. Bağlantı gelene kadar kaydetme ve yapay zeka çalışmaz.":""}
 window.addEventListener("offline",netBand);window.addEventListener("online",()=>{netBand();try{toast("Bağlantı geri geldi.")}catch(e){}});netBand();
 GO.help=()=>openHelp();
-/* uygulama olarak yükleme (ana ekrana ekle) */
-let DEFP=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();DEFP=e});
-window.addEventListener("appinstalled",()=>{DEFP=null;try{toast("Uygulama yüklendi.")}catch(e){}});
-function openInstall(){if(DEFP){const p=DEFP;DEFP=null;try{p.prompt()}catch(e){}return}
- const ua=navigator.userAgent||"",ios=/iPhone|iPad|iPod/i.test(ua),and=/Android/i.test(ua),std=window.matchMedia&&matchMedia("(display-mode: standalone)").matches;
- const how=std?"Uygulama zaten yüklü görünüyor.":ios?"Safari'de alttaki <b>Paylaş</b> düğmesine basın, sonra <b>Ana Ekrana Ekle</b>'yi seçin.":and?"Tarayıcının sağ üstündeki <b>⋮</b> menüsüne basın, sonra <b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>'yi seçin.":"Adres çubuğunun sağındaki <b>yükle</b> simgesine (ya da tarayıcı menüsündeki <b>Uygulamayı yükle</b>) basın.";
- vkModal("ins",`<div class="nh"><span class="nh-i">${ixi("download","bi")}</span><div><h2 style="margin:0">Uygulama gibi kullanın</h2><p>Ana ekrana ekleyin, tek dokunuşla açın</p></div></div><p class="lead" style="margin:0 0 14px">${how}</p><div class="gbt"><button class="btn p big" data-x type="button">Tamam</button></div>`)}
-document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-install]")){e.preventDefault();openInstall()}});
 
 /* ===== v26: Kullanım Günlüğü > Yönetim sekmesi (kapasite, duyuru, silme, onaylar) ===== */
 const YON={d:null,busy:false,err:""};
@@ -7006,11 +6996,11 @@ const STEPS=[
   run:async()=>{for(const [id,v] of CASE.vit){await typeTo(q("#"+id),v,150,"Değer yazıyor");await wait(200)}const mm=q("#v-mm");if(mm){hl(mm,true,"Mukoza rengi");look(mm);await wait(700);mm.value="Soluk";mm.dispatchEvent(new Event("change",{bubbles:true}));mm.dispatchEvent(new Event("input",{bubbles:true}));await wait(500);hl(mm,false)}}},
  {t:"Tahlil raporu yükleme",tx:"Elinizde laboratuvar raporu varsa PDF ya da fotoğrafını buradan eklemek istersiniz. Aşağıda yükleme çubuğunun nasıl görüneceğini gösteriyoruz.",note:"Şu an kullanılamıyor: yapay zeka PDF ve görselleri okumaz, dosya yalnızca kayıt olarak saklanır. Şimdilik değerleri elle yazın; bir sonraki adımda yazacağız.",busy:"Rapor ekleniyor…",
   pre:async()=>{mount();await tap(q("#wn"),"İleri")},
-  run:async()=>{const b=q("#lfile-kan");hl(b,true,"Dosya ekle");look(b);await wait(1000);hl(b,false);const ul=q("#lfl-kan");if(!ul)return;
-   const li=document.createElement("li");li.className="tut-up";li.innerHTML=`<span class="fl"><span class="th"><span class="ph0">PDF</span></span><span class="fn">Tam kan: kan-tahlili-duman.pdf</span></span><span class="tut-pb"><i></i></span><small class="tut-pc">%0</small>`;ul.appendChild(li);
+  run:async()=>{const b=q("#lup-add");hl(b,true,"Dosya ekle");look(b);await wait(1000);hl(b,false);const ul=q("#lup-fl");if(!ul)return;
+   const li=document.createElement("li");li.className="tut-up";li.innerHTML=`<span class="fl"><span class="th"><span class="ph0">PDF</span></span><span class="fn">Tahlil: kan-tahlili-duman.pdf</span></span><span class="tut-pb"><i></i></span><small class="tut-pc">%0</small>`;ul.appendChild(li);
    const bar=li.querySelector("i"),pc=li.querySelector(".tut-pc");
    for(let p=0;p<=100;p+=4){bar.style.width=p+"%";pc.textContent="%"+p;await wait(70)}
-   await wait(200);li.remove();C.files.push({m:"Tam kan",n:"kan-tahlili-duman.pdf",r:"",sample:true});drawFl();await wait(600)}},
+   await wait(200);li.remove();C.files.push({m:"Tahlil",n:"kan-tahlili-duman.pdf",r:"",sample:true});drawFl();await wait(600)}},
  {t:"Tahlil değerleri",tx:"Rapordaki değerleri tek tek girin. Normal aralığın dışındakiler işaretlenir. Duman'da lökosit, BUN, kreatinin ve ALP yüksek; hematokrit düşük.",busy:"Değerler giriliyor…",
   run:async()=>{for(const g of ["kan","bio"]){const b=q("#lvals-"+g);hl(b,true,g==="kan"?"Tam kan":"Biyokimya");look(b);await wait(800);hl(b,false);setLab(g,true);await wait(300);for(const [k,v] of CASE[g]){const el=q("#l-"+k);if(!el)continue;look(el);await typeTo(el,v,110,"Değer yazıyor");await wait(160)}}await wait(300)}},
  {t:"Görüntüleme",tx:"Vakaya göre gerekli görüntüleme yöntemini seçersiniz. Duman için karın röntgeni (abdomen) uygun. Görüntüyü yüklemek yerine kendi yorumunuzu işaretlersiniz.",note:"Şu an kullanılamıyor: görüntü dosyaları yapay zekaya gönderilmez. Röntgen ya da USG yorumunuzu yazın veya bulguyu işaretleyin; yapay zekaya sizin yorumunuz gider.",busy:"Ekleniyor…",

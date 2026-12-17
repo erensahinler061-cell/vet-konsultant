@@ -3850,7 +3850,8 @@ Object.entries(v.labs||{}).forEach(([k,val])=>{if(!LAB[k])out.push(`<div class="
 return out.length?`<div class="rsg">${out.join("")}</div><p class="tag">Yeşil bant referans aralığıdır (yaklaşık). Kırmızı işaret aralık dışı değeri gösterir.</p>`:'<div class="empty sm">Tahlil veya vital değer girilmemiş.</div>'}
 const dxDelta=d=>{if(d.onceki_yuzde==null||d.onceki_yuzde===d.yuzde)return"";const df=d.yuzde-d.onceki_yuzde;return `<span class="dx-d ${df>0?"up":"dn"}" title="Önceki değerlendirme: %${d.onceki_yuzde}">${df>0?"▲":"▼"} ${Math.abs(df)}</span>`};
 function dxCard(d,i){const lvc=d.olasilik==="yuksek"?"hi":d.olasilik==="orta"?"mid":"lo";const cA=ME&&(ME.role==="Veteriner Hekim"||ME.role==="Yönetici"||ME.guest),det=cA||(d.destekleyen||[]).length||(d.celisen||[]).length||(d.testler||[]).length;
-return `<div class="dxc ${i?"":"first"}" style="--dc:${pal(i)}"><div class="dxc-h"><span class="rk">${i+1}</span><b>${esc(d.tani)}</b>${d.kategori?`<span class="dx-k">${esc(d.kategori)}</span>`:""}${dxDelta(d)}<span class="pct">%${d.yuzde}</span></div><div class="meter"><i style="width:${d.yuzde}%;background:${pal(i)}"></i></div>
+const conf=i===0&&d.yuzde>=60,dc=conf?pal(i):"var(--mute)"; /* yapay zeka %60 ve üzeri net bir ön tanı vermediyse ilk sıradaki tanı da diğerleri gibi sade/nötr gösterilir, "bu kesin tanı" izlenimi vermez */
+return `<div class="dxc ${conf?"first":""}" style="--dc:${dc}"><div class="dxc-h"><span class="rk">${i+1}</span><b>${esc(d.tani)}</b>${d.kategori?`<span class="dx-k">${esc(d.kategori)}</span>`:""}${dxDelta(d)}<span class="pct">%${d.yuzde}</span></div><div class="meter"><i style="width:${d.yuzde}%;background:${dc}"></i></div>
 <p class="dxc-g">${esc(d.gerekce||"")}</p>${det?`<details><summary>Ayrıntı: ${esc(LVL[d.olasilik]||"")} olasılık</summary>
 ${(d.destekleyen||[]).length?`<div class="tgs"><small>Destekleyen</small><span class="tgc">${d.destekleyen.map(t=>`<span class="tg y">${esc(t)}</span>`).join("")}</span></div>`:""}${(d.celisen||[]).length?`<div class="tgs"><small>Uymayan</small><span class="tgc">${d.celisen.map(t=>`<span class="tg n">${esc(t)}</span>`).join("")}</span></div>`:""}
 ${(d.dogrulayan||[]).length?`<p class="tagx" style="margin-top:8px">Doğrulamak için</p><ul class="ul dx-t y">${d.dogrulayan.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}${(d.eleyen||[]).length?`<p class="tagx" style="margin-top:8px">Dışlamak için</p><ul class="ul dx-t n">${d.eleyen.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}${!(d.dogrulayan||[]).length&&!(d.eleyen||[]).length&&(d.testler||[]).length?`<p class="tagx" style="margin-top:8px">Doğrulayan veya eleyen tetkikler</p><ul class="ul">${d.testler.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}${cA?`<button class="link dx-td" type="button" data-tx="${esc(d.tani)}">Bu tanı için tedavi yaklaşımını göster</button>`:""}</details>`:""}</div>`}
@@ -4394,7 +4395,7 @@ bx.onchange=async e=>{const t=e.target.closest('select[data-act="role"]');if(!t)
 try{await admCall({action:"update_user",clinic_id:ADM.clinic,user_id:t.dataset.id,role:t.value});toast("Rol güncellendi.")}catch(er){toast(er.message)}admLoad()}}
 
 /* sürüm, güncelleme bandı, bağlantı durumu, başlarken rehberi */
-const APP_VER="pilot-v2612171553";
+const APP_VER="pilot-v2612171613";
 function hardReload(){const ps=[];if(navigator.serviceWorker)ps.push(navigator.serviceWorker.getRegistrations().then(r=>Promise.all(r.map(x=>x.unregister()))));if(window.caches)ps.push(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))));return Promise.all(ps).catch(()=>{}).then(()=>location.replace(location.pathname+"?t="+Date.now()))}
 let updShown=false,lastChk=0,updCand=null,updCandAt=0;
 function showUpd(){if(updShown)return;updShown=true;$("#upd").hidden=false}

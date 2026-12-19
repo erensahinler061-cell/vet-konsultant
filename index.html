@@ -3311,6 +3311,11 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
 .gy-c{margin:0!important;gap:6px!important}.gy-c.sm .chip{padding:6px 11px;font-size:13.5px}
 .gy-3{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:10px}.gy-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gy-2.one{grid-template-columns:1fr;gap:14px}
 .gy-age{display:flex;gap:6px}.gy-age input{min-width:0}
+.gy-seg{display:flex;padding:3px;gap:3px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.gy-seg button{flex:1;border:0;background:none;border-radius:9px;padding:9px 10px;font:600 14.5px var(--f,inherit);color:var(--mute);cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.gy-seg button:hover{color:var(--ink)}
+.gy-seg button[aria-pressed="true"]{background:var(--card);color:var(--pri);box-shadow:0 1px 3px rgba(0,0,0,.12),inset 0 0 0 1.5px color-mix(in srgb,var(--pri) 55%,transparent)}
+.gy-sx{gap:12px!important}.gy-tur{max-width:260px}
 .gy-ck{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;color:var(--ink)!important;font-weight:500!important;cursor:pointer}.gy-ck input{width:18px;height:18px;margin:0}
 .gy-go{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;font-size:16px}
 .gy-go[disabled]{opacity:.6;cursor:wait}
@@ -3347,6 +3352,33 @@ var has=Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(funct
 .gy-foot>.sub:last-child{margin:10px 0 0}
 @media (max-width:900px){.gy-g{grid-template-columns:1fr}.gy-l{position:static}.gy-drop{min-height:240px}.gy-th.n1 .gy-im{min-height:220px}}
 @media (max-width:560px){.gy-3{grid-template-columns:1fr 1fr}.gy-3>div:first-child{grid-column:1/-1}.gy-2{grid-template-columns:1fr}.gy-h{gap:10px}.gy-hi{width:42px;height:42px}}
+</style>
+<style id="xai-css">
+/* v72: konsültasyonda röntgen okuma */
+.mods button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.2}
+.mods button em{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;white-space:nowrap}
+.mods button .mai{background:color-mix(in srgb,#3d7be0 14%,var(--card));color:#2a5fb8}
+.mods button .msoon{background:color-mix(in srgb,var(--mute) 16%,transparent);color:var(--mute)}
+.mods button.soon,.mods button:disabled{opacity:.55;cursor:not-allowed;background:var(--bg)}
+em.na.ok{background:#e3f3ff;color:#1f5fa8}[data-theme="dark"] em.na.ok{background:#14304a;color:#9cc9ff}
+#v-consult .optb:has(> #img-on){display:none}
+.xr-up{margin:0 0 14px}.xr-up .files{margin-top:8px}#xai{margin:10px 0 0}
+.xai-tip{margin:0 0 10px}
+.xai-c{border-radius:14px;padding:12px 14px;border:1px solid var(--line);background:var(--card);display:flex;gap:12px;align-items:center}
+.xai-c b{display:block}.xai-c .sub{display:block}
+.xai-c.busy{background:color-mix(in srgb,#3d7be0 6%,var(--card));border-color:color-mix(in srgb,#3d7be0 30%,var(--line))}
+.xai-o{flex:none;width:34px;height:34px;border-radius:50%;border:3px solid color-mix(in srgb,#3d7be0 25%,transparent);border-top-color:#3d7be0;animation:gySpin 1s linear infinite}
+.xai-c.err{border-color:color-mix(in srgb,var(--bad) 40%,var(--line));justify-content:space-between}.xai-c.err b{color:var(--bad)}
+.xai-c.res{display:block;border-color:color-mix(in srgb,#e8b21c 55%,var(--line));background:color-mix(in srgb,#ffd84d 9%,var(--card))}
+.xai-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.xai-b{font-size:12px;font-weight:800;color:#8a5a00;background:#fff1c2;border-radius:99px;padding:3px 10px}[data-theme="dark"] .xai-b{background:#3a2c10;color:#ffd9a0}
+.xai-t{font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px}.xai-t.ok{background:#e1f5ec;color:#127a5a}.xai-t.mid{background:#fff0d6;color:#9a5a00}.xai-t.bad{background:#fde3e4;color:#b3262b}
+.xai-x{margin-left:auto;border:0;background:none;color:var(--mute);font:600 13px var(--f,inherit);cursor:pointer;text-decoration:underline}
+.xai-d{margin:0 0 4px}.xai-oz{margin:0 0 8px;font-size:14.5px;line-height:1.5}
+.xai-dx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}.xai-dx .sub{display:inline;margin-right:2px}
+.xai-p{font-size:13px;background:var(--soft);border-radius:99px;padding:3px 10px}.xai-p b{color:var(--pri)}
+.xai-n{margin:4px 0 0}
+#fcc .chip[aria-pressed="true"]{max-width:100%;white-space:normal;text-align:left}
 </style>
 </head>
 <body>
@@ -3739,12 +3771,13 @@ function wireDrop(el,setup){if(!el||el.dataset.dropWired)return;el.dataset.dropW
 el.addEventListener("dragover",e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes("Files")){e.preventDefault();el.classList.add("wzdrop")}});
 el.addEventListener("dragleave",e=>{if(e.target===el||!el.contains(e.relatedTarget))el.classList.remove("wzdrop")});
 el.addEventListener("drop",e=>{el.classList.remove("wzdrop");if(!(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length))return;e.preventDefault();setup();const inp=$("#file");if(!inp)return;inp.files=e.dataTransfer.files;inp.dispatchEvent(new Event("change",{bubbles:true}))})}
-const STEPS=["Anamnez","Bulgular","Muayene","Tahlil ve görüntü"];
+const STEPS=["Anamnez","Bulgular","Muayene","Tahlil","Görüntüleme"];
+const SOON_M=["MR","BT"];
 const IMGM=()=>Object.keys(MODS).filter(m=>!NOIMG.includes(m));
 const LG=[["kan","Tam kan (hemogram)","lökosit, hematokrit, trombosit…"],["bio","Biyokimya","böbrek, karaciğer, glukoz, elektrolit…"]];
 const TPL=["Şikayet süresi","İştah ve su tüketimi","Beslenme","Aşı ve parazit","Önceki tedavi","Ev ortamı, toksin maruziyeti"];
-const NOTE_AI='Şu an kullanılamıyor: yapay zeka PDF ve görselleri okuyamıyor. Yüklediğiniz dosya yalnızca kayıt olarak saklanır, yapay zekaya gönderilmez. Sonuçları ve yorumunuzu yazarak girin.';
-const NOTE_LAB_AI='Yüklediğiniz tahlil fotoğrafı veya PDF\u2019i yapay zeka okuyup “Diğer tahlil” listesine otomatik ekler; eklenen değerleri mutlaka kontrol edip gerekirse düzeltin. Cihazdan çıkan PDF\u2019ler doğrudan içindeki yazıdan, taranmış/fotoğraflı belgeler görsel olarak okunur. Net ve düz çekilmiş bir fotoğraf en iyi sonucu verir. (Röntgen, USG, EKG gibi görüntüleme dosyaları ve fotoğraflar hâlâ yapay zekaya gönderilmez.)';
+const NOTE_AI='Bu fotoğraflar yalnızca kayıt olarak saklanır, yapay zekaya gönderilmez; gördüklerinizi bulgu olarak yazın. Lezyonu yapay zekaya yorumlatmak için menüdeki «Lezyon yorumla» ekranını kullanın.';
+const NOTE_LAB_AI='Yüklediğiniz tahlil fotoğrafı veya PDF\u2019i yapay zeka okuyup “Diğer tahlil” listesine otomatik ekler; eklenen değerleri mutlaka kontrol edip gerekirse düzeltin. Cihazdan çıkan PDF\u2019ler doğrudan içindeki yazıdan, taranmış/fotoğraflı belgeler görsel olarak okunur. Net ve düz çekilmiş bir fotoğraf en iyi sonucu verir. (Röntgen görüntüleri bir sonraki Görüntüleme adımında okunur. USG, EKG dosyaları ve fotoğraflar yapay zekaya gönderilmez.)';
 async function tahlilErr(error){try{if(error&&error.context&&error.context.json){const j=await error.context.json();if(j&&j.error)return j.error}}catch(e){}return(error&&error.message)||"sunucu hatası"}
 async function tahlilOkuGonder(body,sink){try{const {data,error}=await sb.functions.invoke("tahlil-oku",{body});if(error)throw new Error(await tahlilErr(error));if(data&&data.error)throw new Error(data.error);
 const items=(data&&data.items)||[];if(!items.length){toast("Belgede okunabilir bir değer bulunamadı. Değerleri elle girebilirsiniz.");return}
@@ -3808,9 +3841,11 @@ ${LG.map(([g,t,sb])=>`<div class="lgrp"><div class="lgrp-h"><b>${t}</b><span cla
 <div class="lgrp"><div class="lgrp-h"><b>Diğer tahlil</b><span class="sub">idrar, hormon, listede olmayanlar</span></div><div id="xl"></div><button class="btn s" id="xl-add" type="button">+ Tahlil ekle</button></div>
 <p class="sub" style="margin:10px 0 0">Referans aralıkları ${esc(p.species.toLowerCase())} için yaklaşık değerlerdir; kendi laboratuvarınızın aralığı geçerlidir.${labNote(p.species,p)?" <b>Irk ve yaş ayarı:</b> "+esc(labNote(p.species,p)):""}</p>
 <div class="nt-i" id="lab-nt" hidden><b>Bilgi:</b> ${NOTE_LAB_AI}</div></div>
-<div class="card optc"><div class="optc-h"><span class="oi img">G</span><div><h3>Röntgen, USG, EKG</h3><p>Kaydınız yoksa bu adımı atlayıp doğrudan gönderebilirsiniz.</p></div><span class="opt-t">isteğe bağlı</span></div>
+</div>
+<div class="cs" id="cs4">
+<div class="card optc"><div class="optc-h"><span class="oi img">G</span><div><h3>Görüntüleme</h3><p>Röntgen görüntüsünü yüklerseniz yapay zeka okur, bulguları buraya ekler. USG ve EKG için bulguyu işaretleyin veya yazın. Görüntüleme yoksa doğrudan gönderebilirsiniz.</p></div><span class="opt-t">isteğe bağlı</span></div>
 <div class="optb"><button class="btn s" id="img-on" type="button">Görüntüleme ekle</button></div><div id="mwrap" hidden><div class="mods" id="mods"></div><div id="mpanel"></div></div>
-<div class="nt-i"><b>Bilgi:</b> Yapay zekaya yalnızca sizin işaretlediğiniz veya yazdığınız bulgular gider. ${NOTE_AI}</div></div>
+<div class="nt-i"><b>Bilgi:</b> Röntgen görüntüleri yapay zekaya gönderilir ve okunur; okunan bulguları kontrol edin, uymayanları silin. USG ve EKG dosyaları yalnızca kayıt olarak saklanır, yapay zekaya sizin işaretlediğiniz bulgular gider. MR ve BT yakında eklenecek.</div></div>
 <div id="c-only-w" hidden><button class="btn s" id="c-only" type="button">Yalnızca kaydet, yapay zekayı çalıştırma</button></div>
 <input id="file" type="file" multiple accept="image/*,.pdf" hidden></div>`;
 $("#c-cancel").onclick=()=>{if(p.quick&&!ev)GO.quick();else if(ev)openResult(p.id,ev.id);else openPatient(p.id)};
@@ -3886,26 +3921,31 @@ function cgo(i){if(i>=2&&i>C.step&&!C.sym.size&&!C.custom.length){C.step=1;docum
 C.step=i;document.querySelectorAll("#v-consult .cs").forEach((e,j)=>e.classList.toggle("on",j===i));
 $("#steps").innerHTML=STEPS.map((s,j)=>`<button type="button" class="${j===i?"on":j<i?"done":""}" data-i="${j}"><span>${j+1}</span>${ixi(SIC[j],"si")}${s}</button>`).join("");
 $("#steps").querySelectorAll("button").forEach(b=>b.onclick=()=>cgo(+b.dataset.i));
-$("#wb").style.visibility=i===0?"hidden":"visible";$("#wn").textContent=i===3?(C.edit?"Kaydet ve yeniden değerlendir":"Yapay zekaya gönder"):"İleri";window.scrollTo({top:0})}
-$("#wn").onclick=()=>{if(C.step===3)submitConsult();else cgo(C.step+1)};$("#wb").onclick=()=>cgo(C.step-1);
+$("#wb").style.visibility=i===0?"hidden":"visible";$("#wn").textContent=i===STEPS.length-1?(C.edit?"Kaydet ve yeniden değerlendir":"Yapay zekaya gönder"):"İleri";window.scrollTo({top:0})}
+$("#wn").onclick=()=>{if(C.step===STEPS.length-1)submitConsult();else cgo(C.step+1)};$("#wb").onclick=()=>cgo(C.step-1);
 /* görüntüleme adımı */
 function fileLi(ul,f,i){const li=document.createElement("li");li.innerHTML=`<span class="fl">${f.img?`<span class="th"><img src="${f.img}" alt=""></span>`:'<span class="th"><span class="ph0">Dosya</span></span>'}<span class="fn"></span></span>`;li.querySelector(".fn").textContent=(LABM.includes(f.m)||f.m==="Fotoğraf"?f.m+(f.r?" · "+f.r:"")+": ":(f.r?f.r+": ":""))+f.n;const x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","Dosyayı kaldır");x.onclick=()=>{C.files.splice(i,1);drawMods();drawFl();drawPh()};li.append(x);ul.append(li)}
 function drawFl(){const ul=$("#lup-fl");if(!ul)return;ul.innerHTML="";let n=0;C.files.forEach((f,i)=>{if(LABM.includes(f.m)){fileLi(ul,f,i);n++}});const nt=$("#lab-nt");if(nt)nt.hidden=!n}
 function drawPh(){const ul=$("#ph-fl");if(!ul)return;ul.innerHTML="";C.files.forEach((f,i)=>{if(f.m==="Fotoğraf")fileLi(ul,f,i)})}
 function drawMods(){const mb=$("#mods");if(!mb)return;mb.innerHTML="";
-IMGM().forEach(m=>{const n=C.img[m].size+C.imgc[m].length+C.files.filter(f=>f.m===m).length;const b=document.createElement("button");b.type="button";b.className=m===C.mod?"on":"";b.textContent=m+(n?" ("+n+")":"");b.onclick=()=>{C.mod=m;drawMods()};mb.appendChild(b)});
+if(SOON_M.includes(C.mod))C.mod="Röntgen";
+IMGM().forEach(m=>{const n=C.img[m].size+C.imgc[m].length+C.files.filter(f=>f.m===m).length,off=SOON_M.includes(m);const b=document.createElement("button");b.type="button";b.className=(m===C.mod?"on":"")+(off?" soon":"");b.innerHTML=esc(m)+(n?" ("+n+")":"")+(m==="Röntgen"?'<em class="mai">YZ okur</em>':"")+(off?'<em class="msoon">yakında</em>':"");if(off){b.disabled=true;b.title=m+" yakında eklenecek"}else b.onclick=()=>{C.mod=m;drawMods()};mb.appendChild(b)});
 const M=MODS[C.mod],pn=$("#mpanel");
-pn.innerHTML=(M.r?`<label for="reg">Bölge</label><select id="reg" style="margin-bottom:12px">${M.r.map(r=>`<option${C.reg[C.mod]===r?" selected":""}>${r}</option>`).join("")}</select>`:"")+`<label>Bulgular</label><div class="chips" id="fch"></div>
+const XR=C.mod==="Röntgen";
+pn.innerHTML=(M.r?`<label for="reg">Bölge</label><select id="reg" style="margin-bottom:12px">${M.r.map(r=>`<option${C.reg[C.mod]===r?" selected":""}>${r}</option>`).join("")}</select>`:"")+(XR?`<div class="xr-up"><button class="btn p" id="addf" type="button">Röntgen görüntüsü yükle<em class="na ok">yapay zeka okur</em></button><ul class="files" id="flist"></ul><div id="xai"></div></div>`:"")+`<label>Bulgular</label><div class="chips" id="fch"></div>
 <div class="addrow"><input id="fc-q" placeholder="Listede olmayan bir bulgu yazın" maxlength="80" aria-label="Elle bulgu"><button class="btn s" id="fc-add" type="button">Ekle</button></div><div id="fcc" class="chips"></div>
-<button class="btn s" id="addf" type="button">${C.mod} dosyası yükle<em class="na">yapay zeka okumaz</em></button><ul class="files" id="flist"></ul>`;
+${XR?"":`<button class="btn s" id="addf" type="button">${C.mod} dosyası yükle<em class="na">yapay zeka okumaz</em></button><ul class="files" id="flist"></ul>`}`;
 if(M.r){C.reg[C.mod]=C.reg[C.mod]||M.r[0];$("#reg").onchange=e=>C.reg[C.mod]=e.target.value}
 M.f.forEach(f=>chip($("#fch"),f,C.img[C.mod].has(f),()=>{const r=tog(C.img[C.mod],f)();drawMods();return r}));
 C.imgc[C.mod].forEach(t=>{const b=chip($("#fcc"),t+" ×",true,()=>{C.imgc[C.mod]=C.imgc[C.mod].filter(x=>x!==t);drawMods();return false})});
 const addc=()=>{const t=$("#fc-q").value.trim();if(!t)return;if(!C.imgc[C.mod].includes(t)&&C.imgc[C.mod].length<8)C.imgc[C.mod].push(t.slice(0,80));drawMods()};
 $("#fc-add").onclick=addc;$("#fc-q").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addc()}};
 $("#addf").onclick=()=>{C.upm=C.mod;C.upr=C.reg[C.mod]||"";$("#file").click()};wireDrop(pn,()=>{C.upm=C.mod;C.upr=C.reg[C.mod]||""});
-const ul=$("#flist");C.files.forEach((f,i)=>{if(f.m===C.mod)fileLi(ul,f,i)})}
-document.addEventListener("change",e=>{if(e.target.id!=="file"||!C)return;const m=C.upm||C.mod;[...e.target.files].forEach(f=>{const rec={m,n:f.name,r:C.upr||""};C.files.push(rec);shrink(f,d=>{if(d)rec.img=d;drawMods();drawFl();drawPh()});if(LABM.includes(m))tahlilOkuFoto(f)});e.target.value="";drawMods();drawFl();drawPh()});
+const ul=$("#flist");C.files.forEach((f,i)=>{if(f.m===C.mod)fileLi(ul,f,i)});if(C.mod==="Röntgen"&&typeof xaiDraw==="function")xaiDraw()}
+document.addEventListener("change",e=>{if(e.target.id!=="file"||!C)return;const m=C.upm||C.mod;
+if(m==="Röntgen"){const all=[...e.target.files],ok=all.filter(f=>f.type&&f.type.startsWith("image/")&&!/svg|gif/i.test(f.type));if(ok.length<all.length)toast("Röntgen için yalnızca fotoğraf dosyaları (JPG, PNG, WEBP, HEIC) eklenebilir.");if(!ok.length){e.target.value="";return}
+ const xr=ok.slice(0,4);if(ok.length>4)toast("Bir seferde en fazla 4 röntgen görüntüsü okunur.");xr.forEach(f=>{const rec={m,n:f.name,r:C.upr||""};C.files.push(rec);shrink(f,d=>{if(d)rec.img=d;drawMods()})});e.target.value="";drawMods();if(typeof xaiRead==="function")xaiRead(xr);return}
+[...e.target.files].forEach(f=>{const rec={m,n:f.name,r:C.upr||""};C.files.push(rec);shrink(f,d=>{if(d)rec.img=d;drawMods();drawFl();drawPh()});if(LABM.includes(m))tahlilOkuFoto(f)});e.target.value="";drawMods();drawFl();drawPh()});
 /* gönder */
 function collect(){const labs={},p=cur;
 Object.keys(LAB).forEach(k=>{const v=$("#l-"+k).value;if(v!==""&&!isNaN(parseFloat(v)))labs[k]=parseFloat(v)});
@@ -4535,7 +4575,7 @@ bx.onchange=async e=>{const t=e.target.closest('select[data-act="role"]');if(!t)
 try{await admCall({action:"update_user",clinic_id:ADM.clinic,user_id:t.dataset.id,role:t.value});toast("Rol güncellendi.")}catch(er){toast(er.message)}admLoad()}}
 
 /* sürüm, güncelleme bandı, bağlantı durumu, başlarken rehberi */
-const APP_VER="pilot-v2612190500";
+const APP_VER="pilot-v2612190540";
 function hardReload(){const ps=[];if(navigator.serviceWorker)ps.push(navigator.serviceWorker.getRegistrations().then(r=>Promise.all(r.map(x=>x.unregister()))));if(window.caches)ps.push(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))));return Promise.all(ps).catch(()=>{}).then(()=>location.replace(location.pathname+"?t="+Date.now()))}
 let updShown=false,lastChk=0,updCand=null,updCandAt=0;
 function showUpd(){if(updShown)return;updShown=true;$("#upd").hidden=false}
@@ -4652,7 +4692,7 @@ fillFrom({sym:["Kusma","İştahsızlık"],custom:[],symd:{},anam:"Üç gündür 
 cgo(0);sampleGuide()}
 /* örnek vaka: adım adım gösterim (v39) */
 let SGT=0;
-const SGS=[["Anamnez","Hastanın öyküsünü, yani sahibinin anlattıklarını buraya yazarsınız. Örnek bir metin hazır."],["Bulgular","Gözlemlediğiniz belirtileri seçersiniz. Bu örnekte Kusma ve İştahsızlık seçili."],["Muayene","Ateş, nabız ve solunum gibi muayene değerleri. Hepsi isteğe bağlıdır."],["Tahlil ve görüntü","Kan tahlili ve görüntüleme bulguları buradan eklenir. İsteğe bağlıdır; bu örnekte boş bırakıldı. Hazırsanız alttaki «Yapay zekaya gönder» düğmesine basın."]];
+const SGS=[["Anamnez","Hastanın öyküsünü, yani sahibinin anlattıklarını buraya yazarsınız. Örnek bir metin hazır."],["Bulgular","Gözlemlediğiniz belirtileri seçersiniz. Bu örnekte Kusma ve İştahsızlık seçili."],["Muayene","Ateş, nabız ve solunum gibi muayene değerleri. Hepsi isteğe bağlıdır."],["Tahlil","Kan tahlili sonuçları buradan eklenir; tahlil fotoğrafı yüklerseniz değerler otomatik okunur. İsteğe bağlıdır; bu örnekte boş bırakıldı."],["Görüntüleme","Röntgen görüntüsü yüklerseniz yapay zeka okur ve bulguları ekler. USG ve EKG için bulguyu işaretlersiniz. Hazırsanız alttaki «Yapay zekaya gönder» düğmesine basın."]];
 function sgStop(){clearTimeout(SGT);SGT=0}
 function sgDraw(i){const v=document.getElementById("v-consult");if(!v)return;let g=document.getElementById("sg");if(!g){g=document.createElement("div");g.id="sg";g.className="vkg";g.setAttribute("role","status");g.setAttribute("aria-live","polite");v.insertBefore(g,v.firstChild)}
  const last=i>=SGS.length-1;g.classList.toggle("last",last);
@@ -4955,7 +4995,8 @@ const IXP={
 const ixi=(n,c="bi")=>IXP[n]?`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IXP[n]}</svg>`:"";
 const GIC={"Genel":"pulse","Sindirim":"utensils","Solunum":"wind","Kalp / dolaşım":"heart","Üriner / üreme":"drop","Sinir sistemi":"brain","Kas-iskelet":"bone","Deri ve tüy":"skin","Kulak":"ear","Göz":"eye","Ağız ve diş":"tooth","Diğer":"more"};
 const gic=g=>ixi(GIC[g]||"more","gi");
-const SIC=["note","list","thermo","flask"];
+const SIC=["note","list","thermo","flask","xray"];
+IXP.xray='<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 6v12"/><path d="M8 8.5c1.5.8 2.6.8 4 0 1.4.8 2.5.8 4 0"/><path d="M7.5 12c1.7.9 3 .9 4.5 0 1.5.9 2.8.9 4.5 0"/><path d="M8 15.5c1.5.8 2.6.8 4 0 1.4.8 2.5.8 4 0"/>';
 const DOGI='<svg viewBox="0 0 64 64" aria-hidden="true">'
 +'<path d="M19 15C10 14 5 21 6 33c.6 8 4.800 12 9.500 10 3.600-1.600 4.500-6 4.500-11V17z" fill="var(--ie,#b8742f)"/>'
 +'<path d="M45 15c9-1 14 6 13 18-.6 8-4.800 12-9.500 10-3.600-1.600-4.500-6-4.500-11V17z" fill="var(--ie,#b8742f)"/>'
@@ -7186,8 +7227,8 @@ const STEPS=[
    await wait(200);li.remove();C.files.push({m:"Tahlil",n:"kan-tahlili-duman.pdf",r:"",sample:true});drawFl();await wait(600)}},
  {t:"Tahlil değerleri",tx:"Rapordaki değerleri tek tek girin. Normal aralığın dışındakiler işaretlenir. Duman'da lökosit, BUN, kreatinin ve ALP yüksek; hematokrit düşük.",busy:"Değerler giriliyor…",
   run:async()=>{for(const g of ["kan","bio"]){const b=q("#lvals-"+g);hl(b,true,g==="kan"?"Tam kan":"Biyokimya");look(b);await wait(800);hl(b,false);setLab(g,true);await wait(300);for(const [k,v] of CASE[g]){const el=q("#l-"+k);if(!el)continue;look(el);await typeTo(el,v,110,"Değer yazıyor");await wait(160)}}await wait(300)}},
- {t:"Görüntüleme",tx:"Vakaya göre gerekli görüntüleme yöntemini seçersiniz. Duman için karın röntgeni (abdomen) uygun. Görüntüyü yüklemek yerine kendi yorumunuzu işaretlersiniz.",note:"Şu an kullanılamıyor: görüntü dosyaları yapay zekaya gönderilmez. Röntgen ya da USG yorumunuzu yazın veya bulguyu işaretleyin; yapay zekaya sizin yorumunuz gider.",busy:"Ekleniyor…",
-  run:async()=>{const b=q("#img-on");hl(b,true,"Görüntüleme ekle");look(b);await wait(900);hl(b,false);setImg(true);await wait(500);
+ {t:"Görüntüleme",tx:"Görüntüleme ayrı bir adımdır. Duman için karın röntgeni (abdomen) uygun. Röntgen görüntüsünü yüklerseniz yapay zeka okur ve bulguları ekler; siz kontrol edip uymayanları silersiniz.",note:"Eğitimde gerçek okuma yapılmaz. USG ve EKG dosyaları yapay zekaya gönderilmez; onlar için bulguyu işaretlersiniz. MR ve BT yakında.",busy:"Ekleniyor…",
+  run:async()=>{if(typeof C!=="undefined"&&C&&C.step!==4){cgo(4);await wait(400)}const b=q("#img-on");hl(b,true,"Görüntüleme ekle");look(b);await wait(900);hl(b,false);setImg(true);await wait(500);
    C.mod="Röntgen";C.reg["Röntgen"]="Abdomen";drawMods();await wait(500);
    const ul=q("#flist");if(ul){const li=document.createElement("li");li.className="tut-up";li.innerHTML=`<span class="fl"><span class="th"><span class="ph0">JPG</span></span><span class="fn">Röntgen abdomen: abdomen-rontgen.jpg</span></span><span class="tut-pb"><i></i></span><small class="tut-pc">%0</small>`;ul.appendChild(li);look(li);
     const bar=li.querySelector("i"),pc=li.querySelector(".tut-pc");for(let p=0;p<=100;p+=4){bar.style.width=p+"%";pc.textContent="%"+p;await wait(70)}
@@ -7206,7 +7247,7 @@ const STEPS=[
  {t:"Sonucu okuyun",tx:"Bu, eğitim için hazırlanmış örnek bir sonuçtur; kendi vakalarınızda yapay zeka vakayı gerçekten değerlendirir. Üstte aciliyet düzeyi, altında ayırıcı tanılar gelir. Bir tanıya dokunarak neden önerildiğini, hangi bulguların desteklediğini ve çeliştiğini görürsünüz. «Atlanmaması gerekenler» tehlikeli ama gözden kaçabilecek durumlardır. «Eksik veri» ve «Takip soruları» vakayı derinleştirmenize yardım eder. Bu bir karar destek aracıdır; son karar sizindir.",next:"Eğitimi bitir",
   pre:async()=>{mount()}}
 ];
-async function msGoto3(){let g=0;while(typeof C!=="undefined"&&C&&C.step<3&&g++<5){cgo(C.step+1);await wait(120)}}
+async function msGoto3(){let g=0;while(typeof C!=="undefined"&&C&&C.step<4&&g++<6){cgo(C.step+1);await wait(120)}}
 function tutEnd(clean,back){if(!T)return;const pend=!!window.__tutAI;try{if(window.__tutAI){clearTimeout(window.__tutAI.id);const r=window.__tutAI.rej;window.__tutAI=null;r(new Error("Eğitim sona erdi."))}}catch(e){}qTitle(false);const wasIntro=T.i===0;T.timers.forEach(clearTimeout);T=null;const c=document.getElementById("tut");if(c)c.remove();qa(".tut-hl").forEach(e=>e.classList.remove("tut-hl"));qa(".tut-up").forEach(e=>e.remove());
  try{if(clean&&activeView()==="v-consult"&&typeof QP!=="undefined"&&QP&&QP.name==="Örnek vaka"&&typeof draftClear==="function")draftClear()}catch(e){}
  if(back&&typeof QP!=="undefined"&&QP&&QP.name==="Örnek vaka"&&(activeView()!=="v-res"||pend)&&typeof quickClear==="function")quickClear();
@@ -8111,8 +8152,8 @@ const CFG={
   bolge:["Deri / gövde","Baş / yüz","Kulak","Göz","Ağız / diş eti","Pati / tırnak","Meme","Perianal","Diğer"],
   sure:["1 haftadan kısa","1–4 hafta","1–6 ay","6 aydan uzun"],
   bulgu:["Kaşıntı","Kızarıklık","Tüy dökülmesi","Kabuklanma","Akıntı","Kötü koku","Büyüyor","Kanama","Ağrılı"]}};
-const ST={rontgen:{f:{tur:"Köpek",cins:"",kisir:false,proj:new Set(),bul:new Set()},img:[],res:null,busy:false},
-          lezyon:{f:{tur:"Köpek",cins:"",kisir:false,proj:new Set(),bul:new Set()},img:[],res:null,busy:false}};
+const fresh=()=>({f:{tur:"Köpek",cins:"",kisir:"",proj:new Set(),bul:new Set()},img:[],res:null,busy:false});
+const ST={rontgen:fresh(),lezyon:fresh()};
 const MAXN=4,MAXSIDE=1600,MAXB64=1_850_000;
 const OKT=/^image\/(jpeg|jpg|png|webp|heic|heif|bmp|avif)$/i;
 
@@ -8154,6 +8195,7 @@ async function toJpeg(file){
  while(d.length>MAXB64&&q>.45){q-=.1;d=c.toDataURL("image/jpeg",q)}
  if(d.length>MAXB64){const c2=document.createElement("canvas");c2.width=Math.round(w*.7);c2.height=Math.round(h*.7);c2.getContext("2d").drawImage(c,0,0,c2.width,c2.height);d=c2.toDataURL("image/jpeg",.7)}
  return {d,w,h,name:file.name||"görsel"}}
+window.vkToJpeg=toJpeg;
 async function addFiles(tip,files){const S=ST[tip];const arr=[...files];if(!arr.length)return;
  const bad=arr.filter(f=>!(OKT.test(f.type)||(!f.type&&/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name||""))));
  if(bad.length)toast("Yalnızca fotoğraf dosyaları eklenebilir (JPG, PNG, WEBP, HEIC). "+(bad.length===1?"“"+(bad[0].name||"dosya")+"” eklenmedi.":bad.length+" dosya eklenmedi."));
@@ -8165,19 +8207,20 @@ async function addFiles(tip,files){const S=ST[tip];const arr=[...files];if(!arr.
 
 /* ---------- ekran ---------- */
 const chipsH=(arr,sel,name,multi)=>arr.map(x=>`<button type="button" class="chip" data-${name}="${esc(x)}" aria-pressed="${multi?sel.has(x):sel===x}">${esc(x)}</button>`).join("");
-function openImg(tip){ensureViews();const C=CFG[tip],S=ST[tip],F=S.f,v=C.v,b=document.getElementById("v-"+v),g=!!(ME&&ME.guest);
- {const o=document.getElementById("v-"+(v==="xray"?"lez":"xray"));if(o){const ot=v==="xray"?"lezyon":"rontgen";if(o.querySelector("#gy-irk"))readF(ot);o.innerHTML=""}}
+function openImg(tip,keep){ensureViews();if(!keep&&!ST[tip].busy&&!ST[tip].pend)ST[tip]=fresh();if(ST[tip].pend)ST[tip].pend=false;const C=CFG[tip],S=ST[tip],F=S.f,v=C.v,b=document.getElementById("v-"+v),g=!!(ME&&ME.guest);
+ {const o=document.getElementById("v-"+(v==="xray"?"lez":"xray"));if(o)o.innerHTML=""}
  b.innerHTML=`<div class="gy"><div class="gy-h"><span class="gy-hi">${tip==="rontgen"?GI.xray:GI.lez}</span><div><h2>${C.t}</h2><p class="lead">${C.lead}</p></div></div>
 <div class="gy-g">
 <div class="gy-l"><div class="card gy-drop" id="gy-drop" tabindex="0" role="button" aria-label="${esc(C.drop)}"><div id="gy-imgs"></div></div>
 <input type="file" id="gy-file" accept="image/*" multiple hidden><input type="file" id="gy-cam" accept="image/*" capture="environment" hidden>
 <p class="sub gy-hint">${esc(C.hint)} En fazla ${MAXN} görsel. Görseller kaydedilmez, yalnızca yorum için gönderilir.</p></div>
 <div class="gy-r"><div class="card gy-f">
-<div class="gy-row"><span class="gy-lb">Tür</span><div class="chips gy-c" id="gy-tur">${chipsH(["Köpek","Kedi"],F.tur,"tur")}</div></div>
+<div><span class="gy-lb2">Tür</span><div class="gy-seg gy-tur" id="gy-tur">${["Köpek","Kedi"].map(x=>`<button type="button" data-tur="${x}" aria-pressed="${F.tur===x}">${x}</button>`).join("")}</div></div>
 <div class="gy-3"><div><label for="gy-irk">Irk</label><input id="gy-irk" maxlength="60" placeholder="Örn. Golden" value="${esc(F.irk||"")}"></div>
 <div><label for="gy-yy">Yaş</label><div class="gy-age"><input id="gy-yy" type="number" inputmode="numeric" min="0" max="30" placeholder="yıl" value="${esc(F.yy??"")}"><input id="gy-ya" type="number" inputmode="numeric" min="0" max="11" placeholder="ay" value="${esc(F.ya??"")}"></div></div>
 <div><label for="gy-kg">Kilo (kg)</label><input id="gy-kg" type="number" inputmode="decimal" min="0" max="150" step="0.1" placeholder="kg" value="${esc(F.kg??"")}"></div></div>
-<div class="gy-row"><span class="gy-lb">Cinsiyet</span><div class="chips gy-c" id="gy-cins">${chipsH(["Erkek","Dişi"],F.cins,"cins")}</div><label class="gy-ck"><input type="checkbox" id="gy-kis"${F.kisir?" checked":""}> Kısır</label></div>
+<div class="gy-2 gy-sx"><div><span class="gy-lb2">Cinsiyet</span><div class="gy-seg" id="gy-cins">${["Erkek","Dişi"].map(x=>`<button type="button" data-cins="${x}" aria-pressed="${F.cins===x}">${x}</button>`).join("")}</div></div>
+<div><span class="gy-lb2">Kısırlaştırma</span><div class="gy-seg" id="gy-kis">${[["0","Kısır değil"],["1","Kısır"]].map(([k,l])=>`<button type="button" data-kis="${k}" aria-pressed="${F.kisir===k}">${l}</button>`).join("")}</div></div></div>
 <div class="gy-2${tip==="rontgen"?" one":""}"><div><label for="gy-bol">Bölge</label><select id="gy-bol"><option value="">Seçin</option>${C.bolge.map(x=>`<option${F.bolge===x?" selected":""}>${esc(x)}</option>`).join("")}</select></div>
 ${tip==="lezyon"?`<div><label for="gy-sure">Ne zamandır var?</label><select id="gy-sure"><option value="">Bilinmiyor</option>${C.sure.map(x=>`<option${F.sure===x?" selected":""}>${esc(x)}</option>`).join("")}</select></div>`:`<div><span class="gy-lb2">Projeksiyon</span><div class="chips gy-c sm" id="gy-proj">${chipsH(C.proj,F.proj,"proj",true)}</div></div>`}</div>
 <div><span class="gy-lb2">Eşlik eden bulgular</span><div class="chips gy-c sm" id="gy-bul">${chipsH(C.bulgu,F.bul,"bul",true)}</div></div>
@@ -8193,7 +8236,7 @@ function drawImgs(tip){const box=document.getElementById("gy-imgs");if(!box)retu
  :`<div class="gy-empty"><span class="gy-ei">${tip==="rontgen"?GI.xray:GI.lez}</span><b>${esc(C.drop)}</b><span class="sub">veya</span><div class="gy-eb"><button type="button" class="btn p" data-pick>${GI.up}<span>Fotoğraf seç</span></button><button type="button" class="btn s gy-camb" data-cam>${GI.cam}<span>Kamerayla çek</span></button></div><small>JPG, PNG, WEBP veya HEIC</small></div>`}
 function readF(tip){const F=ST[tip].f,v=id=>{const e=document.getElementById(id);return e?e.value:""};
  F.irk=v("gy-irk").trim();F.yy=v("gy-yy");F.ya=v("gy-ya");F.kg=v("gy-kg");F.bolge=v("gy-bol");F.sure=v("gy-sure");F.an=v("gy-an").trim();F.soru=v("gy-soru").trim();
- const k=document.getElementById("gy-kis");F.kisir=!!(k&&k.checked)}
+ }
 function bind(tip){const S=ST[tip],F=S.f,root=document.getElementById("v-"+CFG[tip].v);
  const fi=document.getElementById("gy-file"),cam=document.getElementById("gy-cam"),dz=document.getElementById("gy-drop");
  fi.onchange=()=>{addFiles(tip,fi.files);fi.value=""};cam.onchange=()=>{addFiles(tip,cam.files);cam.value=""};
@@ -8205,8 +8248,9 @@ function bind(tip){const S=ST[tip],F=S.f,root=document.getElementById("v-"+CFG[t
  dz.addEventListener("drop",e=>{if(!S.busy&&e.dataTransfer)addFiles(tip,e.dataTransfer.files)});
  root.onpaste=e=>{const it=[...(e.clipboardData&&e.clipboardData.items||[])].filter(x=>x.kind==="file").map(x=>x.getAsFile()).filter(Boolean);if(it.length){e.preventDefault();addFiles(tip,it)}};
  const one=(id,key)=>{const el=document.getElementById(id);if(el)el.onclick=e=>{const t=e.target.closest("[data-"+key+"]");if(!t)return;const val=t.dataset[key];
-  if(key==="cins")F.cins=F.cins===val?"":val;else F[key]=val;el.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset[key]===(key==="cins"?F.cins:F[key])))}};
+  if(key==="cins"||key==="kisir")F[key]=F[key]===val?"":val;else F[key]=val;el.querySelectorAll("[data-"+key+"]").forEach(c=>c.setAttribute("aria-pressed",c.dataset[key]===F[key]))}};
  one("gy-tur","tur");one("gy-cins","cins");
+ {const el=document.getElementById("gy-kis");if(el)el.onclick=e=>{const t=e.target.closest("[data-kis]");if(!t)return;F.kisir=F.kisir===t.dataset.kis?"":t.dataset.kis;el.querySelectorAll("[data-kis]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.kis===F.kisir))}}
  const many=(id,key,set)=>{const el=document.getElementById(id);if(el)el.onclick=e=>{const t=e.target.closest("[data-"+key+"]");if(!t)return;const val=t.dataset[key];set.has(val)?set.delete(val):set.add(val);t.setAttribute("aria-pressed",set.has(val))}};
  many("gy-proj","proj",F.proj);many("gy-bul","bul",F.bul);
  document.getElementById("gy-go").onclick=()=>send(tip)}
@@ -8219,7 +8263,7 @@ async function send(tip){const S=ST[tip],F=S.f;if(S.busy)return;readF(tip);
  if(yy!=null&&(yy<0||yy>30)||ya!=null&&(ya<0||ya>11))return toast("Yaşı kontrol edin (0–30 yıl, 0–11 ay).");
  if(kg!=null&&(!(kg>0)||kg>150))return toast("Kiloyu kontrol edin (0–150 kg).");
  const yasAy=yy==null&&ya==null?null:(yy||0)*12+(ya||0);
- const body={mod:"goruntu",tip,hasta:{tur:F.tur,irk:F.irk||null,yas_ay:yasAy,kilo_kg:kg,cinsiyet:F.cins?F.cins.toLocaleLowerCase("tr"):null,kisir:F.cins?F.kisir:null},
+ const body={mod:"goruntu",tip,hasta:{tur:F.tur,irk:F.irk||null,yas_ay:yasAy,kilo_kg:kg,cinsiyet:F.cins?F.cins.toLocaleLowerCase("tr"):null,kisir:F.kisir===""?null:F.kisir==="1"},
   bolge:F.bolge||null,projeksiyon:tip==="rontgen"&&F.proj.size?[...F.proj].join(", "):null,sure:tip==="lezyon"?F.sure||null:null,bulgular:[...F.bul],anamnez:F.an||null,soru:F.soru||null,images:S.img.map(m=>m.d)};
  S.busy=true;S.res=null;drawImgs(tip);const btn=document.getElementById("gy-go");btn.disabled=true;
  const R=document.getElementById("gy-res");let si=0;const stp=STEPS[tip];
@@ -8232,7 +8276,7 @@ async function send(tip){const S=ST[tip],F=S.f;if(S.busy)return;readF(tip);
  catch(e){err=(e&&e.message)||"Bağlantı hatası"}
  clearInterval(tm);S.busy=false;const b2=document.getElementById("gy-go");if(b2)b2.disabled=false;
  if(curV!==CFG[tip].v&&out){toast((tip==="rontgen"?"Röntgen":"Lezyon")+" yorumu hazır.")}
- if(!document.getElementById("gy-res")||curV!==CFG[tip].v){if(out)S.res={...out,at:Date.now()};return}
+ if(!document.getElementById("gy-res")||curV!==CFG[tip].v){if(out){S.res={...out,at:Date.now()};S.pend=true}return}
  drawImgs(tip);
  if(!out){R.innerHTML='<div class="card gy-err"><b>Yorum alınamadı</b><p></p><button class="btn s" type="button" id="gy-rt">Tekrar dene</button></div>';R.querySelector("p").textContent=err||"Bilinmeyen hata";document.getElementById("gy-rt").onclick=()=>send(tip);return}
  S.res={...out,at:Date.now()};drawRes(tip);R.scrollIntoView({behavior:"smooth",block:"start"})}
@@ -8265,6 +8309,45 @@ ${li(tip==="rontgen"?"Ek görüntü önerisi":"Daha iyi değerlendirme için",r.
 /* arama paletinde de bulunsun */
 try{if(Array.isArray(PG)){PG.push(["Röntgen yorumla","xray","röntgen radyografi görüntü x-ray"],["Lezyon yorumla","lez","lezyon deri fotoğraf yara kitle"])}}catch(e){}
 })();
+/* ===== v72: konsültasyon sihirbazında röntgen okuma (Görüntüleme adımı) ===== */
+const XAI_MAX=8;
+function xaiDraw(){const box=document.getElementById("xai");if(!box||typeof C==="undefined"||!C)return;const X=C.xai;
+ if(!X){box.innerHTML='<p class="sub xai-tip">Görüntüyü yükleyin; yapay zeka okur ve bulguları aşağıdaki listeye <b>YZ:</b> ön ekiyle ekler. Birden çok projeksiyonu birlikte seçebilirsiniz (en fazla 4).</p>';return}
+ if(X.busy){box.innerHTML=`<div class="xai-c busy" role="status" aria-live="polite"><span class="xai-o"></span><div><b>Röntgen okunuyor…</b><span class="sub">${X.n} görüntü · genellikle 20–60 saniye. Bu sırada diğer adımlara geçebilirsiniz.</span></div></div>`;return}
+ if(X.err){box.innerHTML='<div class="xai-c err"><div><b>Röntgen okunamadı</b><span class="sub"></span></div><button class="btn s sm" type="button" id="xai-rt">Tekrar dene</button></div>';box.querySelector(".sub").textContent=X.err;
+  const b=document.getElementById("xai-rt");b.onclick=()=>{if(C.xaiFiles&&C.xaiFiles.length)xaiRead(C.xaiFiles,true);else{C.xai=null;xaiDraw()}};return}
+ const r=X.res||{},q={iyi:["İyi görüntü","ok"],orta:["Orta kalite","mid"],yetersiz:["Yetersiz görüntü","bad"]}[r.goruntu_kalitesi]||["Orta kalite","mid"],ac={acil:["Acil","bad"],yakin:["Yakın takip","mid"],rutin:["Rutin","ok"]}[r.aciliyet]||null;
+ const n=(C.imgc["Röntgen"]||[]).filter(x=>x.startsWith("YZ: ")).length;
+ box.innerHTML=`<div class="xai-c res"><div class="xai-h"><span class="xai-b">Yapay zeka okudu, kontrol edin</span><span class="xai-t ${q[1]}">${q[0]}</span>${ac?`<span class="xai-t ${ac[1]}">${ac[0]}</span>`:""}<button class="xai-x" type="button" id="xai-cl" title="Okumayı kaldır">Okumayı kaldır</button></div>
+${r.goruntu_tanimi?`<p class="sub xai-d">${esc(r.goruntu_tanimi)}</p>`:""}${r.ozet?`<p class="xai-oz">${esc(r.ozet)}</p>`:""}
+${(r.ayirici||[]).length?`<div class="xai-dx"><span class="sub">Görüntüye göre olası tanılar:</span>${r.ayirici.slice(0,3).map(d=>`<span class="xai-p">${esc(d.tani)} <b>%${esc(d.yuzde)}</b></span>`).join("")}</div>`:""}
+<p class="sub xai-n">${n?n+" bulgu aşağıdaki listeye eklendi. Uymayanı üzerine basarak silin; konsültasyona yalnızca listede kalanlar gider.":"Okunan bulgular listeden kaldırıldı."}${r.kalite_notu&&r.goruntu_kalitesi!=="iyi"?" Görüntü notu: "+esc(r.kalite_notu):""}</p></div>`;
+ document.getElementById("xai-cl").onclick=()=>{C.imgc["Röntgen"]=(C.imgc["Röntgen"]||[]).filter(x=>!x.startsWith("YZ: "));C.xai=null;try{draftSave()}catch(e){}drawMods()}}
+async function xaiRead(files,retry){if(typeof C==="undefined"||!C||!cur)return;const myC=C,p=cur;
+ if(myC.xai&&myC.xai.busy){toast("Önceki röntgen okuması sürüyor, bitince tekrar deneyin.");return}
+ myC.xaiFiles=files;myC.xai={busy:true,n:files.length};xaiDraw();
+ let imgs=[];
+ for(const f of files){try{imgs.push((await window.vkToJpeg(f)).d)}catch(e){}}
+ if(!imgs.length){myC.xai={err:"Görüntü açılamadı. JPG veya PNG olarak deneyin."};if(C===myC)xaiDraw();return}
+ const sx=String(p.sex||"").toLocaleLowerCase("tr"),notes=(document.getElementById("notes")||{}).value||"",wv=parseFloat(((document.getElementById("v-w")||{}).value||"").replace(",","."))||parseFloat(String(p.weight||"").replace(",","."))||null;
+ const body={mod:"goruntu",tip:"rontgen",hasta:{tur:p.species,irk:p.breed||null,yas_ay:typeof months==="function"?months(p):null,kilo_kg:wv,cinsiyet:sx==="erkek"||sx==="dişi"?sx:null,kisir:typeof p.neut==="boolean"?p.neut:null},
+  bolge:(myC.reg&&myC.reg["Röntgen"])||null,anamnez:notes.trim().slice(0,1500)||null,bulgular:(typeof symList==="function"?symList():[]).slice(0,20).map(x=>String(x).slice(0,80)),images:imgs};
+ let out=null,err="";
+ try{const {data,error}=await sb.functions.invoke("goruntu-yorum",ME&&ME.guest?{body,headers:{"x-guest":"1"}}:{body});
+  if(error)err=await aiErr(error);else if(data&&data.error)err=data.error;else out=data}catch(e){err=(e&&e.message)||"Bağlantı hatası"}
+ if(!out){myC.xai={err:err||"Bilinmeyen hata"};if(C===myC)xaiDraw();return}
+ const r=out.result||{};const cur0=(myC.imgc["Röntgen"]||[]),seen=new Set(cur0.map(x=>x.toLocaleLowerCase("tr")));
+ const add=(r.bulgular||[]).map(x=>"YZ: "+String(x).replace(/\s+/g," ").trim()).map(x=>x.length>96?x.slice(0,95).replace(/\s+\S*$/,"")+"…":x).filter(x=>!seen.has(x.toLocaleLowerCase("tr")));
+ const room=Math.max(0,XAI_MAX-cur0.filter(x=>x.startsWith("YZ: ")).length);
+ myC.imgc["Röntgen"]=[...cur0,...add.slice(0,room)];
+ myC.xai={res:r,log_id:out.log_id||null,at:Date.now()};
+ if(C!==myC)return;
+ if(!myC.imgOn&&typeof setImg==="function")setImg(true);
+ myC.mod="Röntgen";try{draftSave()}catch(e){}drawMods();
+ if(curV!=="consult"||myC.step!==4)toast("Röntgen okundu: "+Math.min(add.length,room)+" bulgu Görüntüleme adımına eklendi.")}
+
+/* Görüntüleme ayrı adım: adıma gelince bölüm açık gelir */
+{const _cg=window.cgo;if(typeof _cg==="function")window.cgo=function(i){const r=_cg.apply(this,arguments);try{if(C&&C.step===4&&!C.imgOn)setImg(true);if(C&&C.step===4)xaiDraw()}catch(e){}return r}}
 </script>
 </body>
 </html>

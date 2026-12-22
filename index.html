@@ -3396,6 +3396,71 @@ em.na.ok{background:#e3f3ff;color:#1f5fa8}[data-theme="dark"] em.na.ok{backgroun
  #mh .mh-s{justify-content:flex-start;padding-top:22px;padding-bottom:12px}
 }
 </style>
+<style id="v80-css">
+/* v80: sakin, derinlikli görünüm */
+:root{--x-r:18px;--x-shadow:0 1px 2px rgba(16,52,55,.06),0 10px 28px -14px rgba(16,52,55,.22);--x-lift:0 2px 4px rgba(16,52,55,.07),0 20px 40px -18px rgba(16,52,55,.3);--x-edge:rgba(16,82,82,.1);--x-wash:#eef5f4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--x-shadow:0 12px 30px -16px rgba(0,0,0,.7);--x-lift:0 22px 44px -18px rgba(0,0,0,.8);--x-edge:rgba(160,220,220,.11);--x-wash:#0c1820}}
+:root[data-theme="dark"]{--x-shadow:0 12px 30px -16px rgba(0,0,0,.7);--x-lift:0 22px 44px -18px rgba(0,0,0,.8);--x-edge:rgba(160,220,220,.11);--x-wash:#0c1820}
+#app{background:radial-gradient(1100px 520px at 85% -10%,color-mix(in srgb,var(--pri) 9%,transparent),transparent 70%),var(--x-wash)}
+#app .view .card{border-radius:var(--x-r);border-color:var(--x-edge);box-shadow:var(--x-shadow)}
+/* gökkuşağı üst çizgileri kaldır: göz yormasın */
+#app .view .card:not(.warn):not(.gy-drop){border-top-color:var(--x-edge);border-top-width:1px}
+#app .view .card:not(.warn)::before{display:none}
+#app .view h2{letter-spacing:-.02em}
+#app .btn{border-radius:13px;transition:transform .12s,box-shadow .2s,filter .2s}
+#app .btn.p{background:linear-gradient(180deg,color-mix(in srgb,var(--pri) 92%,#fff),var(--pri));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 0 color-mix(in srgb,var(--pri) 68%,#000),0 10px 18px -10px color-mix(in srgb,var(--pri) 70%,#000);border-color:transparent}
+#app .btn.p:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 0 color-mix(in srgb,var(--pri) 68%,#000)}
+#app .view input:not([type=checkbox]):not([type=radio]),#app .view select,#app .view textarea{border-radius:12px}
+#app .dxw-l .dxc{box-shadow:0 1px 2px rgba(16,52,55,.05),0 8px 18px -14px rgba(16,52,55,.35);border-radius:16px}
+#app .dxw-l .dxc.first{box-shadow:0 0 0 1px var(--dc,var(--pri)) inset,var(--x-lift)}
+.x3-tilt{transition:transform .08s linear!important;box-shadow:var(--x-lift)!important}
+
+/* genel bakış başlığı */
+#v-dash .hero{position:relative;background:radial-gradient(520px 300px at 78% 20%,rgba(140,235,220,.28),transparent 70%),linear-gradient(135deg,#0b5f5c,#0d7a72 55%,#12868a);box-shadow:var(--x-lift);border-radius:22px;overflow:hidden}
+#v-dash .x3-hero{height:190px;width:100%;order:-1}
+@media (min-width:900px){#v-dash .hero.hero{padding-right:370px;min-height:250px}#v-dash .x3-hero{position:absolute;right:14px;top:8px;bottom:8px;height:auto;width:350px}#v-dash .hero .hv{display:none}}
+.x3-hero .x3-cv,.x3-stage .x3-cv{width:100%!important;height:100%!important;display:block;touch-action:pan-y;cursor:grab}
+.x3-cv:active{cursor:grabbing}
+#login .mh-pets .x3-cv{pointer-events:none}
+#login .ln-pets .x3-hero{position:absolute;left:0;right:0;top:-24px;bottom:52px;z-index:2}
+#login .ln-pets:has(.x3-on){position:relative}
+#login .ln-pets:has(.x3-on)>svg{visibility:hidden}
+#login .ln-pets .pcc{z-index:3}
+#login .mh-pets:has(.x3-on){position:relative}
+#login .mh-pets .x3-hero{position:absolute;inset:-8px 0;z-index:2}
+#login .mh-pets:has(.x3-on)>:not(.x3-hero){visibility:hidden}
+
+/* 3D vücut haritası */
+.x3-map{margin:0 0 16px;border:1px solid var(--x-edge);border-radius:var(--x-r);padding:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--pri) 7%,var(--card)),var(--card) 75%)}
+.x3-h h3{margin:0;font-size:17px}.x3-h p{margin:2px 0 0;color:var(--mute);font-size:13.5px}
+.x3-stage{position:relative;height:300px;display:grid;place-items:center}
+@media (min-width:820px){.x3-stage{height:350px}}
+.x3-stage[hidden]{display:none}
+.x3-wait{color:var(--mute);font-size:13.5px}
+.x3-regs{display:flex;flex-wrap:wrap;gap:7px}
+.x3-regs button,.x3-s{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;min-height:38px;cursor:pointer}
+.x3-regs button i{font-style:normal;font-size:12px;font-weight:700;margin-left:6px;color:#b4501a}.x3-regs button i:empty{display:none}
+.x3-regs button.has{border-color:#d0763f}
+.x3-regs button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+.x3-regs button[aria-pressed="true"] i{color:inherit}
+.x3-pick{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.x3-pick>div{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.x3-s[aria-pressed="true"]{background:var(--soft);border-color:var(--pri);font-weight:600}
+.x3-s[aria-pressed="true"]::before{content:"✓ ";color:var(--pri)}
+.x3-leg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}.x3-leg span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid #d0763f}
+
+/* sıvı hesabı */
+.x3-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media (min-width:820px){.x3-f{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.x3-f label{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font-size:13px;margin:0}
+.x3-f input,.x3-f select{width:100%;min-width:0}
+.x3-big{margin-top:14px;border-radius:14px;padding:14px 16px;background:var(--soft);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.x3-big b{font-size:30px;font-variant-numeric:tabular-nums}.x3-big small{font-size:14px;font-weight:500}
+#x3-out dl{margin:8px 0 0}#x3-out dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
+#x3-out dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.x3-note,.x3-empty{font-size:12.5px;color:var(--mute);margin:10px 0 0}
+@media print{#x3-tools,.x3-map,.x3-hero{display:none!important}}
+</style>
 </head>
 <body>
 <div id="login">
@@ -4570,7 +4635,7 @@ bx.onchange=async e=>{const t=e.target.closest('select[data-act="role"]');if(!t)
 try{await admCall({action:"update_user",clinic_id:ADM.clinic,user_id:t.dataset.id,role:t.value});toast("Rol güncellendi.")}catch(er){toast(er.message)}admLoad()}}
 
 /* sürüm, güncelleme bandı, bağlantı durumu, başlarken rehberi */
-const APP_VER="pilot-v2612200500";
+const APP_VER="pilot-v2612220155";
 function hardReload(){const ps=[];if(navigator.serviceWorker)ps.push(navigator.serviceWorker.getRegistrations().then(r=>Promise.all(r.map(x=>x.unregister()))));if(window.caches)ps.push(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))));return Promise.all(ps).catch(()=>{}).then(()=>location.replace(location.pathname+"?t="+Date.now()))}
 let updShown=false,lastChk=0,updCand=null,updCandAt=0;
 function showUpd(){if(updShown)return;updShown=true;$("#upd").hidden=false}
@@ -8601,6 +8666,195 @@ async function xaiRead(files,retry){if(typeof C==="undefined"||!C||!cur)return;c
 
 /* Görüntüleme ayrı adım: adıma gelince bölüm açık gelir */
 {const _cg=window.cgo;if(typeof _cg==="function")window.cgo=function(i){const r=_cg.apply(this,arguments);try{if(C&&C.step===4&&!C.imgOn)setImg(true);if(C&&C.step===4)xaiDraw()}catch(e){}return r}}
+</script>
+<script id="v80-js">
+/* v80: 3D sahneler, 3D vücut haritası, sıvı hesabı. Yalnızca ek katman: mevcut işlevleri değiştirmez.
+   3D kütüphanesi yüklenemezse uygulama eskisi gibi çalışır. */
+(()=>{
+"use strict";
+const q=(s,r=document)=>r.querySelector(s);
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let LIB=null;
+function lib(){if(window.THREE)return Promise.resolve(window.THREE);if(LIB)return LIB;
+LIB=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+s.integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==";s.crossOrigin="anonymous";
+s.onload=()=>ok(window.THREE);s.onerror=()=>{LIB=null;s.remove();no(new Error("3D yüklenemedi"))};document.head.appendChild(s)});return LIB}
+
+/* ---------- hayvan modeli (kodla çizilir, dosya indirmez) ---------- */
+function animal(T,cat){
+const G=new T.Group(),parts={};
+const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.72,metalness:0});
+const C=cat?{body:0x93abcf,light:0xdfe8f6,dark:0x6c86ad,inner:0xf4b3c6,eye:0x3fae6a,collar:0xf4a82c}
+           :{body:0xeeb056,light:0xfbe3b6,dark:0xbd7a2c,inner:0xf0a5a0,eye:0x2a2019,collar:0x0f7f73};
+const add=(geo,color,region,p,s,r,parent)=>{const m=new T.Mesh(geo,mat(color));if(p)m.position.set(...p);if(s)m.scale.set(...s);if(r)m.rotation.set(...r);
+m.userData.r=region;if(region)(parts[region]=parts[region]||[]).push(m);(parent||G).add(m);return m};
+const ball=new T.SphereGeometry(1,32,24);
+/* gövde: göğüs, karın, kalça */
+add(ball,C.body,"gogus",[.45,.02,0],[.68,.66,.58]);
+add(ball,C.body,"karin",[-.18,-.02,0],[.72,.56,.52]);
+add(ball,C.body,"arka",[-.78,.04,0],[.56,.6,.55]);
+add(ball,C.light,"karin",[-.1,-.22,0],[.66,.4,.44]);
+add(ball,C.light,"gogus",[.62,-.14,0],[.5,.46,.46]);
+/* boyun ve baş */
+const head=new T.Group();head.position.set(1.08,.86,0);G.add(head);
+add(new T.CylinderGeometry(.27,.4,.72,24),C.body,"gogus",[.82,.42,0],null,[0,0,-.62]);
+add(new T.TorusGeometry(.31,.055,12,40),C.collar,"gogus",[.9,.54,0],null,[Math.PI/2,.62,0]);
+add(ball,0xfcc24a,"gogus",[1.15,.3,0],[.075,.075,.075]);
+add(ball,C.body,"bas",[0,0,0],cat?[.5,.47,.52]:[.5,.48,.48],null,head);
+if(cat){add(ball,C.light,"agiz",[.36,-.14,.1],[.17,.13,.15],null,head);add(ball,C.light,"agiz",[.36,-.14,-.1],[.17,.13,.15],null,head);
+add(ball,0xf08fae,"burun",[.52,-.07,0],[.055,.045,.07],null,head)}
+else{add(ball,C.light,"agiz",[.42,-.15,0],[.34,.22,.26],null,head);add(ball,0x2a2019,"burun",[.74,-.08,0],[.09,.075,.11],null,head);
+add(ball,C.inner,"agiz",[.52,-.35,0],[.12,.04,.09],null,head)}
+[1,-1].forEach(z=>{
+add(ball,0xffffff,"goz",[.39,.11,.19*z],[.1,.11,.1],null,head);
+add(ball,C.eye,"goz",[.475,.11,.2*z],[.045,.07,.055],null,head);
+add(ball,0x17110d,"goz",[.51,.11,.205*z],[.02,.045,.025],null,head);
+add(ball,0xffffff,"goz",[.525,.135,.22*z],[.014,.014,.014],null,head);
+if(cat){add(new T.ConeGeometry(.21,.46,24),C.body,"kulak",[-.02,.49,.29*z],[.7,1,1],[.28*z,0,0],head);
+add(new T.ConeGeometry(.12,.3,24),C.inner,"kulak",[.08,.46,.29*z],[.5,1,1],[.28*z,0,0],head);
+[-.02,.05].forEach((dy,i)=>add(new T.CylinderGeometry(.006,.006,.44,5),0xf4f7fb,null,[.38,-.12-dy,.37*z],null,[Math.PI/2-.0,0,(i?.14:-.1)],head))}
+else add(ball,C.dark,"kulak",[-.08,.02,.5*z],[.2,.43,.1],[-.22*z,0,.18],head)});
+/* bacaklar */
+[[.6,.31],[.6,-.31],[-.78,.33],[-.78,-.33]].forEach(([x,z],i)=>{
+if(i>1)add(ball,C.body,"bacak",[x+.02,-.18,z*.95],[.3,.4,.2]);
+add(new T.CylinderGeometry(.15,.12,.76,18),C.body,"bacak",[x,-.6,z]);
+add(ball,C.light,"bacak",[x+.07,-1.0,z],[.2,.12,.16])});
+/* kuyruk */
+const pts=(cat?[[-1.25,.18,0],[-1.62,.3,.05],[-1.78,.72,.1],[-1.65,1.12,.06],[-1.44,1.22,0]]:[[-1.25,.2,0],[-1.58,.42,0],[-1.72,.76,.04],[-1.7,1.02,.08]]).map(p=>new T.Vector3(...p));
+const curve=new T.CatmullRomCurve3(pts);
+add(new T.TubeGeometry(curve,40,cat?.095:.12,14,false),C.body,"arka");
+add(ball,cat?C.dark:C.light,"arka",pts[pts.length-1].toArray(),cat?[.1,.1,.1]:[.125,.125,.125]);
+G.userData.parts=parts;return G}
+
+/* ---------- sahne ---------- */
+let LIVE=[];
+function stage(T,host,opt){
+const R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+const cv=R.domElement;cv.className="x3-cv";cv.setAttribute("role","img");cv.setAttribute("aria-label",opt.label||"3D hayvan modeli");host.appendChild(cv);
+const S=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,50);
+S.add(new T.HemisphereLight(0xffffff,0x7f9c9a,.86));const d=new T.DirectionalLight(0xfff3df,.62);d.position.set(3,4,5);S.add(d);
+const rim=new T.DirectionalLight(0x8fd8e6,.35);rim.position.set(-4,2,-3);S.add(rim);
+const root=new T.Group();S.add(root);
+const floor=new T.Mesh(new T.CircleGeometry(1,48),new T.MeshBasicMaterial({color:0x0b3b3c,transparent:true,opacity:.09,depthWrite:false}));
+floor.rotation.x=-Math.PI/2;floor.position.y=-1.13;floor.scale.set(opt.duo?2.05:1.75,opt.duo?1.1:1,1);S.add(floor);
+let models=[];
+const setModels=list=>{models.forEach(m=>{root.remove(m);m.traverse(o=>{if(o.isMesh){o.material.dispose();o.geometry.dispose()}})});models=list;list.forEach(m=>root.add(m));draw()};
+let yaw=opt.yaw!=null?opt.yaw:-.65,pitch=.08,drag=null,moved=0,auto=!still,vis=true,dead=false,t0=performance.now();
+const size=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;
+const need=opt.duo?4.3:3.9,tall=2.9,f=Math.tan(cam.fov*Math.PI/360),dist=Math.max(tall/(2*f),need/(2*f*cam.aspect));
+cam.position.set(0,.55,dist);cam.lookAt(0,.08,0);cam.updateProjectionMatrix();draw()};
+function draw(){if(dead)return;const t=(performance.now()-t0)/1000;
+root.rotation.set(pitch,yaw+(auto&&opt.sway?Math.sin(t*.55)*.45:0),0);
+models.forEach((m,i)=>{const b=still?0:Math.sin(t*1.7+i*1.4)*.012;m.scale.y=(m.userData.s||1)*(1+b)});
+R.render(S,cam)}
+let raf=0;const loop=()=>{raf=0;if(dead)return;if(!cv.isConnected){kill();return}
+if(vis&&!document.hidden&&host.getClientRects().length){if(auto&&!opt.sway&&!drag)yaw+=.004;draw()}
+if(!still)raf=requestAnimationFrame(loop)};
+const ro=new ResizeObserver(size);ro.observe(host);
+const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(host);
+cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY};moved=0;try{cv.setPointerCapture(e.pointerId)}catch(x){}});
+cv.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);
+yaw+=dx*.011;pitch=Math.max(-.35,Math.min(.55,pitch+dy*.006));drag={x:e.clientX,y:e.clientY};if(moved>6)auto=false;draw()});
+const ray=new T.Raycaster(),pt=new T.Vector2();
+const up=e=>{if(drag&&moved<8&&opt.pick&&e.type==="pointerup"){const b=cv.getBoundingClientRect();pt.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);
+ray.setFromCamera(pt,cam);const h=ray.intersectObjects(root.children,true).find(h=>h.object.userData.r);if(h){auto=false;opt.pick(h.object.userData.r)}}drag=null};
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+function kill(){if(dead)return;dead=true;cancelAnimationFrame(raf);ro.disconnect();io.disconnect();R.dispose();R.forceContextLoss();cv.remove()}
+const api={setModels,kill,draw,cv,
+paint(on,hot){models.forEach(m=>m.traverse(o=>{if(!o.isMesh)return;const r=o.userData.r;o.material.emissive.setHex(r&&r===on?0x0d8a7c:r&&hot&&hot.has(r)?0xb4501a:0);
+o.material.emissiveIntensity=r===on?.8:.62}));draw()},
+turn(a){auto=false;yaw=a;draw()}};
+LIVE=LIVE.filter(x=>x.cv.isConnected);LIVE.push(api);size();loop();return api}
+function duo(T){const d=animal(T,false),c=animal(T,true);d.position.set(-.95,0,-.25);d.rotation.y=-.55;d.userData.s=.86;d.scale.setScalar(.86);
+c.position.set(1.05,-.2,.4);c.rotation.y=-1.95;c.userData.s=.68;c.scale.setScalar(.68);return[d,c]}
+function mountDuo(host,label){if(!host||host.dataset.x3)return;host.dataset.x3="1";
+lib().then(T=>{if(!host.isConnected)return;const s=stage(T,host,{duo:true,sway:true,yaw:0,label});s.setModels(duo(T));host.classList.add("x3-on")}).catch(()=>{delete host.dataset.x3})}
+
+/* ---------- vücut bölgeleri ---------- */
+const GR=n=>{try{const g=SYMG.find(x=>x[0]===n);return g?g[1]:[]}catch(e){return[]}};
+const REG=[
+["genel","Genel",()=>[...GR("Genel"),...GR("Diğer")]],
+["bas","Baş ve sinir",()=>GR("Sinir sistemi")],
+["goz","Göz",()=>GR("Göz")],
+["kulak","Kulak",()=>GR("Kulak")],
+["burun","Burun",()=>["Burun akıntısı","Hapşırık","Burun kanaması"]],
+["agiz","Ağız",()=>[...GR("Ağız ve diş"),"Salya akıntısı","Yutma güçlüğü"]],
+["gogus","Göğüs",()=>[...GR("Solunum").slice(0,3),...GR("Solunum").slice(4,6),...GR("Kalp / dolaşım")]],
+["karin","Karın",()=>GR("Sindirim").filter(x=>x!=="Kabızlık")],
+["arka","Arka ve üreme",()=>[...GR("Üriner / üreme"),"Kabızlık"]],
+["bacak","Bacaklar",()=>GR("Kas-iskelet")],
+["deri","Deri ve tüy",()=>GR("Deri ve tüy")]];
+function regionsOf(list){const s=new Set((list||[]).map(x=>String(x).split(" — ")[0].trim()));return new Set(REG.filter(([,,f])=>f().some(x=>s.has(x))).map(r=>r[0]))}
+
+/* bulgu adımı: 3D vücut haritası */
+function bodyMap(){const g=q("#v-consult #symg");if(!g||q("#x3-map"))return;const card=g.closest(".card");if(!card)return;
+const sp=(typeof cur!=="undefined"&&cur&&cur.species)||"";if(sp!=="Kedi"&&sp!=="Köpek")return;
+const d=document.createElement("section");d.id="x3-map";d.className="x3-map";
+d.innerHTML=`<div class="x3-h"><div><h3>Vücutta göster</h3><p>Modeli sürükleyip döndürün, sorunlu bölgeye dokunun.</p></div></div>
+<div class="x3-stage"><span class="x3-wait">3D model hazırlanıyor…</span></div>
+<div class="x3-regs" role="group" aria-label="Vücut bölgesi">${REG.map(([k,n])=>`<button type="button" data-r="${k}" aria-pressed="false">${n}<i></i></button>`).join("")}</div>
+<div class="x3-pick" aria-live="polite" hidden></div>`;
+card.insertBefore(d,q("#selbar",card));
+let on=null,S=null;const pick=q(".x3-pick",d),host=q(".x3-stage",d);
+const sync=()=>{const hot=regionsOf([...C.sym]);d.querySelectorAll("[data-r]").forEach(b=>{const k=b.dataset.r,n=REG.find(r=>r[0]===k)[2]().filter(s=>C.sym.has(s)).length;
+b.classList.toggle("has",n>0);b.querySelector("i").textContent=n||"";b.setAttribute("aria-pressed",String(k===on))});
+if(S)S.paint(on,hot);
+if(!on){pick.hidden=true;return}const r=REG.find(r=>r[0]===on);pick.hidden=false;
+pick.innerHTML=`<b>${r[1]}</b><div>${[...new Set(r[2]())].map(s=>`<button type="button" class="x3-s" data-s="${esc(s)}" aria-pressed="${C.sym.has(s)}">${esc(s)}</button>`).join("")}</div>`};
+const sel=k=>{on=on===k?null:k;sync()};
+d.addEventListener("click",e=>{const r=e.target.closest("[data-r]");if(r){sel(r.dataset.r);return}
+const s=e.target.closest("[data-s]");if(s){const n=s.dataset.s;C.sym.has(n)?C.sym.delete(n):C.sym.add(n);drawSym();draftSave();sync()}});
+/* listeden seçim yapılınca harita da güncellensin */
+const sb_=q("#selbar",card);if(sb_){const mo=new MutationObserver(()=>{if(!d.isConnected){mo.disconnect();return}sync()});mo.observe(sb_,{childList:true})}
+sync();
+lib().then(T=>{if(!d.isConnected)return;host.textContent="";S=stage(T,host,{label:sp+" modeli, bölge seçmek için dokunun",pick:sel,yaw:-.7});
+S.setModels([animal(T,sp==="Kedi")]);sync()}).catch(()=>{host.hidden=true})}
+
+/* ---------- sonuç ekranı: 3D bulgu haritası + sıvı hesabı ---------- */
+const num=x=>{const n=parseFloat(String(x==null?"":x).replace(",","."));return isFinite(n)?n:0};
+function resultExtras(){const box=q("#v-res");if(!box||typeof RES==="undefined"||!RES||!RES.v)return;
+const {p,v}=RES,fin=q("#r-fin",box);if(!fin||q("#x3-tools",box))return;
+const doc=ME&&(ME.role==="Veteriner Hekim"||ME.role==="Yönetici"||ME.guest),cat=p.species==="Kedi";
+if(p.species!=="Kedi"&&p.species!=="Köpek")return;
+const wrap=document.createElement("div");wrap.id="x3-tools";
+const hot=regionsOf(v.sym);
+const kg=num(v.vit&&v.vit.w)||num(p.weight),dh=num(v.vit&&v.vit.dehyd);
+let h=hot.size?`<details class="card fold" id="x3-rm"><summary><b>3D bulgu haritası</b><span class="sub">bulguların vücuttaki yeri</span></summary><div class="x3-stage"></div><p class="x3-leg">${REG.filter(r=>hot.has(r[0])).map(r=>`<span>${r[1]}</span>`).join("")}</p></details>`:"";
+if(doc)h+=`<details class="card fold" id="x3-fl"${dh>0?" open":""}><summary><b>Sıvı tedavisi hesabı</b><span class="sub">tahmini hacim ve hız</span></summary>
+<div class="x3-f"><label>Kilo (kg)<input id="x3-kg" type="number" inputmode="decimal" step="0.1" min="0" value="${kg||""}"></label>
+<label>Dehidratasyon (%)<input id="x3-dh" type="number" inputmode="decimal" step="0.5" min="0" max="15" value="${dh||""}"></label>
+<label>Devam eden kayıp (mL/gün)<input id="x3-ls" type="number" inputmode="numeric" min="0" placeholder="0"></label>
+<label>Açığı kapatma süresi<select id="x3-hr"><option value="12">12 saat</option><option value="24" selected>24 saat</option></select></label></div>
+<div id="x3-out" aria-live="polite"></div>
+<p class="x3-note">Açık = kilo × dehidratasyon % × 10. İdame = ${cat?"80":"132"} × kilo<sup>0,75</sup> mL/gün. Yaklaşık bir başlangıç hesabıdır; şok bolusunu kapsamaz. Kalp, böbrek hastalığı ve elektrolit bozukluğunda planı ayrıca düzenleyin; hastayı izleyip yeniden değerlendirin.</p></details>`;
+if(!h)return;wrap.innerHTML=h;fin.before(wrap);
+const rm=q("#x3-rm",wrap);if(rm){let done=false;rm.addEventListener("toggle",()=>{if(!rm.open||done)return;done=true;const host=q(".x3-stage",rm);
+lib().then(T=>{const S=stage(T,host,{label:"Bulguların vücuttaki yeri",yaw:-.7});S.setModels([animal(T,cat)]);S.paint(null,hot)}).catch(()=>{host.hidden=true;done=false})})}
+const fl=q("#x3-fl",wrap);if(fl){const calc=()=>{const w=num(q("#x3-kg",fl).value),d=num(q("#x3-dh",fl).value),l=Math.max(0,num(q("#x3-ls",fl).value)),H=num(q("#x3-hr",fl).value),out=q("#x3-out",fl);
+if(w<=0||w>120||d<0||d>15){out.innerHTML='<p class="x3-empty">Kilo ve dehidratasyon yüzdesini yazın (en fazla 120 kg ve %15).</p>';return}
+const def=w*d*10,mn=(cat?80:132)*Math.pow(w,.75),after=(mn+l)/24,rate=def/H+after,f=n=>Math.round(n).toLocaleString("tr-TR");
+out.innerHTML=`<div class="x3-big"><span>İlk ${H} saat</span><b>${f(rate)} <small>mL/saat</small></b></div>
+<dl><div><dt>Sıvı açığı</dt><dd>${f(def)} mL</dd></div><div><dt>İdame</dt><dd>${f(mn)} mL/gün</dd></div>${H<24?`<div><dt>Sonrasında</dt><dd>${f(after)} mL/saat</dd></div>`:""}<div><dt>Damla (20 damla/mL set)</dt><dd>${f(rate*20/60)} /dk</dd></div><div><dt>Damla (60 damla/mL set)</dt><dd>${f(rate)} /dk</dd></div></dl>`};
+fl.addEventListener("input",calc);fl.addEventListener("change",calc);calc()}}
+
+/* ---------- giriş ekranı ve genel bakış ---------- */
+function loginArt(){const h=[...document.querySelectorAll("#login .ln-pets,#login .mh-pets")].find(e=>e.getClientRects().length);if(!h||q(".x3-hero",h))return;
+const d=document.createElement("div");d.className="x3-hero";h.prepend(d);mountDuo(d,"Köpek ve kedi, 3D")}
+function dashArt(){const h=q("#v-dash .hero");if(!h||q(".x3-hero",h))return;const d=document.createElement("div");d.className="x3-hero";h.appendChild(d);mountDuo(d,"Köpek ve kedi, 3D")}
+
+/* ---------- hafif 3D eğilme (yalnızca fare ile) ---------- */
+if(!still&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+const SEL="#v-cons button.card,#v-cons .qg button,#v-dash .stat,#v-list .prow,.ln-form,.ln-demo";let el=null;
+const off=()=>{if(el){el.style.transform="";el.classList.remove("x3-tilt");el=null}};
+addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest(SEL);if(t!==el)off();if(!t)return;el=t;const b=t.getBoundingClientRect(),
+x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5,k=t.classList.contains("ln-form")?2:Math.min(6,1500/b.width);
+t.classList.add("x3-tilt");t.style.transform=`perspective(900px) rotateX(${(-y*k).toFixed(2)}deg) rotateY(${(x*k).toFixed(2)}deg) translateZ(0)`},{passive:true});
+document.documentElement.addEventListener("pointerleave",off)}
+
+let pend=0;const scan=()=>{pend=0;for(const f of[loginArt,dashArt,bodyMap,resultExtras]){try{f()}catch(e){console.warn("v80",e)}}};
+new MutationObserver(()=>{if(!pend)pend=setTimeout(scan,60)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","hidden"]});
+setTimeout(scan,120);addEventListener("load",()=>setTimeout(scan,600));setTimeout(scan,2000);
+})();
 </script>
 </body>
 </html>
